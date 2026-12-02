@@ -13,6 +13,15 @@ const BUTTON_VARIANTS = {
    * with `data-spectre-action` on `<html>`. Defaults to `brand`.
    */
   action: true,
+  /**
+   * The secondary (outline) shape in the theme's action colour
+   * (`action.onPage`), to sit beside an `action` button.
+   */
+  actionOutline: true,
+  /**
+   * The ghost shape in the theme's action colour (`action.onPage`).
+   */
+  actionGhost: true,
   accent: true,
   /**
    * Outline counterpart to `accent`: a page-coloured fill with accent text
@@ -91,6 +100,8 @@ export function getButtonClasses(opts: ButtonRecipeOptions = {}): string {
     success: "sp-btn--success",
     cta: "sp-btn--cta",
     action: "sp-btn--action",
+    actionOutline: "sp-btn--action-outline",
+    actionGhost: "sp-btn--action-ghost",
     accent: "sp-btn--accent",
     accentOutline: "sp-btn--accent-outline",
     inverse: "sp-btn--inverse",

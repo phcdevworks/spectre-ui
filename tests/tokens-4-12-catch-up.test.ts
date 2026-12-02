@@ -115,9 +115,13 @@ describe('footer appearance option', () => {
         `--sp-component-footer-accent-color: var(--sp-component-footer-accent-${accent});`
       )
     }
-    expect(componentsCss).toMatch(
-      /@media \(prefers-color-scheme: light\) \{\s*\.sp-footer--system \{/
-    )
+    // system resolves the same light palette per theme (see
+    // downstream-action-dark-gaps.test.ts for the theme precedence)
+    for (const role of roles) {
+      expect(componentsCss).toContain(
+        `--sp-component-footer-system-${role}: var(--sp-footer-light-${role});`
+      )
+    }
   })
 })
 

@@ -29,7 +29,12 @@ const CARD_ACCENT_COLORS = {
   warning: true,
   danger: true,
   cta: true,
-  accent: true
+  accent: true,
+  /**
+   * The theme's action colour, set with `data-spectre-action` on `<html>`
+   * (`spectre-tokens` 4.15.0).
+   */
+  action: true
 } as const
 
 export type CardVariant = keyof typeof CARD_VARIANTS

@@ -6,6 +6,11 @@ const LINK_TONES = {
   default: true,
   /** For a link on a `surface.inverse`-backed background (`link.onInverse`). */
   onInverse: true,
+  /**
+   * The theme's action colour (`action.onPage`, `spectre-tokens` 4.15.0),
+   * in every state including visited.
+   */
+  action: true,
 } as const
 
 const LINK_DECORATIONS = {
@@ -73,6 +78,7 @@ export function getLinkClasses(opts: LinkRecipeOptions = {}): string {
   return cx(
     'sp-link',
     tone === 'onInverse' && 'sp-link--on-inverse',
+    tone === 'action' && 'sp-link--action',
     decoration && `sp-decoration-${decoration}`,
     underlineOffset && `sp-underline-offset-${underlineOffset}`
   )

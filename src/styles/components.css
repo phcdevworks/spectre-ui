@@ -145,6 +145,8 @@
     --sp-component-card-outline-border: var(--sp-component-card-border);
     --sp-component-card-ghost-bg: var(--sp-component-button-ghost-bg);
     --sp-component-card-ghost-border: var(--sp-component-card-ghost-bg);
+    /* neutral accent rail; the dark blocks below lift it off the dark card */
+    --sp-component-card-accent-neutral-rail: var(--sp-component-card-accent-neutral);
 
     /* input roles */
     --sp-component-input-role-border: var(--sp-form-default-border);
@@ -450,6 +452,35 @@
     --sp-component-footer-accent-danger: var(--sp-footer-accent-danger);
     --sp-component-footer-accent-cta: var(--sp-footer-accent-cta);
     --sp-component-footer-accent-accent: var(--sp-footer-accent-accent);
+    /* The action colour step that reads on the footer's own palette, for the
+       action accent rail and action link tone. Mirrors action.rail (400 on
+       dark, 700 on light), but follows the footer palette rather than the
+       page mode, because the default footer is dark on a light page. */
+    --sp-component-footer-action: var(--sp-action-400);
+    /* sp-footer--system palette. It follows the colour mode around the
+       footer: the nearest data-spectre-theme (light and high-contrast pick
+       the light palette, dark the dark one, system the OS preference), and
+       the OS preference on a page with no theme attribute. Resolved here and
+       in the theme blocks below, so the closest theme wins in nested
+       sections. The dark default palette is the fallback. */
+    --sp-component-footer-system-bg: var(--sp-footer-bg);
+    --sp-component-footer-system-text: var(--sp-footer-text);
+    --sp-component-footer-system-heading: var(--sp-footer-heading);
+    --sp-component-footer-system-muted: var(--sp-footer-muted);
+    --sp-component-footer-system-link: var(--sp-footer-link);
+    --sp-component-footer-system-link-hover: var(--sp-footer-link-hover);
+    --sp-component-footer-system-border: var(--sp-footer-border);
+    --sp-component-footer-system-divider: var(--sp-footer-divider);
+    --sp-component-footer-system-chip-bg: var(--sp-footer-chip-bg);
+    --sp-component-footer-system-accent-neutral: var(--sp-footer-accent-neutral);
+    --sp-component-footer-system-accent-brand: var(--sp-footer-accent-brand);
+    --sp-component-footer-system-accent-info: var(--sp-footer-accent-info);
+    --sp-component-footer-system-accent-success: var(--sp-footer-accent-success);
+    --sp-component-footer-system-accent-warning: var(--sp-footer-accent-warning);
+    --sp-component-footer-system-accent-danger: var(--sp-footer-accent-danger);
+    --sp-component-footer-system-accent-cta: var(--sp-footer-accent-cta);
+    --sp-component-footer-system-accent-accent: var(--sp-footer-accent-accent);
+    --sp-component-footer-system-action: var(--sp-action-400);
 
     /* toast roles */
     --sp-component-toast-radius: var(--sp-radius-lg);
@@ -517,6 +548,50 @@
     --sp-component-modal-z-index: var(--sp-z-index-modal);
   }
 
+  @media (prefers-color-scheme: light) {
+    :where(:root, [data-spectre-theme="system"]) {
+      --sp-component-footer-system-bg: var(--sp-footer-light-bg);
+      --sp-component-footer-system-text: var(--sp-footer-light-text);
+      --sp-component-footer-system-heading: var(--sp-footer-light-heading);
+      --sp-component-footer-system-muted: var(--sp-footer-light-muted);
+      --sp-component-footer-system-link: var(--sp-footer-light-link);
+      --sp-component-footer-system-link-hover: var(--sp-footer-light-link-hover);
+      --sp-component-footer-system-border: var(--sp-footer-light-border);
+      --sp-component-footer-system-divider: var(--sp-footer-light-divider);
+      --sp-component-footer-system-chip-bg: var(--sp-footer-light-chip-bg);
+      --sp-component-footer-system-accent-neutral: var(--sp-footer-light-accent-neutral);
+      --sp-component-footer-system-accent-brand: var(--sp-footer-light-accent-brand);
+      --sp-component-footer-system-accent-info: var(--sp-footer-light-accent-info);
+      --sp-component-footer-system-accent-success: var(--sp-footer-light-accent-success);
+      --sp-component-footer-system-accent-warning: var(--sp-footer-light-accent-warning);
+      --sp-component-footer-system-accent-danger: var(--sp-footer-light-accent-danger);
+      --sp-component-footer-system-accent-cta: var(--sp-footer-light-accent-cta);
+      --sp-component-footer-system-accent-accent: var(--sp-footer-light-accent-accent);
+      --sp-component-footer-system-action: var(--sp-action-700);
+    }
+  }
+
+  :where([data-spectre-theme="light"], [data-spectre-theme="high-contrast"]) {
+    --sp-component-footer-system-bg: var(--sp-footer-light-bg);
+    --sp-component-footer-system-text: var(--sp-footer-light-text);
+    --sp-component-footer-system-heading: var(--sp-footer-light-heading);
+    --sp-component-footer-system-muted: var(--sp-footer-light-muted);
+    --sp-component-footer-system-link: var(--sp-footer-light-link);
+    --sp-component-footer-system-link-hover: var(--sp-footer-light-link-hover);
+    --sp-component-footer-system-border: var(--sp-footer-light-border);
+    --sp-component-footer-system-divider: var(--sp-footer-light-divider);
+    --sp-component-footer-system-chip-bg: var(--sp-footer-light-chip-bg);
+    --sp-component-footer-system-accent-neutral: var(--sp-footer-light-accent-neutral);
+    --sp-component-footer-system-accent-brand: var(--sp-footer-light-accent-brand);
+    --sp-component-footer-system-accent-info: var(--sp-footer-light-accent-info);
+    --sp-component-footer-system-accent-success: var(--sp-footer-light-accent-success);
+    --sp-component-footer-system-accent-warning: var(--sp-footer-light-accent-warning);
+    --sp-component-footer-system-accent-danger: var(--sp-footer-light-accent-danger);
+    --sp-component-footer-system-accent-cta: var(--sp-footer-light-accent-cta);
+    --sp-component-footer-system-accent-accent: var(--sp-footer-light-accent-accent);
+    --sp-component-footer-system-action: var(--sp-action-700);
+  }
+
   /* dark mode overrides mapped from Spectre token mode definitions; the
      system block mirrors spectre-tokens' prefers-color-scheme block */
   :where([data-spectre-theme="dark"]) {
@@ -534,6 +609,44 @@
     --sp-component-spinner-track-color: var(--sp-color-neutral-700);
     --sp-component-spinner-accent-arc: var(--sp-color-brand-400);
     --sp-component-spinner-cta-arc: var(--sp-color-brand-400);
+
+    /* buttons.ghost/buttons.link and iconBox neutral publish no dark value,
+       so ghost and link text stays a dark sky blue and the neutral tile
+       stays white. Lift them onto the dark surface: the sky text steps the
+       dark secondary button already uses, and the neutral tile on the same
+       neutral-800 as the status tints. */
+    --sp-component-button-ghost-text: var(--sp-color-info-300);
+    --sp-component-button-ghost-bg-hover: var(--sp-button-secondary-bghover);
+    --sp-component-button-ghost-bg-active: var(--sp-button-secondary-bgactive);
+    --sp-component-button-link-text: var(--sp-color-info-300);
+    --sp-component-button-link-text-hover: var(--sp-color-info-200);
+    --sp-component-button-link-text-active: var(--sp-color-info-100);
+    --sp-component-iconbox-ghost-text: var(--sp-color-info-300);
+    --sp-component-iconbox-neutral-bg: var(--sp-color-neutral-800);
+    --sp-component-iconbox-neutral-text: var(--sp-badge-neutral-text);
+
+    /* component.card.accent.neutral (neutral-600) disappears against the
+       dark card and its outline; neutral-400 keeps the rail visible. */
+    --sp-component-card-accent-neutral-rail: var(--sp-color-neutral-400);
+
+    --sp-component-footer-system-bg: var(--sp-footer-bg);
+    --sp-component-footer-system-text: var(--sp-footer-text);
+    --sp-component-footer-system-heading: var(--sp-footer-heading);
+    --sp-component-footer-system-muted: var(--sp-footer-muted);
+    --sp-component-footer-system-link: var(--sp-footer-link);
+    --sp-component-footer-system-link-hover: var(--sp-footer-link-hover);
+    --sp-component-footer-system-border: var(--sp-footer-border);
+    --sp-component-footer-system-divider: var(--sp-footer-divider);
+    --sp-component-footer-system-chip-bg: var(--sp-footer-chip-bg);
+    --sp-component-footer-system-accent-neutral: var(--sp-footer-accent-neutral);
+    --sp-component-footer-system-accent-brand: var(--sp-footer-accent-brand);
+    --sp-component-footer-system-accent-info: var(--sp-footer-accent-info);
+    --sp-component-footer-system-accent-success: var(--sp-footer-accent-success);
+    --sp-component-footer-system-accent-warning: var(--sp-footer-accent-warning);
+    --sp-component-footer-system-accent-danger: var(--sp-footer-accent-danger);
+    --sp-component-footer-system-accent-cta: var(--sp-footer-accent-cta);
+    --sp-component-footer-system-accent-accent: var(--sp-footer-accent-accent);
+    --sp-component-footer-system-action: var(--sp-action-400);
   }
 
   @media (prefers-color-scheme: dark) {
@@ -552,6 +665,18 @@
       --sp-component-spinner-track-color: var(--sp-color-neutral-700);
       --sp-component-spinner-accent-arc: var(--sp-color-brand-400);
       --sp-component-spinner-cta-arc: var(--sp-color-brand-400);
+
+      --sp-component-button-ghost-text: var(--sp-color-info-300);
+      --sp-component-button-ghost-bg-hover: var(--sp-button-secondary-bghover);
+      --sp-component-button-ghost-bg-active: var(--sp-button-secondary-bgactive);
+      --sp-component-button-link-text: var(--sp-color-info-300);
+      --sp-component-button-link-text-hover: var(--sp-color-info-200);
+      --sp-component-button-link-text-active: var(--sp-color-info-100);
+      --sp-component-iconbox-ghost-text: var(--sp-color-info-300);
+      --sp-component-iconbox-neutral-bg: var(--sp-color-neutral-800);
+      --sp-component-iconbox-neutral-text: var(--sp-badge-neutral-text);
+
+      --sp-component-card-accent-neutral-rail: var(--sp-color-neutral-400);
     }
   }
 
@@ -976,6 +1101,59 @@
     background-color: var(--sp-component-button-accent-outline-bg-disabled);
     color: var(--sp-component-button-accent-outline-text-disabled);
     border-color: var(--sp-component-button-accent-outline-border-disabled);
+  }
+
+  /* action outline and action ghost. The secondary and ghost shapes in the
+     theme's action colour (action.onPage, spectre-tokens 4.15.0), so they
+     sit beside an action button when data-spectre-action changes. The
+     neutral surface.hover/active roles tint the hover in every family and
+     mode. No disabled role is published; the base disabled opacity
+     applies. */
+  .sp-btn--action-outline {
+    background-color: var(--sp-component-button-secondary-bg);
+    color: var(--sp-action-on-page);
+    border-color: var(--sp-action-on-page);
+  }
+
+  .sp-btn--action-outline:focus-visible,
+  .sp-btn--action-outline.sp-btn--focus,
+  .sp-btn--action-outline.is-focus {
+    box-shadow: 0 0 0 calc(var(--sp-focus-ring-width) + var(--sp-component-border-width)) var(--sp-action-focus-ring);
+  }
+
+  .sp-btn--action-outline.sp-btn--hover,
+  .sp-btn--action-outline.is-hover,
+  .sp-btn--action-outline:hover {
+    background-color: var(--sp-surface-hover);
+  }
+
+  .sp-btn--action-outline.sp-btn--active,
+  .sp-btn--action-outline.is-active,
+  .sp-btn--action-outline:active {
+    background-color: var(--sp-surface-active);
+  }
+
+  .sp-btn--action-ghost {
+    background-color: var(--sp-component-button-ghost-bg);
+    color: var(--sp-action-on-page);
+  }
+
+  .sp-btn--action-ghost:focus-visible,
+  .sp-btn--action-ghost.sp-btn--focus,
+  .sp-btn--action-ghost.is-focus {
+    box-shadow: 0 0 0 calc(var(--sp-focus-ring-width) + var(--sp-component-border-width)) var(--sp-action-focus-ring);
+  }
+
+  .sp-btn--action-ghost.sp-btn--hover,
+  .sp-btn--action-ghost.is-hover,
+  .sp-btn--action-ghost:hover {
+    background-color: var(--sp-surface-hover);
+  }
+
+  .sp-btn--action-ghost.sp-btn--active,
+  .sp-btn--action-ghost.is-active,
+  .sp-btn--action-ghost:active {
+    background-color: var(--sp-surface-active);
   }
 
   /* inverse — see TODO.md "Requested by Downstream" / "On-dark/inverse
@@ -1495,7 +1673,7 @@
      lives on the base .sp-card rule above so this contract never repeats
      that selector. */
   .sp-card--accent-neutral {
-    --sp-component-card-accent-color: var(--sp-component-card-accent-neutral);
+    --sp-component-card-accent-color: var(--sp-component-card-accent-neutral-rail);
   }
 
   .sp-card--accent-brand {
@@ -1524,6 +1702,12 @@
 
   .sp-card--accent-accent {
     --sp-component-card-accent-color: var(--sp-component-card-accent-accent);
+  }
+
+  /* The theme's action colour (action.rail, spectre-tokens 4.15.0), so the
+     rail matches an action button when data-spectre-action changes. */
+  .sp-card--accent-action {
+    --sp-component-card-accent-color: var(--sp-action-rail);
   }
 
   .sp-card--accent-top {
@@ -3443,22 +3627,33 @@
     --sp-component-nav-accent-color: var(--sp-nav-accent-accent);
   }
 
+  /* sp-nav--links-action turns link hover and the active link to the
+     theme's action colour (action.onPage, spectre-tokens 4.15.0). */
+  .sp-nav--links-action {
+    --sp-component-nav-link-hover: var(--sp-action-on-page);
+    --sp-component-nav-link-active: var(--sp-action-on-page);
+  }
+
   .sp-nav--accent-top {
+    border-top-style: solid;
     border-top-width: var(--sp-nav-accent-thickness);
     border-top-color: var(--sp-component-nav-accent-color);
   }
 
   .sp-nav--accent-right {
+    border-right-style: solid;
     border-right-width: var(--sp-nav-accent-thickness);
     border-right-color: var(--sp-component-nav-accent-color);
   }
 
   .sp-nav--accent-bottom {
+    border-bottom-style: solid;
     border-bottom-width: var(--sp-nav-accent-thickness);
     border-bottom-color: var(--sp-component-nav-accent-color);
   }
 
   .sp-nav--accent-left {
+    border-left-style: solid;
     border-left-width: var(--sp-nav-accent-thickness);
     border-left-color: var(--sp-component-nav-accent-color);
   }
@@ -3795,7 +3990,7 @@
   /* sp-footer--light / --system switch every footer part (text, links,
      divider, chip, accent rail) to the component.footer.light palette
      (spectre-tokens 4.12.0). `dark` is the default palette and adds no
-     class. `system` follows the visitor's OS preference. */
+     class. */
   .sp-footer--light {
     --sp-component-footer-bg: var(--sp-footer-light-bg);
     --sp-component-footer-text: var(--sp-footer-light-text);
@@ -3814,28 +4009,37 @@
     --sp-component-footer-accent-danger: var(--sp-footer-light-accent-danger);
     --sp-component-footer-accent-cta: var(--sp-footer-light-accent-cta);
     --sp-component-footer-accent-accent: var(--sp-footer-light-accent-accent);
+    --sp-component-footer-action: var(--sp-action-700);
   }
 
-  @media (prefers-color-scheme: light) {
-    .sp-footer--system {
-      --sp-component-footer-bg: var(--sp-footer-light-bg);
-      --sp-component-footer-text: var(--sp-footer-light-text);
-      --sp-component-footer-heading: var(--sp-footer-light-heading);
-      --sp-component-footer-muted: var(--sp-footer-light-muted);
-      --sp-component-footer-link: var(--sp-footer-light-link);
-      --sp-component-footer-link-hover: var(--sp-footer-light-link-hover);
-      --sp-component-footer-border: var(--sp-footer-light-border);
-      --sp-component-footer-divider: var(--sp-footer-light-divider);
-      --sp-component-footer-chip-bg: var(--sp-footer-light-chip-bg);
-      --sp-component-footer-accent-neutral: var(--sp-footer-light-accent-neutral);
-      --sp-component-footer-accent-brand: var(--sp-footer-light-accent-brand);
-      --sp-component-footer-accent-info: var(--sp-footer-light-accent-info);
-      --sp-component-footer-accent-success: var(--sp-footer-light-accent-success);
-      --sp-component-footer-accent-warning: var(--sp-footer-light-accent-warning);
-      --sp-component-footer-accent-danger: var(--sp-footer-light-accent-danger);
-      --sp-component-footer-accent-cta: var(--sp-footer-light-accent-cta);
-      --sp-component-footer-accent-accent: var(--sp-footer-light-accent-accent);
-    }
+  /* `system` reads the --sp-component-footer-system-* palette resolved on
+     each themed element near the top of this file. */
+  .sp-footer--system {
+    --sp-component-footer-bg: var(--sp-component-footer-system-bg);
+    --sp-component-footer-text: var(--sp-component-footer-system-text);
+    --sp-component-footer-heading: var(--sp-component-footer-system-heading);
+    --sp-component-footer-muted: var(--sp-component-footer-system-muted);
+    --sp-component-footer-link: var(--sp-component-footer-system-link);
+    --sp-component-footer-link-hover: var(--sp-component-footer-system-link-hover);
+    --sp-component-footer-border: var(--sp-component-footer-system-border);
+    --sp-component-footer-divider: var(--sp-component-footer-system-divider);
+    --sp-component-footer-chip-bg: var(--sp-component-footer-system-chip-bg);
+    --sp-component-footer-accent-neutral: var(--sp-component-footer-system-accent-neutral);
+    --sp-component-footer-accent-brand: var(--sp-component-footer-system-accent-brand);
+    --sp-component-footer-accent-info: var(--sp-component-footer-system-accent-info);
+    --sp-component-footer-accent-success: var(--sp-component-footer-system-accent-success);
+    --sp-component-footer-accent-warning: var(--sp-component-footer-system-accent-warning);
+    --sp-component-footer-accent-danger: var(--sp-component-footer-system-accent-danger);
+    --sp-component-footer-accent-cta: var(--sp-component-footer-system-accent-cta);
+    --sp-component-footer-accent-accent: var(--sp-component-footer-system-accent-accent);
+    --sp-component-footer-action: var(--sp-component-footer-system-action);
+  }
+
+  /* sp-footer--links-action turns link and chip hovers to the theme's
+     action colour, in the step that reads on the footer's palette. Declared
+     before the surfaces so surface-action keeps its own link colours. */
+  .sp-footer--links-action {
+    --sp-component-footer-link-hover: var(--sp-component-footer-action);
   }
 
   /* sp-footer--surface-* puts the footer on a published surface role. It only
@@ -3922,22 +4126,30 @@
     --sp-component-footer-accent-color: var(--sp-component-footer-accent-accent);
   }
 
+  .sp-footer--accent-action {
+    --sp-component-footer-accent-color: var(--sp-component-footer-action);
+  }
+
   .sp-footer--accent-top {
+    border-top-style: solid;
     border-top-width: var(--sp-footer-accent-thickness);
     border-top-color: var(--sp-component-footer-accent-color);
   }
 
   .sp-footer--accent-right {
+    border-right-style: solid;
     border-right-width: var(--sp-footer-accent-thickness);
     border-right-color: var(--sp-component-footer-accent-color);
   }
 
   .sp-footer--accent-bottom {
+    border-bottom-style: solid;
     border-bottom-width: var(--sp-footer-accent-thickness);
     border-bottom-color: var(--sp-component-footer-accent-color);
   }
 
   .sp-footer--accent-left {
+    border-left-style: solid;
     border-left-width: var(--sp-footer-accent-thickness);
     border-left-color: var(--sp-component-footer-accent-color);
   }
@@ -4901,6 +5113,12 @@
 
   .sp-text--accent {
     color: var(--sp-text-on-page-accent);
+  }
+
+  /* The theme's action colour (action.onPage, spectre-tokens 4.15.0), for
+     icons and inline marks that should match an action button. */
+  .sp-text--action {
+    color: var(--sp-action-on-page);
   }
 
   /* on-dark/inverse content islands — see TODO.md "Requested by
@@ -6420,6 +6638,13 @@
     --sp-component-switch-width: var(--sp-space-40);
     --sp-component-switch-height: var(--sp-space-24);
     --sp-component-switch-thumb: var(--sp-space-20);
+    --sp-component-switch-track-checked: var(--sp-switch-track-checked-bg);
+  }
+
+  /* The theme's action colour (action.bg, spectre-tokens 4.15.0) for the
+     checked track. */
+  .sp-switch--action {
+    --sp-component-switch-track-checked: var(--sp-action-bg);
   }
 
   .sp-switch--sm {
@@ -6459,7 +6684,7 @@
   .sp-switch:checked,
   .sp-switch--checked,
   .sp-switch[aria-checked="true"] {
-    background-color: var(--sp-switch-track-checked-bg);
+    background-color: var(--sp-component-switch-track-checked);
   }
 
   .sp-switch:checked::before,

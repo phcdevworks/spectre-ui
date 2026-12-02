@@ -6,6 +6,68 @@ reflects package releases published to npm.
 
 ## [Unreleased]
 
+## [5.10.0] - 2026-12-02
+
+**Release Title:** Action Theme and Dark Mode Hardening
+
+Contract change type: additive
+
+### Added
+
+- A manual `Publish to npm` GitHub Actions workflow publishes a tagged release
+  through npm Trusted Publishing (OIDC), so no npm token is stored. It refuses
+  to publish a version without a `v<version>` tag or one already on npm.
+- `npm publish` now runs the full `npm run check` gate first through a
+  `prepublishOnly` script.
+- Opt-in action colour (`action.*`, `spectre-tokens` 4.15.0) across the
+  components that sit beside an action button, requested by downstream
+  integrations:
+  - `accentColor: 'action'` on `getCardClasses` (rail in `action.rail`) and
+    `getFooterClasses` (`.sp-card--accent-action`, `.sp-footer--accent-action`).
+  - `getSwitchClasses({ tone: 'action' })` paints the checked track in
+    `action.bg` (`.sp-switch--action`).
+  - `getTextClasses({ variant: 'action' })` emits `.sp-text--action`, for
+    icons and inline marks.
+  - `getLinkClasses({ tone: 'action' })` emits `.sp-link--action`: one action
+    colour in every state, including visited, with a stronger underline on
+    hover.
+  - `linkTone: 'action'` on `getNavClasses` (`.sp-nav--links-action`: link
+    hover and the active link) and `getFooterClasses`
+    (`.sp-footer--links-action`: link and chip hovers).
+  - `actionOutline` and `actionGhost` button variants: the secondary and ghost
+    shapes in `action.onPage`.
+
+  The footer's action step follows the footer's own palette (`action-400` on
+  the dark default, `action-700` on `light`). Default links, nav, secondary,
+  and ghost buttons keep their published colours.
+
+### Changed
+
+- `appearance: 'system'` footers follow the nearest `data-spectre-theme`
+  (`light` and `high-contrast` pick the light palette, `dark` the dark one,
+  `system` the OS preference) instead of the OS preference alone, so a site
+  with a theme switch no longer shows the other mode's footer. A page with
+  no theme attribute still follows the OS preference.
+- The `@phcdevworks/spectre-ui/icons` entry now carries Lucide 1.85.0 (2,486
+  icons and aliases) and `icons/brands` carries `simple-icons` 16.39.0 (3,371
+  icons), adding names without removing any previously exported one.
+- The `components.css` size budget in `tests/css-entrypoints.test.ts` rises
+  from 430000 to 450000 bytes for the work above.
+
+### Fixed
+
+- Footer and nav accent rails now render. `.sp-footer--accent-*` and
+  `.sp-nav--accent-*` set a border width and colour but no style, so
+  `accent` drew nothing on either.
+- In dark mode, ghost and link buttons (and the ghost icon box) use a light
+  sky text step instead of the dark sky blue `buttons.ghost`/`buttons.link`
+  publish for every mode, and the ghost hover tint uses the dark secondary
+  hover roles instead of a near-white fill.
+- In dark mode, the neutral icon box sits on `neutral-800` instead of a white
+  tile.
+- In dark mode, the neutral card accent rail uses `neutral-400`, so it no
+  longer blends into the dark card and its outline.
+
 ## [5.9.0] - 2026-11-16
 
 **Release Title:** Icon Library Refresh

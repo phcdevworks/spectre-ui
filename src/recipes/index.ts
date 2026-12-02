@@ -146,7 +146,8 @@ export {
   type NavRecipeOptions,
   type NavLinkRecipeOptions,
   type NavAccentEdge,
-  type NavAccentColor
+  type NavAccentColor,
+  type NavLinkTone
 } from './nav'
 
 export {
@@ -180,7 +181,8 @@ export {
   type FooterAccentEdge,
   type FooterAccentColor,
   type FooterAppearance,
-  type FooterSurface
+  type FooterSurface,
+  type FooterLinkTone
 } from './footer'
 
 export {
@@ -452,7 +454,8 @@ export {
 export {
   getSwitchClasses,
   type SwitchRecipeOptions,
-  type SwitchSize
+  type SwitchSize,
+  type SwitchTone
 } from './switch'
 
 export {

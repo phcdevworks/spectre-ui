@@ -310,7 +310,7 @@ const SEMANTIC_ROLE_PAIR_RULES: SemanticRolePairRule[] = [
   {
     name: 'Icon Box Neutral',
     backgroundProperty: '--sp-component-iconbox-neutral-bg',
-    allowedBackgrounds: ['var(--sp-color-neutral-50)'],
+    allowedBackgrounds: ['var(--sp-color-neutral-50)', 'var(--sp-color-neutral-800)'],
     textProperty: '--sp-component-iconbox-neutral-text',
     allowedTexts: ['var(--sp-badge-neutral-text)'],
   },

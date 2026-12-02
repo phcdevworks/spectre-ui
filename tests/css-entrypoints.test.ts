@@ -196,7 +196,12 @@ const ENTRYPOINT_CONTRACTS = [
     // accent roles, and table caption/footer and select option rules.
     // Raised again 2026-10-15 (components.css grew to 409357 bytes): the
     // spectre-tokens ^4.14.0 token block and the sp-text--7xl–9xl presets.
-    maxBytes: 430000
+    // Raised again 2026-12-02 (components.css grew to 441219 bytes): the
+    // theme-resolved system footer palette on every themed element, the
+    // action outline/ghost buttons and action tones, and the dark-mode
+    // ghost, link, icon box, and card rail overrides. A deliberate, scoped
+    // increase, not a regression.
+    maxBytes: 450000
   },
   {
     fileName: 'utilities.css',

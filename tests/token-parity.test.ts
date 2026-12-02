@@ -91,10 +91,8 @@ const INTENTIONALLY_UNREFERENCED: Record<string, string> = {
   '--sp-action-100': 'consumed through the token action roles',
   '--sp-action-200': 'consumed through the token action roles',
   '--sp-action-300': 'consumed through the token action roles',
-  '--sp-action-400': 'consumed through the token action roles',
   '--sp-action-500': 'consumed through the token action roles',
   '--sp-action-600': 'consumed through the token action roles',
-  '--sp-action-700': 'consumed through the token action roles',
   '--sp-action-800': 'consumed through the token action roles',
   '--sp-action-900': 'consumed through the token action roles'
 }

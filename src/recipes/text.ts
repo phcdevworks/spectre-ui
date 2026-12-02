@@ -31,6 +31,11 @@ const TEXT_VARIANTS = {
    */
   accent: true,
   /**
+   * The theme's action colour (`action.onPage`, `spectre-tokens` 4.15.0),
+   * for icons and inline marks that should match an action button.
+   */
+  action: true,
+  /**
    * For text placed on a `surface.inverse`-backed background (a photo card,
    * a brand-dark card body, a utility bar) that isn't owned by the page's
    * own light/dark mode. See TODO.md "Requested by Downstream" /
@@ -219,6 +224,7 @@ export function getTextClasses(opts: TextRecipeOptions = {}): string {
     meta: 'sp-text--meta',
     brand: 'sp-text--brand',
     accent: 'sp-text--accent',
+    action: 'sp-text--action',
     onInverse: 'sp-text--on-inverse',
     onInverseMuted: 'sp-text--on-inverse-muted',
     onInverseBrand: 'sp-text--on-inverse-brand',

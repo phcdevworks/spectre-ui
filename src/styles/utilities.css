@@ -2253,6 +2253,24 @@
     color: var(--sp-link-on-inverse-hover);
   }
 
+  /* The theme's action colour (action.onPage, spectre-tokens 4.15.0). One
+     colour for every state, including :visited, so the link keeps matching
+     an action button; hover strengthens the underline instead. */
+  .sp-link--action {
+    color: var(--sp-action-on-page);
+    text-decoration-color: color-mix(in srgb, var(--sp-action-on-page) 40%, transparent);
+  }
+
+  .sp-link--action:hover {
+    color: var(--sp-action-on-page);
+    text-decoration-color: var(--sp-action-on-page);
+  }
+
+  .sp-link--action:active,
+  .sp-link--action:visited {
+    color: var(--sp-action-on-page);
+  }
+
   /* Text decoration thickness and underline offset from
      textDecoration.{thickness,offset} (spectre-tokens 4.13.0). */
   .sp-decoration-thin {

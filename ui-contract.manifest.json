@@ -358,6 +358,8 @@
         "success",
         "cta",
         "action",
+        "actionOutline",
+        "actionGhost",
         "accent",
         "accentOutline",
         "inverse",
@@ -612,6 +614,7 @@
         "meta",
         "brand",
         "accent",
+        "action",
         "onInverse",
         "onInverseMuted",
         "onInverseBrand",
@@ -657,7 +660,7 @@
     },
     "link": {
       "fn": "getLinkClasses",
-      "tones": ["default", "onInverse"],
+      "tones": ["default", "onInverse", "action"],
       "decorations": ["thin", "base", "thick"],
       "underlineOffsets": ["sm", "md", "lg"]
     },
@@ -778,7 +781,8 @@
     },
     "switch": {
       "fn": "getSwitchClasses",
-      "sizes": ["sm", "md", "lg"]
+      "sizes": ["sm", "md", "lg"],
+      "tones": ["default", "action"]
     },
     "range": {
       "fn": "getRangeClasses"

@@ -1,0 +1,60 @@
+name: Publish to npm
+
+# Manual by design. Run it from the Actions tab after the release commit and
+# v<version> tag are pushed. Auth is npm Trusted Publishing (OIDC): no npm
+# token is stored.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish-npm
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Validate and publish
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # No dependency cache: a release build installs from the lockfile only.
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.x
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      # Same pinned npm as CI; Trusted Publishing needs npm 11.5.1 or later.
+      - name: Install pinned npm
+        run: |
+          npm install -g --prefix "$RUNNER_TEMP/npm" "$(node -p "require('./package.json').packageManager")"
+          echo "$RUNNER_TEMP/npm/bin" >> "$GITHUB_PATH"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Refuse an unreleased or already-published version
+        run: |
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          if ! git ls-remote --exit-code --tags origin "refs/tags/v$version" > /dev/null; then
+            echo "::error::Tag v$version does not exist. Cut the release before publishing."
+            exit 1
+          fi
+          if npm view "$name@$version" version > /dev/null 2>&1; then
+            echo "::error::$name@$version is already on npm."
+            exit 1
+          fi
+
+      # prepublishOnly runs the full npm run check gate first.
+      - name: Publish
+        run: npm publish

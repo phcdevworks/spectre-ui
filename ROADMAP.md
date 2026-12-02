@@ -51,6 +51,7 @@ file does not restate delivered work.
 | 24    | `spectre-tokens` 4.14.0 font scale — every direct `--sp-font-*` use in a component moved one step up so it keeps its size, `.sp-text--7xl`–`9xl` presets, `.sp-font-size-{px}` utilities; `.sp-prose` blockquote top spacing fix requested by `spectre-base` on 2026-10-11; mega/viewport dropdown menu height cap raised from 70vh to 90vh | 5.6.0                     |
 | 25    | Recipe reachability — every token-backed class family reachable through a recipe so framework adapters can wrap it: `getTextClasses` `fontSize` (`12`–`128`), `tracking`, `decoration`, `underlineOffset`, `tabularNums`, `balance`; new `getLinkClasses`, `getSurfaceClasses`, `getDividerClasses`, `getElevationClasses`, `getChartColorClasses`, `getMotionClasses`, `getSpacingClasses`, `getLayoutClasses`, `getColorClasses`, `getPaletteClasses`, `getBorderClasses`, `getShadowClasses`, `getOpacityClasses`, `getZIndexClasses`, `getIconSizeClasses`, `getAspectRatioClasses`; responsive `getGridClasses({ columns })`; md/lg `order: 'none'` reset; recipe option maps generated from tokens (`src/internal/utility-scales.generated.ts`); every class in `utilities.generated.css` and `utilities.css` recipe-reachable, enforced by `tests/utility-recipe-parity.test.ts` | 5.7.0                     |
 | 26    | `spectre-tokens` 4.15.0 parity and child-theme gaps — `action` button variant, stat `unitTone: 'action'`, quote `accentColor: 'action'`, and footer `surface: 'action'` on the theme-selectable `action.*` role; heading and display presets confirmed to follow the mobile-first roles; listed component text roles lifted to the 16px `--sp-min-text-size` floor; `getProseClasses({ size })`; `getIconBoxClasses({ iconSize })`; nav/footer container seam fixed for the `<sp-container>` host, all requested by `spectre-base` on 2026-10-23; sidebar group icon/content recipes and summary/toggle forced states, with every component class now recipe-reachable (enforced by `tests/component-recipe-reachability.test.ts`); `./icons` subpath with the Lucide 1.61.0 icon set as tree-shakeable SVG data, plus `./icons/mdi`, `./icons/brands`, and `./icons/fa-{solid,regular,brands}` (15,859 icons in all), an icon-name snapshot guard, and consumer checks from the packed tarball in vanilla DOM, CommonJS, Lit SSR, Astro, and TypeScript | 5.8.0                     |
+| 27    | Downstream contract gaps reported on 2026-11-26 and 2026-12-02 — footer and nav accent rails render (missing `border-*-style`); `appearance: 'system'` footer follows the nearest `data-spectre-theme`; opt-in action colour on card/footer `accentColor`, switch `tone`, `getTextClasses({ variant: 'action' })`, `getLinkClasses({ tone: 'action' })`, nav/footer `linkTone`, and `actionOutline`/`actionGhost` buttons; dark-mode text for ghost and link buttons, dark neutral icon box, and visible dark neutral card rail; manual npm Trusted Publishing workflow | 5.10.0 |
 
 Phase 4f (Icon/AspectRatio recipes) was dropped, not delivered — see "What's
 Next" below.
@@ -67,6 +68,10 @@ icon-box glyph size, and the nav/footer container seam. It shipped in 5.8.0
 (2026-10-23); downstream repos can update to `^5.8.0`. Future
 token releases are caught by `tests/token-parity.test.ts`, which fails until
 every newly published variable has a consumer here.
+
+Phase 27 closes the gaps reported by downstream integrations on 2026-11-26
+and 2026-12-02. It shipped in 5.10.0 (2026-12-02), so downstream consumers
+can drop their local workarounds and adapters can expose the new options.
 
 A cross-repo item remains:
 

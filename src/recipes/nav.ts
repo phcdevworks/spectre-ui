@@ -21,6 +21,16 @@ const NAV_ACCENT_COLORS = {
   accent: true
 } as const
 
+const NAV_LINK_TONES = {
+  default: true,
+  /**
+   * Link hover and the active link in the theme's action colour
+   * (`action.onPage`, `spectre-tokens` 4.15.0).
+   */
+  action: true
+} as const
+
+export type NavLinkTone = keyof typeof NAV_LINK_TONES
 export type NavAlign = keyof typeof ALIGN_MAP
 export type NavAccentEdge = keyof typeof NAV_ACCENT_EDGES
 export type NavAccentColor = keyof typeof NAV_ACCENT_COLORS
@@ -38,6 +48,7 @@ export interface NavRecipeOptions {
    */
   accent?: NavAccentEdge
   accentColor?: NavAccentColor
+  linkTone?: NavLinkTone
 }
 
 export function getNavClasses(opts: NavRecipeOptions = {}): string {
@@ -48,7 +59,15 @@ export function getNavClasses(opts: NavRecipeOptions = {}): string {
     align: alignInput,
     accent: accentInput,
     accentColor: accentColorInput,
+    linkTone: linkToneInput,
   } = opts
+
+  const linkTone = resolveOption({
+    name: 'nav link tone',
+    value: linkToneInput,
+    allowed: NAV_LINK_TONES,
+    fallback: 'default'
+  })
 
   const align = alignInput
     ? resolveOption({
@@ -85,6 +104,7 @@ export function getNavClasses(opts: NavRecipeOptions = {}): string {
     sticky && 'sp-nav--sticky',
     fullWidth && 'sp-nav--full',
     align && `sp-nav--align-${align}`,
+    linkTone === 'action' && 'sp-nav--links-action',
     accentEdgeClass,
     accentColorClass
   )

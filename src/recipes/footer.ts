@@ -16,7 +16,12 @@ const FOOTER_ACCENT_COLORS = {
   warning: true,
   danger: true,
   cta: true,
-  accent: true
+  accent: true,
+  /**
+   * The theme's action colour, set with `data-spectre-action` on `<html>`
+   * (`spectre-tokens` 4.15.0).
+   */
+  action: true
 } as const
 
 const FOOTER_APPEARANCES = {
@@ -34,6 +39,16 @@ const FOOTER_SURFACES = {
   action: true
 } as const
 
+const FOOTER_LINK_TONES = {
+  default: true,
+  /**
+   * Link and chip hovers in the theme's action colour, in the step that
+   * reads on the footer's palette.
+   */
+  action: true
+} as const
+
+export type FooterLinkTone = keyof typeof FOOTER_LINK_TONES
 export type FooterAppearance = keyof typeof FOOTER_APPEARANCES
 export type FooterSurface = keyof typeof FOOTER_SURFACES
 export type FooterAccentEdge = keyof typeof FOOTER_ACCENT_EDGES
@@ -66,6 +81,7 @@ export interface FooterRecipeOptions {
    * background.
    */
   surface?: FooterSurface
+  linkTone?: FooterLinkTone
 }
 
 export function getFooterClasses(opts: FooterRecipeOptions = {}): string {
@@ -76,7 +92,15 @@ export function getFooterClasses(opts: FooterRecipeOptions = {}): string {
     accentColor: accentColorInput,
     appearance: appearanceInput,
     surface: surfaceInput,
+    linkTone: linkToneInput,
   } = opts
+
+  const linkTone = resolveOption({
+    name: 'footer link tone',
+    value: linkToneInput,
+    allowed: FOOTER_LINK_TONES,
+    fallback: 'default'
+  })
 
   const surface =
     surfaceInput === undefined
@@ -121,6 +145,7 @@ export function getFooterClasses(opts: FooterRecipeOptions = {}): string {
     fullWidth && 'sp-footer--full',
     appearance !== 'dark' && `sp-footer--${appearance}`,
     surface && `sp-footer--surface-${surface}`,
+    linkTone === 'action' && 'sp-footer--links-action',
     accentEdgeClass,
     accentColorClass
   )
