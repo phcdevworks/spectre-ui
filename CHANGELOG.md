@@ -6,6 +6,10 @@ reflects package releases published to npm.
 
 ## [Unreleased]
 
+## [5.11.0] - 2026-12-05
+
+**Release Title:** Decorative Patterns and CSS Validation
+
 Contract change type: additive
 
 ### Added
