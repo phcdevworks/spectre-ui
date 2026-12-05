@@ -1,5 +1,5 @@
 {
-  "version": "3.5.0",
+  "version": "3.6.0",
   "cssEntrypoints": [
     "@phcdevworks/spectre-ui/index.css",
     "@phcdevworks/spectre-ui/base.css",
@@ -53,6 +53,21 @@
       "nameSnapshot": "scripts/icon-snapshots/fa-brands.json"
     }
   ],
+  "patternEntrypoint": {
+    "subpath": "@phcdevworks/spectre-ui/patterns",
+    "source": "src/patterns/patterns.ts",
+    "cssGenerator": "scripts/build-patterns.ts",
+    "cssOutput": "src/styles/patterns.generated.css",
+    "exports": ["patternNames", "patternSet"],
+    "types": ["PatternDefinition", "PatternName", "PatternNode"]
+  },
+  "bin": {
+    "spectre-validate-css": {
+      "source": "src/cli/validate-css.ts",
+      "output": "dist/cli/validate-css.js",
+      "rules": ["hex-color", "bare-length"]
+    }
+  },
   "generatedUtilityClasses": {
     "source": "scripts/build-utilities.ts",
     "output": "src/styles/utilities.generated.css",
@@ -344,7 +359,11 @@
       "getStatLabelClasses",
       "getSectionHeadClasses",
       "getSectionHeadTitleClasses",
-      "getSectionHeadLeadClasses"
+      "getSectionHeadLeadClasses",
+      "getPrintClasses",
+      "getPatternClasses",
+      "getFadeClasses",
+      "getShimmerClasses"
     ]
   },
   "recipeFamilies": {
@@ -530,7 +549,8 @@
     },
     "prose": {
       "fn": "getProseClasses",
-      "sizes": ["md", "lg", "xl"]
+      "sizes": ["md", "lg", "xl"],
+      "linkTones": ["default", "action"]
     },
     "grid": {
       "fn": "getGridClasses",
@@ -615,6 +635,7 @@
         "brand",
         "accent",
         "action",
+        "actionRail",
         "onInverse",
         "onInverseMuted",
         "onInverseBrand",
@@ -641,7 +662,7 @@
         "8xl",
         "9xl"
       ],
-      "families": ["sans", "serif", "mono"],
+      "families": ["sans", "serif", "mono", "heading", "body"],
       "transforms": ["none", "uppercase", "lowercase", "capitalize"],
       "weights": [400, 500, 600, 700, 800, 900],
       "leadings": ["none", "tight", "snug", "normal", "relaxed", "loose"],
@@ -823,6 +844,54 @@
       "fn": "getLogoCloudClasses",
       "sizes": ["sm", "md", "lg"],
       "fills": ["subtle", "card", "none"]
+    },
+    "print": {
+      "fn": "getPrintClasses"
+    },
+    "pattern": {
+      "fn": "getPatternClasses",
+      "patterns": [
+        "dots",
+        "grid",
+        "cross",
+        "plus",
+        "diagonal",
+        "horizontal",
+        "vertical",
+        "checker",
+        "zigzag",
+        "waves",
+        "topographic",
+        "circuit",
+        "hexagons",
+        "triangles",
+        "isometric",
+        "noise"
+      ],
+      "densities": ["sm", "md", "lg", "xl"],
+      "weights": ["sm", "md", "lg"],
+      "opacities": ["subtle", "muted", "strong"],
+      "tokenGroup": "--sp-pattern-*"
+    },
+    "fade": {
+      "fn": "getFadeClasses",
+      "fades": [
+        "radial",
+        "top",
+        "right",
+        "bottom",
+        "left",
+        "topLeft",
+        "topRight",
+        "bottomLeft",
+        "bottomRight"
+      ],
+      "tokenGroup": "--sp-fade-*"
+    },
+    "shimmer": {
+      "fn": "getShimmerClasses",
+      "targets": ["pattern", "text"],
+      "tokenGroup": "--sp-shimmer-*, --sp-duration-ambient"
     }
   }
 }

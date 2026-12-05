@@ -111,7 +111,10 @@ const ENTRYPOINT_CONTRACTS = [
     // Raised again 2026-10-15 (base.css grew to 186477 bytes) for the
     // spectre-tokens ^4.14.0 bump: font 7xl–9xl presets and the numeric
     // --sp-font-size-* scale in the standalone token block.
-    maxBytes: 203000
+    // Raised again 2026-12-05 (base.css grew to 205113 bytes): the
+    // spectre-tokens ^4.17.0 token block (role font families, decorative
+    // namespace, two palettes) and the [hidden] and text-wrap base rules.
+    maxBytes: 210000
   },
   {
     fileName: 'components.css',
@@ -309,7 +312,12 @@ const ENTRYPOINT_CONTRACTS = [
     // head recipe, and text-decoration utilities.
     // Raised again 2026-10-15 (utilities.css grew to 588377 bytes): the
     // spectre-tokens ^4.14.0 token block and the sp-font-size-* utilities.
-    maxBytes: 605500
+    // Raised again 2026-12-05 (utilities.css grew to 628834 bytes): the
+    // spectre-tokens ^4.17.0 token block and palette utilities for its two
+    // new hues, the decorative pattern layer (SVG tile masks, fades,
+    // shimmer, gradient text), print utilities, and the prose link scope.
+    // A deliberate, scoped increase, not a regression.
+    maxBytes: 640000
   }
 ] as const
 

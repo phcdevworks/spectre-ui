@@ -568,7 +568,29 @@ export const PALETTE_COLORS = [
   'phcdevworks-paper-700',
   'phcdevworks-paper-800',
   'phcdevworks-paper-900',
-  'phcdevworks-paper-950'
+  'phcdevworks-paper-950',
+  'bradpotts-teal-50',
+  'bradpotts-teal-100',
+  'bradpotts-teal-200',
+  'bradpotts-teal-300',
+  'bradpotts-teal-400',
+  'bradpotts-teal-500',
+  'bradpotts-teal-600',
+  'bradpotts-teal-700',
+  'bradpotts-teal-800',
+  'bradpotts-teal-900',
+  'bradpotts-teal-950',
+  'bradpotts-ink-50',
+  'bradpotts-ink-100',
+  'bradpotts-ink-200',
+  'bradpotts-ink-300',
+  'bradpotts-ink-400',
+  'bradpotts-ink-500',
+  'bradpotts-ink-600',
+  'bradpotts-ink-700',
+  'bradpotts-ink-800',
+  'bradpotts-ink-900',
+  'bradpotts-ink-950'
 ] as const
 
 export const SEMANTIC_COLORS = [
@@ -763,7 +785,8 @@ export const DURATION_STEPS = [
   'slow',
   'slower',
   'long',
-  'slowest'
+  'slowest',
+  'ambient'
 ] as const
 
 export const EASING_STEPS = [

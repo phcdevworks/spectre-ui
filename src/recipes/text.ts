@@ -36,6 +36,11 @@ const TEXT_VARIANTS = {
    */
   action: true,
   /**
+   * The action rail shade (`action.rail`), the step the card and footer
+   * accent rails use, for icons and decoration that should match a rail.
+   */
+  actionRail: true,
+  /**
    * For text placed on a `surface.inverse`-backed background (a photo card,
    * a brand-dark card body, a utility bar) that isn't owned by the page's
    * own light/dark mode. See TODO.md "Requested by Downstream" /
@@ -61,6 +66,14 @@ const TEXT_FAMILIES = {
   sans: true,
   serif: true,
   mono: true,
+  /**
+   * The heading role family (`--sp-font-family-heading`, `spectre-tokens`
+   * 4.17.0), for text that should look like a heading without being one,
+   * such as a wordmark.
+   */
+  heading: true,
+  /** The body role family (`--sp-font-family-body`, `spectre-tokens` 4.17.0). */
+  body: true,
 } as const
 
 const TEXT_TRANSFORMS = {
@@ -185,6 +198,21 @@ export interface TextRecipeOptions {
   tabularNums?: boolean
   /** Balanced line wrapping so a short headline does not end on an orphan. */
   balance?: boolean
+  /**
+   * `text-wrap: pretty`, so the last line of running text is not a lone
+   * word. Paragraphs and list items get it from the base layer already.
+   */
+  pretty?: boolean
+  /**
+   * `overflow-wrap: anywhere`, so a long unbroken string (an identifier, a
+   * URL) wraps instead of widening its container.
+   */
+  breakAnywhere?: boolean
+  /**
+   * Paints the text with the action gradient (`--sp-gradient-action`,
+   * `spectre-tokens` 4.17.0). Forced-colors mode shows plain text.
+   */
+  gradient?: boolean
 }
 
 export function getTextClasses(opts: TextRecipeOptions = {}): string {
@@ -201,6 +229,9 @@ export function getTextClasses(opts: TextRecipeOptions = {}): string {
     underlineOffset: underlineOffsetInput,
     tabularNums = false,
     balance = false,
+    pretty = false,
+    breakAnywhere = false,
+    gradient = false,
   } = opts
 
   const size = resolveOption({
@@ -225,6 +256,7 @@ export function getTextClasses(opts: TextRecipeOptions = {}): string {
     brand: 'sp-text--brand',
     accent: 'sp-text--accent',
     action: 'sp-text--action',
+    actionRail: 'sp-text--action-rail',
     onInverse: 'sp-text--on-inverse',
     onInverseMuted: 'sp-text--on-inverse-muted',
     onInverseBrand: 'sp-text--on-inverse-brand',
@@ -330,6 +362,9 @@ export function getTextClasses(opts: TextRecipeOptions = {}): string {
     decoration && `sp-decoration-${decoration}`,
     underlineOffset && `sp-underline-offset-${underlineOffset}`,
     tabularNums && 'sp-tabular-nums',
-    balance && 'sp-text-balance'
+    balance && 'sp-text-balance',
+    pretty && 'sp-text-pretty',
+    breakAnywhere && 'sp-break-anywhere',
+    gradient && 'sp-text-gradient'
   )
 }

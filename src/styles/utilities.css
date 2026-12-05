@@ -1,4 +1,5 @@
 @import "./utilities.generated.css";
+@import "./patterns.generated.css";
 
 /* Layout primitives that share a CSS property with a spacing utility class
    (gap, column-gap, row-gap) live in @layer components, not @layer
@@ -568,6 +569,8 @@
     color: var(--sp-prose-code-text);
     font-family: var(--sp-font-family-mono);
     font-size: var(--sp-font-sm-size);
+    /* A long identifier wraps instead of widening the page. */
+    overflow-wrap: anywhere;
   }
 
   .sp-prose pre {
@@ -612,6 +615,30 @@
     height: 0;
     border: 0;
     border-top: var(--sp-border-width-base) solid var(--sp-prose-hr);
+  }
+
+  /* component.prose.codeBlock.bg matches the dark card surface, so on a
+     card a code block sits in the page surface instead, as a recessed
+     well. */
+  :where(.sp-card, .sp-bg-surface-card) .sp-prose {
+    --sp-prose-code-block-bg: var(--sp-surface-page);
+  }
+
+  /* Plain links (no class, as rendered Markdown and page copy produce) in
+     the theme's action colour (action.onPage) in every state, like
+     .sp-link--action. The link roles follow too, so the base hover
+     underline and any .sp-link inside match. Works on any wrapper. */
+  .sp-prose--links-action {
+    --sp-link-default: var(--sp-action-on-page);
+    --sp-link-hover: var(--sp-action-on-page);
+    --sp-link-active: var(--sp-action-on-page);
+    --sp-link-visited: var(--sp-action-on-page);
+    --sp-link-underline: color-mix(in srgb, var(--sp-action-on-page) 40%, transparent);
+    --sp-link-underline-hover: var(--sp-action-on-page);
+  }
+
+  .sp-prose--links-action :where(a:not([class])) {
+    color: var(--sp-action-on-page);
   }
 
   .sp-grid-cols-1 {
@@ -735,6 +762,18 @@
 
   .sp-tabular-nums {
     font-variant-numeric: tabular-nums;
+  }
+
+  /* No lone word on the last line, for text that is not a paragraph or list
+     item (those get it from the base layer). */
+  .sp-text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* A long unbroken string (an identifier, a URL) wraps anywhere rather than
+     widening its container. */
+  .sp-break-anywhere {
+    overflow-wrap: anywhere;
   }
 
   .sp-col-span-1 {
@@ -2536,6 +2575,272 @@
 
     50% {
       transform: scale(1.04);
+    }
+  }
+
+  /* PRINT ----------------------------------------------------------------- */
+  /* Hide chrome, keep an entry on one page, and print external link targets
+     after the link text. Accordion panels print open on their own
+     (components.css). */
+  @media print {
+    .sp-print-hide {
+      display: none !important;
+    }
+
+    .sp-print-keep {
+      break-inside: avoid;
+    }
+
+    .sp-print-hrefs a[href^="http"]::after {
+      content: " (" attr(href) ")";
+      overflow-wrap: anywhere;
+    }
+  }
+
+  /* DECORATIVE ------------------------------------------------------------ */
+  /* The pattern layer on the spectre-tokens 4.17.0 decorative namespace.
+     dots, grid, horizontal, and vertical are drawn here from the dot radius
+     and line weight tokens; the other tiles are SVG masks generated into
+     patterns.generated.css from src/patterns/patterns.ts. The
+     --sp-component-pattern-* and --sp-component-fade-image properties are
+     internal plumbing, not tokens. */
+
+  /* A fade mask on its own (an image, a section). On a pattern, the
+     pattern's mask below carries the fade as its top layer. */
+  .sp-fade {
+    -webkit-mask-image: var(--sp-component-fade-image);
+    mask-image: var(--sp-component-fade-image);
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  /* The tile masks a fill of currentColor, so any text or palette utility
+     colours the pattern; the opacity step mixes the fill toward
+     transparent, which leaves .sp-shimmer free to sweep at full strength.
+     The fade layer sits on top and intersects the tile. */
+  .sp-pattern {
+    --sp-component-pattern-cell: var(--sp-pattern-cell-md);
+    --sp-component-pattern-opacity: var(--sp-pattern-opacity-muted);
+    --sp-component-pattern-dot-radius: var(--sp-pattern-dot-radius-md);
+    --sp-component-pattern-line-weight: var(--sp-pattern-line-weight-md);
+    --sp-component-fade-image: linear-gradient(black, black);
+    background-color: color-mix(in srgb, currentColor calc(var(--sp-component-pattern-opacity) * 100%), transparent);
+    -webkit-mask-image: var(--sp-component-fade-image), var(--sp-component-pattern-image);
+    mask-image: var(--sp-component-fade-image), var(--sp-component-pattern-image);
+    -webkit-mask-size: 100% 100%, var(--sp-component-pattern-cell) var(--sp-component-pattern-height);
+    mask-size: 100% 100%, var(--sp-component-pattern-cell) var(--sp-component-pattern-height);
+    -webkit-mask-repeat: no-repeat, repeat;
+    mask-repeat: no-repeat, repeat;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+    pointer-events: none;
+  }
+
+  /* Zero specificity, so a pattern modifier always wins over this default
+     whatever the source order. A gradient has no intrinsic size, so the
+     tiles drawn here set a square cell; the SVG tiles take their height
+     from their viewBox (auto). */
+  :where(.sp-pattern),
+  .sp-pattern--dots {
+    --sp-component-pattern-height: var(--sp-component-pattern-cell);
+    --sp-component-pattern-image: radial-gradient(
+      circle,
+      black var(--sp-component-pattern-dot-radius),
+      transparent calc(var(--sp-component-pattern-dot-radius) * 1.5)
+    );
+  }
+
+  /* One line on the top and left edge of each cell. */
+  .sp-pattern--grid {
+    --sp-component-pattern-height: var(--sp-component-pattern-cell);
+    --sp-component-pattern-image: conic-gradient(
+      from 90deg at var(--sp-component-pattern-line-weight) var(--sp-component-pattern-line-weight),
+      transparent 25%,
+      black 0
+    );
+  }
+
+  .sp-pattern--horizontal {
+    --sp-component-pattern-height: var(--sp-component-pattern-cell);
+    --sp-component-pattern-image: linear-gradient(
+      to bottom,
+      black var(--sp-component-pattern-line-weight),
+      transparent var(--sp-component-pattern-line-weight)
+    );
+  }
+
+  .sp-pattern--vertical {
+    --sp-component-pattern-height: var(--sp-component-pattern-cell);
+    --sp-component-pattern-image: linear-gradient(
+      to right,
+      black var(--sp-component-pattern-line-weight),
+      transparent var(--sp-component-pattern-line-weight)
+    );
+  }
+
+  .sp-pattern--cell-sm {
+    --sp-component-pattern-cell: var(--sp-pattern-cell-sm);
+  }
+
+  .sp-pattern--cell-md {
+    --sp-component-pattern-cell: var(--sp-pattern-cell-md);
+  }
+
+  .sp-pattern--cell-lg {
+    --sp-component-pattern-cell: var(--sp-pattern-cell-lg);
+  }
+
+  .sp-pattern--cell-xl {
+    --sp-component-pattern-cell: var(--sp-pattern-cell-xl);
+  }
+
+  /* Dot radius and line weight for the tiles drawn above; the SVG tiles
+     keep their own proportions. */
+  .sp-pattern--weight-sm {
+    --sp-component-pattern-dot-radius: var(--sp-pattern-dot-radius-sm);
+    --sp-component-pattern-line-weight: var(--sp-pattern-line-weight-sm);
+  }
+
+  .sp-pattern--weight-md {
+    --sp-component-pattern-dot-radius: var(--sp-pattern-dot-radius-md);
+    --sp-component-pattern-line-weight: var(--sp-pattern-line-weight-md);
+  }
+
+  .sp-pattern--weight-lg {
+    --sp-component-pattern-dot-radius: var(--sp-pattern-dot-radius-lg);
+    --sp-component-pattern-line-weight: var(--sp-pattern-line-weight-lg);
+  }
+
+  .sp-pattern--subtle {
+    --sp-component-pattern-opacity: var(--sp-pattern-opacity-subtle);
+  }
+
+  .sp-pattern--muted {
+    --sp-component-pattern-opacity: var(--sp-pattern-opacity-muted);
+  }
+
+  .sp-pattern--strong {
+    --sp-component-pattern-opacity: var(--sp-pattern-opacity-strong);
+  }
+
+  /* Fade shapes, after .sp-pattern so a fade on the pattern element wins
+     over its reset. The named edge or corner is where content stays solid;
+     radial keeps the centre. */
+  .sp-fade--radial {
+    --sp-component-fade-image: radial-gradient(black var(--sp-fade-radial-solid), transparent var(--sp-fade-radial-clear));
+  }
+
+  .sp-fade--top {
+    --sp-component-fade-image: linear-gradient(to bottom, black var(--sp-fade-edge-solid), transparent var(--sp-fade-edge-clear));
+  }
+
+  .sp-fade--right {
+    --sp-component-fade-image: linear-gradient(to left, black var(--sp-fade-edge-solid), transparent var(--sp-fade-edge-clear));
+  }
+
+  .sp-fade--bottom {
+    --sp-component-fade-image: linear-gradient(to top, black var(--sp-fade-edge-solid), transparent var(--sp-fade-edge-clear));
+  }
+
+  .sp-fade--left {
+    --sp-component-fade-image: linear-gradient(to right, black var(--sp-fade-edge-solid), transparent var(--sp-fade-edge-clear));
+  }
+
+  .sp-fade--top-left {
+    --sp-component-fade-image: radial-gradient(at left top, black var(--sp-fade-corner-solid), transparent var(--sp-fade-corner-clear));
+  }
+
+  .sp-fade--top-right {
+    --sp-component-fade-image: radial-gradient(at right top, black var(--sp-fade-corner-solid), transparent var(--sp-fade-corner-clear));
+  }
+
+  .sp-fade--bottom-left {
+    --sp-component-fade-image: radial-gradient(at left bottom, black var(--sp-fade-corner-solid), transparent var(--sp-fade-corner-clear));
+  }
+
+  .sp-fade--bottom-right {
+    --sp-component-fade-image: radial-gradient(at right bottom, black var(--sp-fade-corner-solid), transparent var(--sp-fade-corner-clear));
+  }
+
+  /* Ambient shimmer. The band image is three times the element, and
+     (100% + stop) / 3 places each published band stop in its middle
+     third, so at mid-sweep the band crosses the element at the published
+     band stops and at either end it sits outside. On a pattern the band is
+     currentColor at full strength over the dimmer fill. */
+  .sp-shimmer {
+    background-image: linear-gradient(
+      135deg,
+      transparent calc((100% + var(--sp-shimmer-band-start)) / 3),
+      currentColor calc((100% + var(--sp-shimmer-band-peak)) / 3),
+      transparent calc((100% + var(--sp-shimmer-band-end)) / 3)
+    );
+    background-size: 300% 300%;
+    background-repeat: no-repeat;
+    animation: sp-shimmer var(--sp-duration-ambient) linear infinite;
+  }
+
+  /* The same sweep across text, as a lighter band toward the action text
+     colour. */
+  .sp-text-shimmer {
+    background-image: linear-gradient(
+      110deg,
+      currentColor calc((100% + var(--sp-shimmer-band-start)) / 3),
+      color-mix(in oklab, currentColor, var(--sp-action-text) 50%) calc((100% + var(--sp-shimmer-band-peak)) / 3),
+      currentColor calc((100% + var(--sp-shimmer-band-end)) / 3)
+    );
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: sp-shimmer var(--sp-duration-ambient) linear infinite;
+  }
+
+  /* Text painted with the action gradient, which follows
+     data-spectre-action and the colour mode. */
+  .sp-text-gradient {
+    background-image: var(--sp-gradient-action);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* At rest the band sits outside the element, so a pattern shows its fill
+     and text its own colour. */
+  @media (prefers-reduced-motion: reduce) {
+    .sp-shimmer,
+    .sp-text-shimmer {
+      animation: none;
+    }
+  }
+
+  /* Forced colors drop background images; text paints itself. */
+  @media (forced-colors: active) {
+    .sp-shimmer {
+      animation: none;
+      background-image: none;
+    }
+
+    .sp-text-shimmer,
+    .sp-text-gradient {
+      animation: none;
+      background-image: none;
+      -webkit-text-fill-color: currentColor;
+    }
+  }
+
+  /* The 60% stop is --sp-shimmer-travel (the share of the cycle spent
+     sweeping, then rest): keyframe selectors cannot read var(), and
+     tests/decorative-layer.test.ts keeps the two equal. */
+  @keyframes sp-shimmer {
+    0% {
+      background-position: 100% 100%;
+    }
+
+    60%,
+    100% {
+      background-position: 0% 0%;
     }
   }
 }

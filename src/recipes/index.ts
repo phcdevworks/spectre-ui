@@ -261,7 +261,8 @@ export {
 export {
   getProseClasses,
   type ProseRecipeOptions,
-  type ProseSize
+  type ProseSize,
+  type ProseLinkTone
 } from './prose'
 
 export {
@@ -601,3 +602,23 @@ export {
   type LogoCloudSize,
   type LogoCloudFill
 } from './logo-cloud'
+
+export {
+  getPrintClasses,
+  type PrintRecipeOptions
+} from './print'
+
+export {
+  getPatternClasses,
+  getFadeClasses,
+  getShimmerClasses,
+  type PatternRecipeOptions,
+  type PatternName,
+  type PatternDensity,
+  type PatternWeight,
+  type PatternOpacity,
+  type FadeRecipeOptions,
+  type Fade,
+  type ShimmerRecipeOptions,
+  type ShimmerTarget
+} from './decorative'

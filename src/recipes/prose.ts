@@ -7,7 +7,13 @@ const PROSE_SIZES = {
   xl: true
 } as const
 
+const PROSE_LINK_TONES = {
+  default: true,
+  action: true
+} as const
+
 export type ProseSize = keyof typeof PROSE_SIZES
+export type ProseLinkTone = keyof typeof PROSE_LINK_TONES
 
 export interface ProseRecipeOptions {
   /**
@@ -21,10 +27,28 @@ export interface ProseRecipeOptions {
    * text size.
    */
   size?: ProseSize
+  /**
+   * `action` paints plain links (an `<a>` without a class, as rendered
+   * Markdown and page copy produce) in the theme's action colour
+   * (`action.onPage`) in every state, and points the link roles at it, so
+   * an `sp-link` inside follows too. The class works on any wrapper.
+   */
+  linkTone?: ProseLinkTone
 }
 
 export function getProseClasses(opts: ProseRecipeOptions = {}): string {
-  const { accentMarkers = false, size: sizeInput } = opts
+  const {
+    accentMarkers = false,
+    size: sizeInput,
+    linkTone: linkToneInput
+  } = opts
+
+  const linkTone = resolveOption({
+    name: 'prose link tone',
+    value: linkToneInput,
+    allowed: PROSE_LINK_TONES,
+    fallback: 'default'
+  })
 
   const size =
     sizeInput === undefined
@@ -39,6 +63,7 @@ export function getProseClasses(opts: ProseRecipeOptions = {}): string {
   return cx(
     'sp-prose',
     size && `sp-prose--${size}`,
-    accentMarkers && 'sp-prose--accent-markers'
+    accentMarkers && 'sp-prose--accent-markers',
+    linkTone === 'action' && 'sp-prose--links-action'
   )
 }

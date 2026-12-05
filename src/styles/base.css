@@ -28,6 +28,21 @@
     background-color: var(--sp-surface-page);
   }
 
+  /* The hidden attribute wins over every display rule Spectre sets (stack,
+     flex, and grid utilities and components), so an element can be hidden
+     with `hidden` alone. An !important declaration in the base layer beats
+     declarations in later layers, important or not. `until-found` keeps the
+     browser's own content-visibility behaviour. */
+  [hidden]:not([hidden="until-found" i]) {
+    display: none !important;
+  }
+
+  /* Running text avoids a lone word on its last line. Browsers without
+     support wrap as before. */
+  :where(p, li) {
+    text-wrap: pretty;
+  }
+
   img,
   picture,
   video,

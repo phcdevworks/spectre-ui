@@ -270,7 +270,7 @@ recipe axes may retain documented visual fallbacks.
 | Stack                | `getStackClasses`              | direction: `vertical` `horizontal`, basis: `sidebar`, align: `center` `stretch`, gap: `sm` `md` `lg` `xl` `2xl` `3xl` `4xl`                                                                  | —                                    | —                                                                                                                                                                                                            |
 | Section              | `getSectionClasses`            | spacing: `sm` `md` `lg` `xl` `2xl` `3xl` `4xl`, gap: `sm` `md` `lg` `xl` `2xl` `3xl` `4xl`, hero: `sm` `md` `lg` (replaces `spacing`)                                                        | —                                    | `attached` (drops top padding for a band that belongs to the section above)                                                                                                                                  |
 | Section head         | `getSectionHeadClasses`        | layout: `stacked` `split`, align (stacked): `start` `center`                                                                                                                                 | —                                    | — |
-| Prose                | `getProseClasses`              | —                                                                                                                                                                                            | `md` `lg` `xl`                       | `accentMarkers`                                                                                                                                                                                                            |
+| Prose                | `getProseClasses`              | —                                                                                                                                                                                            | `md` `lg` `xl`                       | `accentMarkers`, `linkTone`: `default` `action` (plain links in `action.onPage`)                                                                                                                                                                                                            |
 | Grid                 | `getGridClasses`               | columns: `1` `2` `3` `4` `6` `12` `auto`                                                                                                                                                     | gap/columnGap/rowGap: `sm` `md` `lg` `xl` `2xl` `3xl` `4xl` | `span`/`offset`/`rowSpan`/`rowOffset`/`order`: `1`–`12`/`0`–`11`/`first`\|`last`\|`none`\|`1`–`12`, per-breakpoint `{ base, md, lg }`                                                                       |
 | Sidebar              | `getSidebarClasses`            | —                                                                                                                                                                                            | —                                    | `bordered`                                                                                                                                                                                                   |
 | Footer               | `getFooterClasses`             | appearance: `dark` (default) `light` `system`, surface: `page` `card` `subtle` `inverse` `hero` `action`                                                                                     | —                                    | `bordered` `fullWidth`, `linkTone`: `default`\|`action`, `accent`: `top`\|`right`\|`bottom`\|`left`, `accentColor`: `neutral`\|`brand`\|`info`\|`success`\|`warning`\|`danger`\|`cta`\|`accent`\|`action`                                                        |
@@ -280,8 +280,8 @@ recipe axes may retain documented visual fallbacks.
 | Textarea             | `getTextareaClasses`           | size: `sm` `md` `lg`, state: `default` `invalid` `success`                                                                                                                                   | —                                    | `fullWidth` `pill` `disabled` `focused` `loading`                                                                                                                                                            |
 | Fieldset             | `getFieldsetClasses`           | —                                                                                                                                                                                            | —                                    | `disabled`                                                                                                                                                                                                   |
 | Label                | `getLabelClasses`              | —                                                                                                                                                                                            | —                                    | `disabled` `required`                                                                                                                                                                                        |
-| Text                 | `getTextClasses`               | color: `default` `muted` `subtle` `meta` `brand` `accent` `action` `onInverse` `onInverseMuted` `onInverseBrand` `onInverseAccent` `onSurface` `onSurfaceMuted` `onSurfaceSubtle` `onSurfaceMeta` `onSurfaceBrand` `onSurfaceAccent`, family: `sans` `serif` `mono` | `xs`–`9xl`                           | —                                                                                                                                                                                                            |
-| Text state           | `getTextClasses`               | `transform`: `none` `uppercase` `lowercase` `capitalize`, `weight`: `400`–`900` (emits `sp-font-{weight}`), `leading`: `none` `tight` `snug` `normal` `relaxed` `loose`, `fontSize`: `12`–`128` (emits `sp-font-size-{px}`), `tracking`: `tightest`–`widest`, `decoration`: `thin` `base` `thick`, `underlineOffset`: `sm` `md` `lg` | — | `tabularNums` `balance` |
+| Text                 | `getTextClasses`               | color: `default` `muted` `subtle` `meta` `brand` `accent` `action` `actionRail` `onInverse` `onInverseMuted` `onInverseBrand` `onInverseAccent` `onSurface` `onSurfaceMuted` `onSurfaceSubtle` `onSurfaceMeta` `onSurfaceBrand` `onSurfaceAccent`, family: `sans` `serif` `mono` `heading` `body` | `xs`–`9xl`                           | —                                                                                                                                                                                                            |
+| Text state           | `getTextClasses`               | `transform`: `none` `uppercase` `lowercase` `capitalize`, `weight`: `400`–`900` (emits `sp-font-{weight}`), `leading`: `none` `tight` `snug` `normal` `relaxed` `loose`, `fontSize`: `12`–`128` (emits `sp-font-size-{px}`), `tracking`: `tightest`–`widest`, `decoration`: `thin` `base` `thick`, `underlineOffset`: `sm` `md` `lg` | — | `tabularNums` `balance` `pretty` `breakAnywhere` `gradient` |
 | Link                 | `getLinkClasses`               | tone: `default` `onInverse` `action`, `decoration`: `thin` `base` `thick`, `underlineOffset`: `sm` `md` `lg` | — | — |
 | Surface              | `getSurfaceClasses`            | surface: `page` `card` `subtle` `overlay` `input` `inverse` `hero` | — | `hover` `selected` `active` |
 | Divider              | `getDividerClasses`            | — | — | — |
@@ -298,6 +298,10 @@ recipe axes may retain documented visual fallbacks.
 | Z-index              | `getZIndexClasses`             | `layer`: `--sp-z-index-*` | — | — |
 | Icon size            | `getIconSizeClasses`           | `size`: `--sp-icon-*` | — | — |
 | Aspect ratio         | `getAspectRatioClasses`        | `ratio`: `--sp-aspect-ratio-*` or `auto` | — | — |
+| Print                | `getPrintClasses`              | — | — | `hide` `keep` `hrefs` |
+| Pattern              | `getPatternClasses`            | `pattern`: any `@phcdevworks/spectre-ui/patterns` tile, `density`: `sm` `md` `lg` `xl` (`--sp-pattern-cell-*`), `weight`: `sm` `md` `lg`, `opacity`: `subtle` `muted` `strong` | — | — |
+| Fade                 | `getFadeClasses`               | `fade`: `radial` `top` `right` `bottom` `left` `topLeft` `topRight` `bottomLeft` `bottomRight` | — | — |
+| Shimmer              | `getShimmerClasses`            | `target`: `pattern` `text` | — | — |
 | Heading              | `getHeadingClasses`            | level: `h1`–`h6` (the full `typography.heading` preset)                                                                                                                                      | —                                    | —                                                                                                                                                                                                            |
 | Display              | `getDisplayClasses`            | level: `1`–`6` (the full `typography.display` preset)                                                                                                                                        | —                                    | —                                                                                                                                                                                                            |
 | Lead                 | `getLeadClasses`               | — (the `typography.lead` preset)                                                                                                                                                             | —                                    | —                                                                                                                                                                                                            |
@@ -520,11 +524,17 @@ getFooterClasses({ linkTone: 'action' }) // link and chip hovers
 getNavClasses({ linkTone: 'action' }) // link hover and active link
 getLinkClasses({ tone: 'action' }) // every state, underline strengthens on hover
 getTextClasses({ variant: 'action' }) // .sp-text--action, for icons and marks
+getTextClasses({ variant: 'actionRail' }) // the rail shade, to match a rail
+getProseClasses({ linkTone: 'action' }) // plain <a> in action.onPage
 getSwitchClasses({ tone: 'action' }) // checked track in action.bg
 ```
 
 These are opt-in: the default links, nav, secondary, and ghost buttons keep
-their published colours. The footer's action step follows the footer's own
+their published colours. `linkTone: 'action'` on `getProseClasses` is a scope
+for links that cannot take a class, such as rendered Markdown and page copy:
+every `<a>` without a class inside it takes `action.onPage` in every state,
+and it points the `--sp-link-*` roles at the same colour, so the base hover
+underline and any `sp-link` inside match. The class works on any wrapper. The footer's action step follows the footer's own
 palette (`action-400` on the dark default, `action-700` on `light`), not the
 page mode, because the default footer is dark on a light page.
 
@@ -561,8 +571,9 @@ Motion utilities (`.sp-animate-*`) switch to their published
 
 These primitives are plain CSS classes in `src/styles/utilities.css`. Each one
 is also reachable through a recipe (`getLinkClasses`, `getSurfaceClasses`,
-`getDividerClasses`, and the `getTextClasses` `decoration`, `underlineOffset`,
-`tabularNums`, and `balance` options), because framework adapters such as
+`getDividerClasses`, `getPrintClasses`, and the `getTextClasses`
+`decoration`, `underlineOffset`, `tabularNums`, `balance`, `pretty`,
+`breakAnywhere`, and `gradient` options), because framework adapters such as
 `spectre-ui-astro` can only wrap recipes. `tests/recipe-reachability.test.ts`
 guards this. In plain HTML, apply the class name directly.
 
@@ -578,6 +589,12 @@ guards this. In plain HTML, apply the class name directly.
 | `.sp-surface--inverse`  | `--sp-surface-inverse`                                                       | Background for an on-dark/inverse content island; pairs with the `.sp-text--on-inverse*`/`.sp-link--on-inverse`/`inverse` Badge/Button variants. |
 | `.sp-divider`           | `--sp-surface-divider`                                                       | `<hr>`, section separators, table borders.                                                                                                       |
 | `.sp-text-balance`      | —                                                                            | Balanced line wrapping (`text-wrap: balance`) so a short headline does not end on an orphan word.                                                |
+| `.sp-text-pretty`       | —                                                                            | `text-wrap: pretty` for text that is not a paragraph or list item; `<p>` and `<li>` get it from the base layer. |
+| `.sp-break-anywhere`    | —                                                                            | `overflow-wrap: anywhere`, so a long identifier or URL wraps instead of widening its container. |
+| `.sp-text-gradient`     | `--sp-gradient-action`                                                       | Text painted with the action gradient; plain text in forced-colors mode. |
+| `.sp-print-hide`        | —                                                                            | Hidden when the page prints (site chrome, toggles). |
+| `.sp-print-keep`        | —                                                                            | Kept on one printed page (`break-inside: avoid`). |
+| `.sp-print-hrefs`       | —                                                                            | Scope: external links inside print their target after the link text. |
 | `.sp-tabular-nums`      | —                                                                            | Tabular numerals for figures that repaint in place (countdowns, live prices).                                                                    |
 | `.sp-decoration-{thin\|base\|thick}` | `--sp-text-decoration-thickness-*` | Underline thickness for links and annotated text. |
 | `.sp-underline-offset-{sm\|md\|lg}` | `--sp-text-decoration-offset-*` | Gap between text and its underline. |
@@ -670,10 +687,20 @@ lists, list items, blockquotes, figures, rules, and the space before and after
 headings, which get no type styling) and styles `<del>`, `<ins>`, `<s>`, list
 markers (`getProseClasses({ accentMarkers: true })` for the accent colour),
 the body text size (`getProseClasses({ size: 'lg' })`; `md`, `lg`, or `xl`),
-`<dl>`/`<dt>`/`<dd>`, `<figcaption>`, and `<caption>`. `.sp-table` styles
+`<dl>`/`<dt>`/`<dd>`, `<figcaption>`, and `<caption>`. Inline code wraps a
+long identifier (`overflow-wrap: anywhere`), and inside a card
+(`.sp-card` or `.sp-bg-surface-card`) code blocks sit in `surface.page`, so
+they stay visible where `component.prose.codeBlock.bg` matches the dark card. `.sp-table` styles
 `<caption>` and `<tfoot>`, and `.sp-select` styles options and option groups
 where the engine allows it (`appearance: base-select`). The `sp-font-{weight}`
 utilities resolve through `--sp-font-weight-*`.
+
+The base layer also makes the `hidden` attribute win over every Spectre
+display rule (`[hidden] { display: none !important }`, except
+`hidden="until-found"`) and sets `text-wrap: pretty` on `<p>` and `<li>`.
+When the page holds an `sp-nav--sticky`, in-page anchor jumps are padded
+(`scroll-padding-top`) so a target lands below the nav. Accordion panels print
+open.
 
 ### Root package
 
@@ -868,6 +895,10 @@ Root recipe helper functions:
 - `getTestimonialAuthorTitleClasses`
 - `getTestimonialQuoteClasses`
 - `getToastIconClasses`
+- `getPrintClasses`
+- `getPatternClasses`
+- `getFadeClasses`
+- `getShimmerClasses`
 
 The root package also re-exports the related recipe option, variant, size, and
 state TypeScript types defined by those recipes.
@@ -1009,6 +1040,70 @@ copyleft, share-alike, non-commercial, no-derivatives, or custom licence are
 left out (104 in 16.35.0); CC-BY logos are kept and need attribution to their
 owner. Each licence installs with its package.
 
+### Patterns (`@phcdevworks/spectre-ui/patterns`)
+
+The `./patterns` subpath ships decorative pattern tiles as plain SVG data,
+like `./icons`: `patternNames` and `patternSet`, where each tile has a
+`width`, `height`, `attributes` for its `<svg>`, and `nodes`
+(`[tag, attributes, children?]`). Tiles paint in `currentColor`. Rendering
+stays in the adapters, which can draw a tile as an SVG `<pattern>` sized from
+`--sp-pattern-cell-*`.
+
+```ts
+import { patternNames, patternSet } from '@phcdevworks/spectre-ui/patterns'
+```
+
+Tiles: `dots` `grid` `cross` `plus` `diagonal` `horizontal` `vertical`
+`checker` `zigzag` `waves` `topographic` `circuit` `hexagons` `triangles`
+`isometric` `noise`.
+
+The same tiles ship as CSS on the `spectre-tokens` 4.17.0 `decorative`
+namespace:
+
+```ts
+getPatternClasses({ pattern: 'dots', density: 'lg', opacity: 'subtle' })
+// sp-pattern sp-pattern--dots sp-pattern--cell-lg sp-pattern--weight-md sp-pattern--subtle
+getFadeClasses({ fade: 'bottomRight' }) // sp-fade sp-fade--bottom-right
+getShimmerClasses() // sp-shimmer: a band sweeps across the pattern
+getShimmerClasses({ target: 'text' }) // sp-text-shimmer
+getTextClasses({ gradient: true }) // sp-text-gradient, --sp-gradient-action
+```
+
+- `sp-pattern` masks a fill of `currentColor`, so any text or palette colour
+  utility colours it; give it a size (for example an absolutely positioned
+  layer that fills a hero). `density` sets the tile size, `opacity` mixes the
+  fill toward transparent, and `weight` sets the dot radius and line weight of
+  `dots`, `grid`, `horizontal`, and `vertical` (the other tiles keep their
+  own proportions).
+- `sp-fade` keeps the named place solid and clears away from it: `radial`
+  keeps the centre, an edge or corner keeps that side. It works on its own (an
+  image, a section) or on a pattern element.
+- `sp-shimmer` and `sp-text-shimmer` sweep once per `--sp-duration-ambient`
+  cycle, then rest. Both stop for `prefers-reduced-motion`, and the text
+  effects fall back to plain text in forced-colors mode.
+
+### Token usage check (`spectre-validate-css`)
+
+The package ships a bin that fails when authored styles hold a raw hex colour
+or a bare px/rem length outside `var(--sp-*)`, the same check this package
+runs on itself (`validate:token-usage`). A downstream site can add it to its
+own gate:
+
+```json
+{
+  "scripts": {
+    "validate:tokens": "spectre-validate-css src"
+  }
+}
+```
+
+It reads `.css`, `.scss`, `.sass`, `.less`, and `.pcss` files whole, and
+`.astro`, `.html`, `.vue`, and `.svelte` files through their `<style>` blocks
+and `style` attributes. Paths default to `src`; folders skip `node_modules`,
+`dist`, and dot-folders. A px value on an `@media` line is allowed, since
+media features cannot read `var()`. It prints `file:line:column` for each
+violation and exits 1.
+
 ## Public Contract Guarantees
 
 `ui-contract.manifest.json` defines the public styling contract for this
@@ -1018,6 +1113,8 @@ It covers:
 
 - CSS entry points
 - the `./icons` subpath and its icon-name snapshot
+- the `./patterns` subpath and its tile names
+- the `spectre-validate-css` bin
 - root package constants and recipe function exports
 - recipe families, variants, sizes, and public states
 

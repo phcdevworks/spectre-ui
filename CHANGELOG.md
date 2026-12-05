@@ -6,6 +6,92 @@ reflects package releases published to npm.
 
 ## [Unreleased]
 
+Contract change type: additive
+
+### Added
+
+- The decorative pattern layer, a universal library alongside the icon packs,
+  on the `spectre-tokens` 4.17.0 `decorative` namespace. Requested by two
+  downstream web integrations that hand-build an animated dot grid and a
+  shimmering status code.
+  - A `@phcdevworks/spectre-ui/patterns` subpath ships 16 tiles as plain SVG
+    data (`patternNames`, `patternSet`), like `./icons`: dots, grid, cross,
+    plus, diagonal, horizontal, vertical, checker, zigzag, waves,
+    topographic, circuit, hexagons, triangles, isometric, and noise. Tiles
+    paint in `currentColor`; adapters render them.
+  - `getPatternClasses({ pattern, density, weight, opacity })` emits
+    `sp-pattern sp-pattern--<name>`, which masks a fill of `currentColor`, so
+    any text or palette utility colours it. `density` reads
+    `--sp-pattern-cell-*`, `opacity` `--sp-pattern-opacity-*`, and `weight`
+    the dot radius and line weight of the dots, grid, horizontal, and
+    vertical tiles. The other tiles are SVG masks generated from the
+    `./patterns` data by the new `build:patterns` script, which
+    `validate:patterns` checks in the gate.
+  - `getFadeClasses({ fade })` emits `sp-fade` masks (`radial`, the four
+    edges, and the four corners) from `--sp-fade-*`, for patterns, images,
+    and sections.
+  - `getShimmerClasses({ target })` emits `sp-shimmer` (a band sweeping
+    across a pattern) or `sp-text-shimmer` (the same across text), on
+    `--sp-duration-ambient` and `--sp-shimmer-*`. `getTextClasses({ gradient:
+    true })` emits `sp-text-gradient` (`--sp-gradient-action`). All stop for
+    `prefers-reduced-motion`, and the text effects show plain text in
+    forced-colors mode.
+- A `spectre-validate-css` bin publishes the token-usage check, so a
+  downstream site can fail its own `npm run check` on a raw hex colour or a
+  bare px/rem length outside `var(--sp-*)`. It reads stylesheets whole and
+  `.astro`, `.html`, `.vue`, and `.svelte` files through their `<style>`
+  blocks and `style` attributes. `validate:token-usage` now runs the same
+  code. Requested on behalf of two downstream web integrations whose check
+  had no upstream tool to wire in.
+- `getProseClasses({ linkTone: 'action' })` (`.sp-prose--links-action`): a
+  scope that paints plain links (an `<a>` without a class, as rendered
+  Markdown and page copy produce) in `action.onPage` in every state, and
+  points the `--sp-link-*` roles at it, so the base hover underline and any
+  `sp-link` inside match. Default prose still leaves links alone.
+- `getTextClasses` options, each requested by two downstream web
+  integrations:
+  - `variant: 'actionRail'` (`.sp-text--action-rail`) paints the
+    `action.rail` shade the card and footer rails use.
+  - `family: 'heading'` and `family: 'body'` (`.sp-text--heading`,
+    `.sp-text--body`) read the `spectre-tokens` 4.17.0 role families, for a
+    wordmark or other text that should look like a heading without being
+    one.
+  - `pretty` (`.sp-text-pretty`, `text-wrap: pretty`) and `breakAnywhere`
+    (`.sp-break-anywhere`, `overflow-wrap: anywhere`).
+- `getPrintClasses({ hide, keep, hrefs })`: `.sp-print-hide` hides an
+  element in print, `.sp-print-keep` keeps it on one page, and
+  `.sp-print-hrefs` prints external link targets after the link text.
+  Accordion panels now print open, without the chevron. Requested by two
+  downstream web integrations that keep a local print stylesheet.
+
+### Changed
+
+- `@phcdevworks/spectre-tokens` is now `^4.17.0`, for the role font families,
+  `--sp-duration-ambient`, and the `decorative` namespace.
+- The base layer sets `text-wrap: pretty` on `<p>` and `<li>`, so running
+  text does not end on a lone word. Browsers without support wrap as before.
+- The `hidden` attribute now wins over every Spectre display rule: the base
+  layer sets `[hidden] { display: none !important }` (except
+  `hidden="until-found"`), so a stack or flex utility no longer shows an
+  element marked `hidden`.
+- A page with an `sp-nav--sticky` pads in-page anchor jumps
+  (`scroll-padding-top` on the root) by the nav's block padding, the tallest
+  control height, and one space step, so a target lands below the nav.
+- `.sp-prose` inline code wraps a long unbroken identifier
+  (`overflow-wrap: anywhere`) instead of widening the page on phones.
+- The `@phcdevworks/spectre-ui/icons` entry now carries Lucide 1.87.0, adding
+  12 names without removing any previously exported one.
+- The `base.css` size budget in `tests/css-entrypoints.test.ts` rises from
+  203000 to 210000 bytes and the `utilities.css` budget from 605500 to
+  640000, for the `spectre-tokens` ^4.17.0 token block and the work above.
+
+### Fixed
+
+- `.sp-prose` code blocks stay visible inside a card in dark mode. The
+  `component.prose.codeBlock.bg` token equals the dark card surface, so on
+  a card (`.sp-card` or `.sp-bg-surface-card`) prose code blocks now sit in
+  `surface.page`.
+
 ## [5.10.0] - 2026-12-02
 
 **Release Title:** Action Theme and Dark Mode Hardening

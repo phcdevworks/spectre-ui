@@ -6873,6 +6873,270 @@
     border-color: var(--sp-color-palette-phcdevworks-paper-950);
   }
 
+  .sp-text-bradpotts-teal-50 {
+    color: var(--sp-color-palette-bradpotts-teal-50);
+  }
+
+  .sp-bg-bradpotts-teal-50 {
+    background-color: var(--sp-color-palette-bradpotts-teal-50);
+  }
+
+  .sp-border-bradpotts-teal-50 {
+    border-color: var(--sp-color-palette-bradpotts-teal-50);
+  }
+
+  .sp-text-bradpotts-teal-100 {
+    color: var(--sp-color-palette-bradpotts-teal-100);
+  }
+
+  .sp-bg-bradpotts-teal-100 {
+    background-color: var(--sp-color-palette-bradpotts-teal-100);
+  }
+
+  .sp-border-bradpotts-teal-100 {
+    border-color: var(--sp-color-palette-bradpotts-teal-100);
+  }
+
+  .sp-text-bradpotts-teal-200 {
+    color: var(--sp-color-palette-bradpotts-teal-200);
+  }
+
+  .sp-bg-bradpotts-teal-200 {
+    background-color: var(--sp-color-palette-bradpotts-teal-200);
+  }
+
+  .sp-border-bradpotts-teal-200 {
+    border-color: var(--sp-color-palette-bradpotts-teal-200);
+  }
+
+  .sp-text-bradpotts-teal-300 {
+    color: var(--sp-color-palette-bradpotts-teal-300);
+  }
+
+  .sp-bg-bradpotts-teal-300 {
+    background-color: var(--sp-color-palette-bradpotts-teal-300);
+  }
+
+  .sp-border-bradpotts-teal-300 {
+    border-color: var(--sp-color-palette-bradpotts-teal-300);
+  }
+
+  .sp-text-bradpotts-teal-400 {
+    color: var(--sp-color-palette-bradpotts-teal-400);
+  }
+
+  .sp-bg-bradpotts-teal-400 {
+    background-color: var(--sp-color-palette-bradpotts-teal-400);
+  }
+
+  .sp-border-bradpotts-teal-400 {
+    border-color: var(--sp-color-palette-bradpotts-teal-400);
+  }
+
+  .sp-text-bradpotts-teal-500 {
+    color: var(--sp-color-palette-bradpotts-teal-500);
+  }
+
+  .sp-bg-bradpotts-teal-500 {
+    background-color: var(--sp-color-palette-bradpotts-teal-500);
+  }
+
+  .sp-border-bradpotts-teal-500 {
+    border-color: var(--sp-color-palette-bradpotts-teal-500);
+  }
+
+  .sp-text-bradpotts-teal-600 {
+    color: var(--sp-color-palette-bradpotts-teal-600);
+  }
+
+  .sp-bg-bradpotts-teal-600 {
+    background-color: var(--sp-color-palette-bradpotts-teal-600);
+  }
+
+  .sp-border-bradpotts-teal-600 {
+    border-color: var(--sp-color-palette-bradpotts-teal-600);
+  }
+
+  .sp-text-bradpotts-teal-700 {
+    color: var(--sp-color-palette-bradpotts-teal-700);
+  }
+
+  .sp-bg-bradpotts-teal-700 {
+    background-color: var(--sp-color-palette-bradpotts-teal-700);
+  }
+
+  .sp-border-bradpotts-teal-700 {
+    border-color: var(--sp-color-palette-bradpotts-teal-700);
+  }
+
+  .sp-text-bradpotts-teal-800 {
+    color: var(--sp-color-palette-bradpotts-teal-800);
+  }
+
+  .sp-bg-bradpotts-teal-800 {
+    background-color: var(--sp-color-palette-bradpotts-teal-800);
+  }
+
+  .sp-border-bradpotts-teal-800 {
+    border-color: var(--sp-color-palette-bradpotts-teal-800);
+  }
+
+  .sp-text-bradpotts-teal-900 {
+    color: var(--sp-color-palette-bradpotts-teal-900);
+  }
+
+  .sp-bg-bradpotts-teal-900 {
+    background-color: var(--sp-color-palette-bradpotts-teal-900);
+  }
+
+  .sp-border-bradpotts-teal-900 {
+    border-color: var(--sp-color-palette-bradpotts-teal-900);
+  }
+
+  .sp-text-bradpotts-teal-950 {
+    color: var(--sp-color-palette-bradpotts-teal-950);
+  }
+
+  .sp-bg-bradpotts-teal-950 {
+    background-color: var(--sp-color-palette-bradpotts-teal-950);
+  }
+
+  .sp-border-bradpotts-teal-950 {
+    border-color: var(--sp-color-palette-bradpotts-teal-950);
+  }
+
+  .sp-text-bradpotts-ink-50 {
+    color: var(--sp-color-palette-bradpotts-ink-50);
+  }
+
+  .sp-bg-bradpotts-ink-50 {
+    background-color: var(--sp-color-palette-bradpotts-ink-50);
+  }
+
+  .sp-border-bradpotts-ink-50 {
+    border-color: var(--sp-color-palette-bradpotts-ink-50);
+  }
+
+  .sp-text-bradpotts-ink-100 {
+    color: var(--sp-color-palette-bradpotts-ink-100);
+  }
+
+  .sp-bg-bradpotts-ink-100 {
+    background-color: var(--sp-color-palette-bradpotts-ink-100);
+  }
+
+  .sp-border-bradpotts-ink-100 {
+    border-color: var(--sp-color-palette-bradpotts-ink-100);
+  }
+
+  .sp-text-bradpotts-ink-200 {
+    color: var(--sp-color-palette-bradpotts-ink-200);
+  }
+
+  .sp-bg-bradpotts-ink-200 {
+    background-color: var(--sp-color-palette-bradpotts-ink-200);
+  }
+
+  .sp-border-bradpotts-ink-200 {
+    border-color: var(--sp-color-palette-bradpotts-ink-200);
+  }
+
+  .sp-text-bradpotts-ink-300 {
+    color: var(--sp-color-palette-bradpotts-ink-300);
+  }
+
+  .sp-bg-bradpotts-ink-300 {
+    background-color: var(--sp-color-palette-bradpotts-ink-300);
+  }
+
+  .sp-border-bradpotts-ink-300 {
+    border-color: var(--sp-color-palette-bradpotts-ink-300);
+  }
+
+  .sp-text-bradpotts-ink-400 {
+    color: var(--sp-color-palette-bradpotts-ink-400);
+  }
+
+  .sp-bg-bradpotts-ink-400 {
+    background-color: var(--sp-color-palette-bradpotts-ink-400);
+  }
+
+  .sp-border-bradpotts-ink-400 {
+    border-color: var(--sp-color-palette-bradpotts-ink-400);
+  }
+
+  .sp-text-bradpotts-ink-500 {
+    color: var(--sp-color-palette-bradpotts-ink-500);
+  }
+
+  .sp-bg-bradpotts-ink-500 {
+    background-color: var(--sp-color-palette-bradpotts-ink-500);
+  }
+
+  .sp-border-bradpotts-ink-500 {
+    border-color: var(--sp-color-palette-bradpotts-ink-500);
+  }
+
+  .sp-text-bradpotts-ink-600 {
+    color: var(--sp-color-palette-bradpotts-ink-600);
+  }
+
+  .sp-bg-bradpotts-ink-600 {
+    background-color: var(--sp-color-palette-bradpotts-ink-600);
+  }
+
+  .sp-border-bradpotts-ink-600 {
+    border-color: var(--sp-color-palette-bradpotts-ink-600);
+  }
+
+  .sp-text-bradpotts-ink-700 {
+    color: var(--sp-color-palette-bradpotts-ink-700);
+  }
+
+  .sp-bg-bradpotts-ink-700 {
+    background-color: var(--sp-color-palette-bradpotts-ink-700);
+  }
+
+  .sp-border-bradpotts-ink-700 {
+    border-color: var(--sp-color-palette-bradpotts-ink-700);
+  }
+
+  .sp-text-bradpotts-ink-800 {
+    color: var(--sp-color-palette-bradpotts-ink-800);
+  }
+
+  .sp-bg-bradpotts-ink-800 {
+    background-color: var(--sp-color-palette-bradpotts-ink-800);
+  }
+
+  .sp-border-bradpotts-ink-800 {
+    border-color: var(--sp-color-palette-bradpotts-ink-800);
+  }
+
+  .sp-text-bradpotts-ink-900 {
+    color: var(--sp-color-palette-bradpotts-ink-900);
+  }
+
+  .sp-bg-bradpotts-ink-900 {
+    background-color: var(--sp-color-palette-bradpotts-ink-900);
+  }
+
+  .sp-border-bradpotts-ink-900 {
+    border-color: var(--sp-color-palette-bradpotts-ink-900);
+  }
+
+  .sp-text-bradpotts-ink-950 {
+    color: var(--sp-color-palette-bradpotts-ink-950);
+  }
+
+  .sp-bg-bradpotts-ink-950 {
+    background-color: var(--sp-color-palette-bradpotts-ink-950);
+  }
+
+  .sp-border-bradpotts-ink-950 {
+    border-color: var(--sp-color-palette-bradpotts-ink-950);
+  }
+
   .sp-text-color-brand-50 {
     color: var(--sp-color-brand-50);
   }
@@ -8031,6 +8295,10 @@
 
   .sp-duration-slowest {
     transition-duration: var(--sp-duration-slowest);
+  }
+
+  .sp-duration-ambient {
+    transition-duration: var(--sp-duration-ambient);
   }
 
   .sp-ease-linear {

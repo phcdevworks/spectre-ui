@@ -5,6 +5,11 @@ import { describe, expect, it } from 'vitest'
 import {
   getAspectRatioClasses,
   getBorderClasses,
+  getCardClasses,
+  getFadeClasses,
+  getPatternClasses,
+  getPrintClasses,
+  getShimmerClasses,
   getChartColorClasses,
   getColorClasses,
   getContainerClasses,
@@ -36,6 +41,7 @@ import {
   type SpacingValues
 } from '../src/index'
 import { LAYOUT_AXES } from '../src/recipes/layout'
+import { PATTERN_NAMES as patternNames } from '../src/patterns/patterns'
 import * as scales from '../src/internal/utility-scales.generated'
 
 // Framework adapters (spectre-ui-astro, spectre-components) can only wrap
@@ -163,6 +169,34 @@ add(getLinkClasses({ tone: 'action' }))
 add(getDividerClasses())
 add(getSurfaceClasses({ hover: true, selected: true, active: true }))
 add(getTextClasses({ tabularNums: true, balance: true }))
+add(getTextClasses({ pretty: true, breakAnywhere: true, gradient: true }))
+add(getProseClasses({ linkTone: 'action' }))
+// The prose code-block well is scoped under a card.
+add(getCardClasses())
+add(getPrintClasses({ hide: true, keep: true, hrefs: true }))
+for (const pattern of patternNames) {
+  for (const density of ['sm', 'md', 'lg', 'xl'] as const) {
+    for (const weight of ['sm', 'md', 'lg'] as const) {
+      for (const opacity of ['subtle', 'muted', 'strong'] as const) {
+        add(getPatternClasses({ pattern, density, weight, opacity }))
+      }
+    }
+  }
+}
+for (const fade of [
+  'radial',
+  'top',
+  'right',
+  'bottom',
+  'left',
+  'topLeft',
+  'topRight',
+  'bottomLeft',
+  'bottomRight'
+] as const) {
+  add(getFadeClasses({ fade }))
+}
+for (const target of ['pattern', 'text'] as const) add(getShimmerClasses({ target }))
 for (const decoration of ['thin', 'base', 'thick'] as const) add(getTextClasses({ decoration }))
 for (const underlineOffset of ['sm', 'md', 'lg'] as const) add(getTextClasses({ underlineOffset }))
 for (const shadow of ['soft', 'strong'] as const) add(getShadowClasses({ shadow }))

@@ -265,6 +265,9 @@ describe('getProseClasses', () => {
           if (decl.prop !== 'margin-top') hasHeadingRule = true
         })
       }
+      // The opt-in linkTone: 'action' scope is the one prose rule that
+      // paints links; default prose leaves them to the theme.
+      if (rule.selector.startsWith('.sp-prose--links-action')) return
       if (/\ba\b/.test(rule.selector)) hasLinkRule = true
     })
 

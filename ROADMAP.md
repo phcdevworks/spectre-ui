@@ -52,6 +52,7 @@ file does not restate delivered work.
 | 25    | Recipe reachability — every token-backed class family reachable through a recipe so framework adapters can wrap it: `getTextClasses` `fontSize` (`12`–`128`), `tracking`, `decoration`, `underlineOffset`, `tabularNums`, `balance`; new `getLinkClasses`, `getSurfaceClasses`, `getDividerClasses`, `getElevationClasses`, `getChartColorClasses`, `getMotionClasses`, `getSpacingClasses`, `getLayoutClasses`, `getColorClasses`, `getPaletteClasses`, `getBorderClasses`, `getShadowClasses`, `getOpacityClasses`, `getZIndexClasses`, `getIconSizeClasses`, `getAspectRatioClasses`; responsive `getGridClasses({ columns })`; md/lg `order: 'none'` reset; recipe option maps generated from tokens (`src/internal/utility-scales.generated.ts`); every class in `utilities.generated.css` and `utilities.css` recipe-reachable, enforced by `tests/utility-recipe-parity.test.ts` | 5.7.0                     |
 | 26    | `spectre-tokens` 4.15.0 parity and child-theme gaps — `action` button variant, stat `unitTone: 'action'`, quote `accentColor: 'action'`, and footer `surface: 'action'` on the theme-selectable `action.*` role; heading and display presets confirmed to follow the mobile-first roles; listed component text roles lifted to the 16px `--sp-min-text-size` floor; `getProseClasses({ size })`; `getIconBoxClasses({ iconSize })`; nav/footer container seam fixed for the `<sp-container>` host, all requested by `spectre-base` on 2026-10-23; sidebar group icon/content recipes and summary/toggle forced states, with every component class now recipe-reachable (enforced by `tests/component-recipe-reachability.test.ts`); `./icons` subpath with the Lucide 1.61.0 icon set as tree-shakeable SVG data, plus `./icons/mdi`, `./icons/brands`, and `./icons/fa-{solid,regular,brands}` (15,859 icons in all), an icon-name snapshot guard, and consumer checks from the packed tarball in vanilla DOM, CommonJS, Lit SSR, Astro, and TypeScript | 5.8.0                     |
 | 27    | Downstream contract gaps reported on 2026-11-26 and 2026-12-02 — footer and nav accent rails render (missing `border-*-style`); `appearance: 'system'` footer follows the nearest `data-spectre-theme`; opt-in action colour on card/footer `accentColor`, switch `tone`, `getTextClasses({ variant: 'action' })`, `getLinkClasses({ tone: 'action' })`, nav/footer `linkTone`, and `actionOutline`/`actionGhost` buttons; dark-mode text for ghost and link buttons, dark neutral icon box, and visible dark neutral card rail; manual npm Trusted Publishing workflow | 5.10.0 |
+| 28    | `spectre-tokens` 4.17.0 parity and downstream site gaps reported 2026-12-03 and 2026-12-05 — decorative pattern layer (`./patterns` SVG tile data, `getPatternClasses`, `getFadeClasses`, `getShimmerClasses`, gradient text); `spectre-validate-css` bin for downstream token-usage checks; prose `linkTone: 'action'` scope, inline-code wrapping, and visible code blocks on dark cards; text `actionRail`, `heading`/`body` families, `pretty`, `breakAnywhere`; print utilities and accordion panels that print open; `[hidden]` beats display rules; base `text-wrap: pretty`; sticky-nav anchor offset | Unreleased |
 
 Phase 4f (Icon/AspectRatio recipes) was dropped, not delivered — see "What's
 Next" below.
@@ -72,6 +73,15 @@ every newly published variable has a consumer here.
 Phase 27 closes the gaps reported by downstream integrations on 2026-11-26
 and 2026-12-02. It shipped in 5.10.0 (2026-12-02), so downstream consumers
 can drop their local workarounds and adapters can expose the new options.
+
+Phase 28 catches up with `spectre-tokens` 4.17.0 (role font families,
+`--sp-duration-ambient`, and the `decorative` namespace) and closes the
+downstream site gaps reported on 2026-12-03 and 2026-12-05. It is in
+`[Unreleased]` and ships in the next minor release. Until then the
+downstream sites keep their local workarounds; once it is published they can
+retire them, and `spectre-ui-astro` and `spectre-components` can wrap the new
+recipes (`getPatternClasses`, `getFadeClasses`, `getShimmerClasses`,
+`getPrintClasses`) and render the `./patterns` tiles.
 
 A cross-repo item remains:
 
@@ -111,10 +121,11 @@ as soon as it ships.
   This includes icons: the `./icons` subpaths ship SVG data only (an explicit
   scope addition, decided 2026-10-23). Rendering helpers (DOM, SVG strings,
   or components) belong in the adapters. Icons do not belong in
-  `spectre-tokens`.
+  `spectre-tokens`. The `./patterns` subpath follows the same rule: tile
+  data only, with the CSS masks generated from it.
 - Do not move adapter-package delivery concerns into this package.
 - Do not combine token synchronization, new recipe expansion, and unrelated
   documentation cleanup in one change.
 - Do not hand-edit `dist/`, generated snapshots, or other generated files
-  such as `src/styles/utilities.generated.css` and
-  `src/icons/*.generated.ts`.
+  such as `src/styles/utilities.generated.css`,
+  `src/styles/patterns.generated.css`, and `src/icons/*.generated.ts`.

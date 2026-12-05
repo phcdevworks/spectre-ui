@@ -3541,6 +3541,15 @@
     z-index: var(--sp-z-index-sticky);
   }
 
+  /* In-page anchor jumps land below a sticky nav: its block padding, the
+     tallest control it holds, and one step of breathing room. */
+  html:has(.sp-nav--sticky) {
+    scroll-padding-top: calc(
+      var(--sp-space-8) + var(--sp-control-lg-height) + var(--sp-space-8) +
+        var(--sp-space-16)
+    );
+  }
+
   .sp-nav--full {
     width: 100%;
   }
@@ -5121,6 +5130,12 @@
     color: var(--sp-action-on-page);
   }
 
+  /* The action rail shade (action.rail), the step the card and footer
+     accent rails use, for icons and decoration that should match a rail. */
+  .sp-text--action-rail {
+    color: var(--sp-action-rail);
+  }
+
   /* on-dark/inverse content islands — see TODO.md "Requested by
      Downstream" / "On-dark/inverse surface role" */
   .sp-text--on-inverse {
@@ -5174,6 +5189,17 @@
 
   .sp-text--mono {
     font-family: var(--sp-font-family-mono);
+  }
+
+  /* The role families (spectre-tokens 4.17.0) a site sets to choose its
+     faces: heading for text that looks like a heading without being one
+     (a wordmark), body for running text. */
+  .sp-text--heading {
+    font-family: var(--sp-font-family-heading);
+  }
+
+  .sp-text--body {
+    font-family: var(--sp-font-family-body);
   }
 
   .sp-text--uppercase {
@@ -5458,6 +5484,26 @@
   .sp-accordion__item--expanded > .sp-accordion__panel,
   .sp-accordion__item[open] > .sp-accordion__panel {
     display: block;
+  }
+
+  /* Paper has no toggle: collapsed panels print open, without the chevron. */
+  @media print {
+    .sp-accordion__panel {
+      display: block;
+    }
+
+    .sp-accordion__icon {
+      display: none;
+    }
+  }
+
+  /* A closed <details> hides its content through ::details-content. Kept
+     apart from the rule above: an engine that does not know the
+     pseudo-element drops the whole rule. */
+  @media print {
+    .sp-accordion__item::details-content {
+      content-visibility: visible;
+    }
   }
 
   /* BREADCRUMB ------------------------------------------------------------- */

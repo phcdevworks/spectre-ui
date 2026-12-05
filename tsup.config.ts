@@ -9,6 +9,8 @@ export default defineConfig((options) => ({
     'icons/fa-solid': 'src/icons/fa-solid.generated.ts',
     'icons/fa-regular': 'src/icons/fa-regular.generated.ts',
     'icons/fa-brands': 'src/icons/fa-brands.generated.ts',
+    patterns: 'src/patterns/index.ts',
+    'cli/validate-css': 'src/cli/validate-css.ts',
   },
   target: 'esnext',
   format: ['esm', 'cjs'],
