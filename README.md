@@ -16,7 +16,7 @@ to consume Spectre's visual language.
 | Project team           | `project-design`                   |
 | Repository role        | Spectre L2 CSS and recipe contract |
 | Package/artifact       | `@phcdevworks/spectre-ui`          |
-| Current version/status | 5.11.0                             |
+| Current version/status | 5.12.0                             |
 
 ## Standard Workflow
 
@@ -267,7 +267,7 @@ recipe axes may retain documented visual fallbacks.
 | Dropdown             | `getDropdownClasses`           | menu placement: `bottom-start` `bottom-end` `top-start` `top-end`                                                                                                                            | —                                    | `fullWidth` `mega` `viewport`, item: `active` `selected` `disabled`, menu `accent`: `top`\|`right`\|`bottom`\|`left`, menu `accentColor`: `neutral`\|`brand`\|`info`\|`success`\|`warning`\|`danger`\|`cta`\|`accent`  |
 | Modal                | `getModalClasses`              | —                                                                                                                                                                                            | —                                    | `open` `fullWidth`, `accent`: `top`\|`right`\|`bottom`\|`left`, `accentColor`: `neutral`\|`brand`\|`info`\|`success`\|`warning`\|`danger`\|`cta`\|`accent`                                                             |
 | Container            | `getContainerClasses`          | maxWidth: `prose` `wide`, padding: `sm` `md` `lg` `xl` `2xl` `3xl` `4xl`                                                                                                                     | —                                    | —                                                                                                                                                                                                            |
-| Stack                | `getStackClasses`              | direction: `vertical` `horizontal`, basis: `sidebar`, align: `center` `stretch`, gap: `sm` `md` `lg` `xl` `2xl` `3xl` `4xl`                                                                  | —                                    | —                                                                                                                                                                                                            |
+| Stack                | `getStackClasses`              | direction: `vertical` `horizontal`, basis: `sidebar`, align: `center` `stretch`, gap: `xxs` `xs` `sm` `md` `lg` `xl` `2xl` `3xl` `4xl`                                                      | —                                    | —                                                                                                                                                                                                            |
 | Section              | `getSectionClasses`            | spacing: `sm` `md` `lg` `xl` `2xl` `3xl` `4xl`, gap: `sm` `md` `lg` `xl` `2xl` `3xl` `4xl`, hero: `sm` `md` `lg` (replaces `spacing`)                                                        | —                                    | `attached` (drops top padding for a band that belongs to the section above)                                                                                                                                  |
 | Section head         | `getSectionHeadClasses`        | layout: `stacked` `split`, align (stacked): `start` `center`                                                                                                                                 | —                                    | — |
 | Prose                | `getProseClasses`              | —                                                                                                                                                                                            | `md` `lg` `xl`                       | `accentMarkers`, `linkTone`: `default` `action` (plain links in `action.onPage`)                                                                                                                                                                                                            |
@@ -280,10 +280,10 @@ recipe axes may retain documented visual fallbacks.
 | Textarea             | `getTextareaClasses`           | size: `sm` `md` `lg`, state: `default` `invalid` `success`                                                                                                                                   | —                                    | `fullWidth` `pill` `disabled` `focused` `loading`                                                                                                                                                            |
 | Fieldset             | `getFieldsetClasses`           | —                                                                                                                                                                                            | —                                    | `disabled`                                                                                                                                                                                                   |
 | Label                | `getLabelClasses`              | —                                                                                                                                                                                            | —                                    | `disabled` `required`                                                                                                                                                                                        |
-| Text                 | `getTextClasses`               | color: `default` `muted` `subtle` `meta` `brand` `accent` `action` `actionRail` `onInverse` `onInverseMuted` `onInverseBrand` `onInverseAccent` `onSurface` `onSurfaceMuted` `onSurfaceSubtle` `onSurfaceMeta` `onSurfaceBrand` `onSurfaceAccent`, family: `sans` `serif` `mono` `heading` `body` | `xs`–`9xl`                           | —                                                                                                                                                                                                            |
+| Text                 | `getTextClasses`               | color: `default` `muted` `subtle` `meta` `brand` `accent` `action` `actionRail` `onInverse` `onInverseMuted` `onInverseBrand` `onInverseAccent` `onGradientAction` `onSurface` `onSurfaceMuted` `onSurfaceSubtle` `onSurfaceMeta` `onSurfaceBrand` `onSurfaceAccent`, family: `sans` `serif` `mono` `heading` `body` | `xs`–`9xl`                           | —                                                                                                                                                                                                            |
 | Text state           | `getTextClasses`               | `transform`: `none` `uppercase` `lowercase` `capitalize`, `weight`: `400`–`900` (emits `sp-font-{weight}`), `leading`: `none` `tight` `snug` `normal` `relaxed` `loose`, `fontSize`: `12`–`128` (emits `sp-font-size-{px}`), `tracking`: `tightest`–`widest`, `decoration`: `thin` `base` `thick`, `underlineOffset`: `sm` `md` `lg` | — | `tabularNums` `balance` `pretty` `breakAnywhere` `gradient` |
 | Link                 | `getLinkClasses`               | tone: `default` `onInverse` `action`, `decoration`: `thin` `base` `thick`, `underlineOffset`: `sm` `md` `lg` | — | — |
-| Surface              | `getSurfaceClasses`            | surface: `page` `card` `subtle` `overlay` `input` `inverse` `hero` | — | `hover` `selected` `active` |
+| Surface              | `getSurfaceClasses`            | surface: `page` `card` `subtle` `overlay` `input` `inverse` `hero`, gradient: `action` | — | `hover` `selected` `active` |
 | Divider              | `getDividerClasses`            | — | — | — |
 | Elevation            | `getElevationClasses`          | level: `flat` `raised` `overlay` `modal` (surface, shadow, and z-index together) | — | — |
 | Chart color          | `getChartColorClasses`         | `fill` `stroke` `bg` `text` `border`, each taking a chart role: `series-1`–`8`, `sequential-1`–`7`, `diverging-1`–`7`, `axis` `grid` `label` `bg` | — | — |
@@ -308,7 +308,7 @@ recipe axes may retain documented visual fallbacks.
 | Tabs                 | `getTabsClasses`               | `line` `pill`                                                                                                                                                                                | —                                    | `vertical` `fullWidth`, item: `active` `disabled`                                                                                                                                                            |
 | Accordion            | `getAccordionClasses`          | —                                                                                                                                                                                            | —                                    | `flush`, item/header/icon/panel: `expanded`; native `<details open>` also expands                                                                                                                            |
 | Breadcrumb           | `getBreadcrumbClasses`         | —                                                                                                                                                                                            | —                                    | `customSeparator`, item: `current`                                                                                                                                                                           |
-| List group           | `getListGroupClasses`          | —                                                                                                                                                                                            | —                                    | `flush` `horizontal`, item: `interactive` `active` `selected` `disabled`, `accent`/`accentColor`                                                                                                             |
+| List group           | `getListGroupClasses`          | —                                                                                                                                                                                            | —                                    | `flush` `horizontal` `inset` (`default` `none`), item: `interactive` `active` `selected` `disabled`, `accent`/`accentColor`                                                                                                             |
 | Offcanvas            | `getOffcanvasClasses`          | placement: `start` `end` `top` `bottom`                                                                                                                                                      | —                                    | `open` (panel and backdrop)                                                                                                                                                                                  |
 | Carousel             | `getCarouselClasses`           | control direction: `prev` `next`                                                                                                                                                             | —                                    | `fade`, slide/indicator: `active`                                                                                                                                                                            |
 | Table                | `getTableClasses`              | row variant: `neutral` `info` `success` `warning` `danger`                                                                                                                                   | `sm` `md`                            | `striped` `hoverable` `bordered`, row: `selected`                                                                                                                                                            |
@@ -460,7 +460,14 @@ drive the switch, a wrapped `:checked` input selects a choice card, and
 `aria-current`/`aria-selected` mark the current tab, page, breadcrumb, or day.
 
 `getListGroupClasses` also takes the `accent`/`accentColor` edge-rail options
-described above, sourced from `component.listGroup.accent`.
+described above, sourced from `component.listGroup.accent`. `inset: 'none'`
+drops the items' inline padding (block padding and dividers stay), so a
+`flush` list in a padded card lines up with the card's heading.
+
+`getStackClasses({ gap: 'xxs' })` and `gap: 'xs'` use
+`layout.stack.gap.xxs`/`xs` (`spectre-tokens` 4.19.0), the only steps below
+the spacing grid, for pairs that read as one unit such as a title and its
+subtitle.
 
 ### Accent, quote, stat, and section head
 
@@ -585,6 +592,7 @@ guards this. In plain HTML, apply the class name directly.
 | `.sp-surface--selected` | `--sp-surface-selected`                                                      | Selected list items, menu items, table rows.                                                                                                     |
 | `.sp-surface--active`   | `--sp-surface-active`                                                        | Pressed/active state for clickable surfaces.                                                                                                     |
 | `.sp-surface--hero`     | `--sp-surface-hero`                                                          | Gradient background for a hero/jumbotron band; pair with the on-inverse text roles.                                                              |
+| `.sp-bg-gradient-action` | `--sp-gradient-action-surface`                                             | The action surface gradient for a panel that carries text (stat tiles, CTA panels). Sets only `background-image`, so a solid `sp-bg-color-*` stays as the fallback; follows `data-spectre-action` and the colour mode. Pair with `.sp-text--on-gradient-action`. |
 | `.sp-surface--input`    | `--sp-surface-input`                                                         | An input-like well that is not itself a form control.                                                                                            |
 | `.sp-surface--inverse`  | `--sp-surface-inverse`                                                       | Background for an on-dark/inverse content island; pairs with the `.sp-text--on-inverse*`/`.sp-link--on-inverse`/`inverse` Badge/Button variants. |
 | `.sp-divider`           | `--sp-surface-divider`                                                       | `<hr>`, section separators, table borders.                                                                                                       |
@@ -682,7 +690,16 @@ to `--sp-font-weight-bold`, underlines `<abbr title>` and `<u>` with the
 `component.proofing` colours, styles `<meter>` from `component.meter`, and
 colours Prism (`.token.*`) and highlight.js (`.hljs-*`) code inside `<pre>`
 from `component.code.syntax` at zero specificity, so a highlighter theme still
-wins. `.sp-prose` spaces its blocks with `layout.prose.flow` (paragraphs,
+wins. A highlighter that takes custom class names can emit
+`getCodeTokenClasses({ role })` (`sp-code-token--{role}`, one per syntax role:
+`keyword` `string` `number` `comment` `function` `variable` `type` `operator`
+`punctuation` `tag` `attribute`), in or out of a `<pre>`. Shiki's
+`css-variables` theme (and Astro's copy, which renames the prefix to
+`--astro-code-`) works as is: the base layer points `--shiki-token-*` at the
+syntax roles and `--shiki-foreground`/`--shiki-background` at the prose code
+block roles, so Shiki writes no raw colours. In Astro, set
+`markdown.shikiConfig.theme` to `'css-variables'`. Every role holds at least
+4.5:1 on `--sp-prose-code-block-bg` in light, dark, and high-contrast mode. `.sp-prose` spaces its blocks with `layout.prose.flow` (paragraphs,
 lists, list items, blockquotes, figures, rules, and the space before and after
 headings, which get no type styling) and styles `<del>`, `<ins>`, `<s>`, list
 markers (`getProseClasses({ accentMarkers: true })` for the accent colour),
@@ -698,6 +715,17 @@ utilities resolve through `--sp-font-weight-*`.
 The base layer also makes the `hidden` attribute win over every Spectre
 display rule (`[hidden] { display: none !important }`, except
 `hidden="until-found"`) and sets `text-wrap: pretty` on `<p>` and `<li>`.
+
+Before `@phcdevworks/spectre-components` upgrades a server-rendered element,
+the base layer gives the host (`:not(:defined)`) the box its rendered element
+will have, read from the same reflected attributes, so the upgrade does not
+shift the page: `sp-nav` padding and `accent`/`accent-color` rail, `sp-stack`
+and `sp-grid` display and `gap`/`column-gap`/`row-gap`, `sp-section`
+`spacing`/`hero`/`attached`/`gap` padding, `sp-container` gutters and
+`padding`/`max-width`, `sp-text` `size` (font size, line height, weight),
+`sp-button` `size` padding and line height, a hidden `sp-dropdown` panel, and
+the `sp-logo-cloud` `size` row height. The rules stop applying once the
+element is defined.
 When the page holds an `sp-nav--sticky`, in-page anchor jumps are padded
 (`scroll-padding-top`) so a target lands below the nav. Accordion panels print
 open.
@@ -761,6 +789,7 @@ Root recipe functions:
 - `getPricingCardClasses`
 - `getProgressClasses`
 - `getProseClasses`
+- `getCodeTokenClasses`
 - `getQuoteClasses`
 - `getRadioClasses`
 - `getRangeClasses`
@@ -1311,8 +1340,7 @@ adding a public export, then commit the updated `scripts/export-snapshot.json`.
 Planning artifacts for contract hardening live in [ROADMAP.md](ROADMAP.md) and
 [TODO.md](TODO.md).
 
-All scoped roadmap phases through Phase 5 are delivered — there is no open
-implementation phase right now. New recipe and CSS work is planned proactively,
+Phases 1 through 29 are delivered. New recipe and CSS work is planned proactively,
 and every token group
 [`@phcdevworks/spectre-tokens`](https://github.com/phcdevworks/spectre-tokens)
 publishes becomes work for this package as soon as it ships. This package
@@ -1327,7 +1355,16 @@ Available examples include:
 
 - `vanilla.html` for the broad component showcase
 - `showroom.html` for a richer marketing-style composition
+- `component-inventory-verification.html` for the full component inventory in
+  light and dark mode
+- `decorative-verification.html` for the pattern layer: every tile, density,
+  weight, opacity, fade, shimmer, and gradient text
+- `tokens-4-19-verification.html` for the action gradient panel, tight stack
+  gaps, list group inset, code highlighting, autofill, and custom elements
+  before upgrade, with colour mode and action family switchers
 - `verification.html` and focused verification fixtures for regression checks
+
+Run `npm run build` first; the pages load `dist/index.css`.
 
 ## Validation
 
@@ -1338,8 +1375,9 @@ npm run check
 ```
 
 This runs: runtime check → lint → changelog validation → export validation →
-README validation → token drift check → build → CSS contract → tests. All steps
-must pass.
+README validation → token currency check → token usage check → icon and
+pattern checks → build → CSS contract → utility checks → tests → Spectre
+manifest check. All steps must pass.
 
 ## AI And Automation Boundaries
 

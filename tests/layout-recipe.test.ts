@@ -34,6 +34,34 @@ describe('getContainerClasses', () => {
     expect(getContainerClasses()).toBe('sp-container')
   })
 
+  it('returns the start alignment modifier class', () => {
+    expect(getContainerClasses({ align: 'start' })).toBe(
+      'sp-container sp-container--align-start'
+    )
+    expect(getContainerClasses({ align: 'center' })).toBe('sp-container')
+    expect(getContainerClasses({ maxWidth: 'prose', align: 'start' })).toBe(
+      'sp-container sp-container--max-width-prose sp-container--align-start'
+    )
+  })
+
+  it('lets spacing utilities override the container by layer precedence', () => {
+    const cssPath = path.join(__dirname, '..', 'dist', 'utilities.css')
+    const root = postcss.parse(fs.readFileSync(cssPath, 'utf8'), { from: cssPath })
+    const layerOf = (selector: string): string | undefined => {
+      let layer: string | undefined
+      root.walkRules((rule) => {
+        if (!rule.selectors.includes(selector)) return
+        const parent = rule.parent
+        if (parent?.type === 'atrule') layer = (parent as postcss.AtRule).params
+      })
+      return layer
+    }
+    expect(layerOf('.sp-container')).toBe('components')
+    expect(layerOf('.sp-container--align-start')).toBe('components')
+    expect(layerOf('.sp-px-0')).toBe('utilities')
+    expect(layerOf('.sp-ml-0')).toBe('utilities')
+  })
+
   it('returns the prose max-width modifier class', () => {
     expect(getContainerClasses({ maxWidth: 'prose' })).toBe(
       'sp-container sp-container--max-width-prose'

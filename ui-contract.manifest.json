@@ -233,6 +233,7 @@
       "getPricingCardPriceClasses",
       "getPricingCardPriceContainerClasses",
       "getProseClasses",
+      "getCodeTokenClasses",
       "getRadioClasses",
       "getRatingClasses",
       "getRatingStarClasses",
@@ -537,7 +538,7 @@
     },
     "stack": {
       "fn": "getStackClasses",
-      "gaps": ["sm", "md", "lg", "xl", "2xl", "3xl", "4xl"]
+      "gaps": ["xxs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl"]
     },
     "section": {
       "fn": "getSectionClasses"
@@ -551,6 +552,22 @@
       "fn": "getProseClasses",
       "sizes": ["md", "lg", "xl"],
       "linkTones": ["default", "action"]
+    },
+    "codeToken": {
+      "fn": "getCodeTokenClasses",
+      "roles": [
+        "keyword",
+        "string",
+        "number",
+        "comment",
+        "function",
+        "variable",
+        "type",
+        "operator",
+        "punctuation",
+        "tag",
+        "attribute"
+      ]
     },
     "grid": {
       "fn": "getGridClasses",
@@ -640,6 +657,7 @@
         "onInverseMuted",
         "onInverseBrand",
         "onInverseAccent",
+        "onGradientAction",
         "onSurface",
         "onSurfaceMuted",
         "onSurfaceSubtle",
@@ -695,7 +713,8 @@
         "input",
         "inverse",
         "hero"
-      ]
+      ],
+      "gradients": ["action"]
     },
     "divider": {
       "fn": "getDividerClasses"

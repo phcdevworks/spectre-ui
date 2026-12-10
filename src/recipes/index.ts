@@ -229,6 +229,7 @@ export {
 export {
   getContainerClasses,
   type ContainerRecipeOptions,
+  type ContainerAlign,
   type ContainerMaxWidth,
   type ContainerPadding
 } from './container'
@@ -264,6 +265,12 @@ export {
   type ProseSize,
   type ProseLinkTone
 } from './prose'
+
+export {
+  getCodeTokenClasses,
+  type CodeTokenRecipeOptions,
+  type CodeTokenRole
+} from './code'
 
 export {
   getGridClasses,
@@ -338,7 +345,8 @@ export {
   type ListGroupRecipeOptions,
   type ListGroupItemRecipeOptions,
   type ListGroupAccentEdge,
-  type ListGroupAccentColor
+  type ListGroupAccentColor,
+  type ListGroupInset
 } from './list-group'
 
 export {
@@ -506,7 +514,8 @@ export {
 export {
   getSurfaceClasses,
   type SurfaceRecipeOptions,
-  type SurfaceBackground
+  type SurfaceBackground,
+  type SurfaceGradient
 } from './surface'
 
 export { getDividerClasses } from './divider'

@@ -13,8 +13,24 @@ const SURFACE_CLASS_OVERRIDES: Partial<Record<string, string>> = {
 
 export type SurfaceBackground = (typeof SURFACE_ROLES)[number]
 
+const SURFACE_GRADIENTS = {
+  action: true
+} as const
+
+/**
+ * A background gradient that carries text. `action` is
+ * `decorative.gradient.actionSurface` (`spectre-tokens` 4.18.0); pair it
+ * with `getTextClasses({ variant: 'onGradientAction' })`.
+ */
+export type SurfaceGradient = keyof typeof SURFACE_GRADIENTS
+
 export interface SurfaceRecipeOptions {
   surface?: SurfaceBackground
+  /**
+   * Paints a background gradient (`background-image` only, so a `surface`
+   * or solid colour on the same element stays as the fallback).
+   */
+  gradient?: SurfaceGradient
   /** Paints `surface.hover` on `:hover` (or with an `is-hover` class). */
   hover?: boolean
   /** Paints `surface.selected`, e.g. a selected list or menu item. */
@@ -26,6 +42,7 @@ export interface SurfaceRecipeOptions {
 export function getSurfaceClasses(opts: SurfaceRecipeOptions = {}): string {
   const {
     surface: surfaceInput,
+    gradient: gradientInput,
     hover = false,
     selected = false,
     active = false
@@ -41,9 +58,20 @@ export function getSurfaceClasses(opts: SurfaceRecipeOptions = {}): string {
           fallback: 'page'
         })
 
+  const gradient =
+    gradientInput === undefined
+      ? undefined
+      : resolveOption({
+          name: 'surface gradient',
+          value: gradientInput,
+          allowed: SURFACE_GRADIENTS,
+          fallback: 'action'
+        })
+
   return cx(
     surface &&
       (SURFACE_CLASS_OVERRIDES[surface] ?? `sp-bg-surface-${surface}`),
+    gradient && `sp-bg-gradient-${gradient}`,
     hover && 'sp-surface--hover',
     selected && 'sp-surface--selected',
     active && 'sp-surface--active'

@@ -168,50 +168,93 @@
 
   /* Syntax highlighting from component.code.syntax for the two common
      highlighter class vocabularies (Prism `.token.*`, highlight.js
-     `.hljs-*`). Zero specificity, so a highlighter theme still wins. */
-  :where(pre) :where(.token.keyword, .token.atrule, .token.important, .hljs-keyword, .hljs-meta) {
+     `.hljs-*`) and Spectre's own `.sp-code-token--{role}` (getCodeTokenClasses),
+     which works in or out of a pre. Zero specificity, so a highlighter theme
+     still wins. */
+  :where(pre) :where(.token.keyword, .token.atrule, .token.important, .hljs-keyword, .hljs-meta),
+  :where(.sp-code-token--keyword) {
     color: var(--sp-code-syntax-keyword);
   }
 
-  :where(pre) :where(.token.string, .token.char, .token.regex, .token.url, .token.attr-value, .hljs-string, .hljs-regexp, .hljs-link) {
+  :where(pre) :where(.token.string, .token.char, .token.regex, .token.url, .token.attr-value, .hljs-string, .hljs-regexp, .hljs-link),
+  :where(.sp-code-token--string) {
     color: var(--sp-code-syntax-string);
   }
 
-  :where(pre) :where(.token.number, .token.boolean, .token.constant, .hljs-number, .hljs-literal) {
+  :where(pre) :where(.token.number, .token.boolean, .token.constant, .hljs-number, .hljs-literal),
+  :where(.sp-code-token--number) {
     color: var(--sp-code-syntax-number);
   }
 
-  :where(pre) :where(.token.comment, .token.prolog, .token.doctype, .token.cdata, .hljs-comment, .hljs-quote) {
+  :where(pre) :where(.token.comment, .token.prolog, .token.doctype, .token.cdata, .hljs-comment, .hljs-quote),
+  :where(.sp-code-token--comment) {
     color: var(--sp-code-syntax-comment);
     font-style: italic;
   }
 
-  :where(pre) :where(.token.function, .hljs-title) {
+  :where(pre) :where(.token.function, .hljs-title),
+  :where(.sp-code-token--function) {
     color: var(--sp-code-syntax-function);
   }
 
-  :where(pre) :where(.token.variable, .token.property, .hljs-variable, .hljs-template-variable, .hljs-property) {
+  :where(pre) :where(.token.variable, .token.property, .hljs-variable, .hljs-template-variable, .hljs-property),
+  :where(.sp-code-token--variable) {
     color: var(--sp-code-syntax-variable);
   }
 
-  :where(pre) :where(.token.class-name, .token.builtin, .hljs-type, .hljs-built_in, .hljs-title.class_) {
+  :where(pre) :where(.token.class-name, .token.builtin, .hljs-type, .hljs-built_in, .hljs-title.class_),
+  :where(.sp-code-token--type) {
     color: var(--sp-code-syntax-type);
   }
 
-  :where(pre) :where(.token.operator, .token.entity, .hljs-operator) {
+  :where(pre) :where(.token.operator, .token.entity, .hljs-operator),
+  :where(.sp-code-token--operator) {
     color: var(--sp-code-syntax-operator);
   }
 
-  :where(pre) :where(.token.punctuation, .hljs-punctuation) {
+  :where(pre) :where(.token.punctuation, .hljs-punctuation),
+  :where(.sp-code-token--punctuation) {
     color: var(--sp-code-syntax-punctuation);
   }
 
-  :where(pre) :where(.token.tag, .token.selector, .hljs-tag, .hljs-name, .hljs-selector-tag) {
+  :where(pre) :where(.token.tag, .token.selector, .hljs-tag, .hljs-name, .hljs-selector-tag),
+  :where(.sp-code-token--tag) {
     color: var(--sp-code-syntax-tag);
   }
 
-  :where(pre) :where(.token.attr-name, .hljs-attr, .hljs-attribute) {
+  :where(pre) :where(.token.attr-name, .hljs-attr, .hljs-attribute),
+  :where(.sp-code-token--attribute) {
     color: var(--sp-code-syntax-attribute);
+  }
+
+  /* Shiki's css-variables theme (and Astro's, which renames the prefix to
+     --astro-code-) writes `color: var(--shiki-token-*)` into style
+     attributes instead of raw hex. These point those variables at the
+     component.code.syntax roles, and the block colours at the prose code
+     block roles, so highlighted code stays token-only. */
+  :where(pre) {
+    --shiki-foreground: var(--sp-prose-code-block-text);
+    --shiki-background: var(--sp-prose-code-block-bg);
+    --shiki-token-keyword: var(--sp-code-syntax-keyword);
+    --shiki-token-string: var(--sp-code-syntax-string);
+    --shiki-token-string-expression: var(--sp-code-syntax-string);
+    --shiki-token-constant: var(--sp-code-syntax-number);
+    --shiki-token-comment: var(--sp-code-syntax-comment);
+    --shiki-token-function: var(--sp-code-syntax-function);
+    --shiki-token-parameter: var(--sp-code-syntax-variable);
+    --shiki-token-punctuation: var(--sp-code-syntax-punctuation);
+    --shiki-token-link: var(--sp-code-syntax-string);
+    --astro-code-foreground: var(--sp-prose-code-block-text);
+    --astro-code-background: var(--sp-prose-code-block-bg);
+    --astro-code-token-keyword: var(--sp-code-syntax-keyword);
+    --astro-code-token-string: var(--sp-code-syntax-string);
+    --astro-code-token-string-expression: var(--sp-code-syntax-string);
+    --astro-code-token-constant: var(--sp-code-syntax-number);
+    --astro-code-token-comment: var(--sp-code-syntax-comment);
+    --astro-code-token-function: var(--sp-code-syntax-function);
+    --astro-code-token-parameter: var(--sp-code-syntax-variable);
+    --astro-code-token-punctuation: var(--sp-code-syntax-punctuation);
+    --astro-code-token-link: var(--sp-code-syntax-string);
   }
 
   :focus-visible {
@@ -284,5 +327,486 @@
   sp-section,
   sp-stack {
     display: block;
+  }
+
+  /* Layout reserved before @phcdevworks/spectre-components upgrades. A
+     server-rendered host paints with its children unprojected until its
+     definition runs, then wraps them in the recipe-classed element, which
+     shifted a downstream page by a CLS of 0.94 under throttling. Each rule
+     below mirrors, on the host, the box its recipe classes give the
+     rendered element, read from the same reflected attributes, so the
+     upgrade does not move the page. The rules stop applying once the
+     element is defined. Nav reserves padding and its accent rail, stack and
+     grid their display and gaps, section its spacing and hero padding,
+     container its gutters and width, text its size and weight, button its
+     padding and line height, dropdown hides its panel, and logo cloud its
+     row height. */
+  sp-nav:not(:defined) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-space-16);
+    padding: var(--sp-space-8) var(--sp-space-16);
+    --sp-component-nav-accent-color: var(--sp-nav-accent-brand);
+  }
+
+  sp-nav:not(:defined)[accent-color="neutral"] {
+    --sp-component-nav-accent-color: var(--sp-nav-accent-neutral);
+  }
+
+  sp-nav:not(:defined)[accent-color="brand"] {
+    --sp-component-nav-accent-color: var(--sp-nav-accent-brand);
+  }
+
+  sp-nav:not(:defined)[accent-color="info"] {
+    --sp-component-nav-accent-color: var(--sp-nav-accent-info);
+  }
+
+  sp-nav:not(:defined)[accent-color="success"] {
+    --sp-component-nav-accent-color: var(--sp-nav-accent-success);
+  }
+
+  sp-nav:not(:defined)[accent-color="warning"] {
+    --sp-component-nav-accent-color: var(--sp-nav-accent-warning);
+  }
+
+  sp-nav:not(:defined)[accent-color="danger"] {
+    --sp-component-nav-accent-color: var(--sp-nav-accent-danger);
+  }
+
+  sp-nav:not(:defined)[accent-color="cta"] {
+    --sp-component-nav-accent-color: var(--sp-nav-accent-cta);
+  }
+
+  sp-nav:not(:defined)[accent-color="accent"] {
+    --sp-component-nav-accent-color: var(--sp-nav-accent-accent);
+  }
+
+  sp-nav:not(:defined)[accent="top"] {
+    border-top: var(--sp-nav-accent-thickness) solid var(--sp-component-nav-accent-color);
+  }
+
+  sp-nav:not(:defined)[accent="right"] {
+    border-right: var(--sp-nav-accent-thickness) solid var(--sp-component-nav-accent-color);
+  }
+
+  sp-nav:not(:defined)[accent="bottom"] {
+    border-bottom: var(--sp-nav-accent-thickness) solid var(--sp-component-nav-accent-color);
+  }
+
+  sp-nav:not(:defined)[accent="left"] {
+    border-left: var(--sp-nav-accent-thickness) solid var(--sp-component-nav-accent-color);
+  }
+
+  sp-stack:not(:defined) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-layout-stack-gap-md);
+  }
+
+  sp-stack:not(:defined)[direction="horizontal"] {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  sp-stack:not(:defined)[gap="xxs"] {
+    gap: var(--sp-layout-stack-gap-xxs);
+  }
+
+  sp-stack:not(:defined)[gap="xs"] {
+    gap: var(--sp-layout-stack-gap-xs);
+  }
+
+  sp-stack:not(:defined)[gap="sm"] {
+    gap: var(--sp-layout-stack-gap-sm);
+  }
+
+  sp-stack:not(:defined)[gap="md"] {
+    gap: var(--sp-layout-stack-gap-md);
+  }
+
+  sp-stack:not(:defined)[gap="lg"] {
+    gap: var(--sp-layout-stack-gap-lg);
+  }
+
+  sp-stack:not(:defined)[gap="xl"] {
+    gap: var(--sp-layout-stack-gap-xl);
+  }
+
+  sp-stack:not(:defined)[gap="2xl"] {
+    gap: var(--sp-layout-stack-gap-2xl);
+  }
+
+  sp-stack:not(:defined)[gap="3xl"] {
+    gap: var(--sp-layout-stack-gap-3xl);
+  }
+
+  sp-stack:not(:defined)[gap="4xl"] {
+    gap: var(--sp-layout-stack-gap-4xl);
+  }
+
+  sp-grid:not(:defined) {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  sp-grid:not(:defined)[gap="sm"] {
+    gap: var(--sp-layout-stack-gap-sm);
+  }
+
+  sp-grid:not(:defined)[gap="md"] {
+    gap: var(--sp-layout-stack-gap-md);
+  }
+
+  sp-grid:not(:defined)[gap="lg"] {
+    gap: var(--sp-layout-stack-gap-lg);
+  }
+
+  sp-grid:not(:defined)[gap="xl"] {
+    gap: var(--sp-layout-stack-gap-xl);
+  }
+
+  sp-grid:not(:defined)[gap="2xl"] {
+    gap: var(--sp-layout-stack-gap-2xl);
+  }
+
+  sp-grid:not(:defined)[gap="3xl"] {
+    gap: var(--sp-layout-stack-gap-3xl);
+  }
+
+  sp-grid:not(:defined)[gap="4xl"] {
+    gap: var(--sp-layout-stack-gap-4xl);
+  }
+
+  sp-grid:not(:defined)[column-gap="sm"] {
+    column-gap: var(--sp-layout-stack-gap-sm);
+  }
+
+  sp-grid:not(:defined)[column-gap="md"] {
+    column-gap: var(--sp-layout-stack-gap-md);
+  }
+
+  sp-grid:not(:defined)[column-gap="lg"] {
+    column-gap: var(--sp-layout-stack-gap-lg);
+  }
+
+  sp-grid:not(:defined)[column-gap="xl"] {
+    column-gap: var(--sp-layout-stack-gap-xl);
+  }
+
+  sp-grid:not(:defined)[column-gap="2xl"] {
+    column-gap: var(--sp-layout-stack-gap-2xl);
+  }
+
+  sp-grid:not(:defined)[column-gap="3xl"] {
+    column-gap: var(--sp-layout-stack-gap-3xl);
+  }
+
+  sp-grid:not(:defined)[column-gap="4xl"] {
+    column-gap: var(--sp-layout-stack-gap-4xl);
+  }
+
+  sp-grid:not(:defined)[row-gap="sm"] {
+    row-gap: var(--sp-layout-stack-gap-sm);
+  }
+
+  sp-grid:not(:defined)[row-gap="md"] {
+    row-gap: var(--sp-layout-stack-gap-md);
+  }
+
+  sp-grid:not(:defined)[row-gap="lg"] {
+    row-gap: var(--sp-layout-stack-gap-lg);
+  }
+
+  sp-grid:not(:defined)[row-gap="xl"] {
+    row-gap: var(--sp-layout-stack-gap-xl);
+  }
+
+  sp-grid:not(:defined)[row-gap="2xl"] {
+    row-gap: var(--sp-layout-stack-gap-2xl);
+  }
+
+  sp-grid:not(:defined)[row-gap="3xl"] {
+    row-gap: var(--sp-layout-stack-gap-3xl);
+  }
+
+  sp-grid:not(:defined)[row-gap="4xl"] {
+    row-gap: var(--sp-layout-stack-gap-4xl);
+  }
+
+  sp-section:not(:defined) {
+    padding-block: var(--sp-layout-section-padding-md);
+  }
+
+  sp-section:not(:defined)[spacing="sm"] {
+    padding-block: var(--sp-layout-section-padding-sm);
+  }
+
+  sp-section:not(:defined)[spacing="md"] {
+    padding-block: var(--sp-layout-section-padding-md);
+  }
+
+  sp-section:not(:defined)[spacing="lg"] {
+    padding-block: var(--sp-layout-section-padding-lg);
+  }
+
+  sp-section:not(:defined)[spacing="xl"] {
+    padding-block: var(--sp-layout-section-padding-xl);
+  }
+
+  sp-section:not(:defined)[spacing="2xl"] {
+    padding-block: var(--sp-layout-section-padding-2xl);
+  }
+
+  sp-section:not(:defined)[spacing="3xl"] {
+    padding-block: var(--sp-layout-section-padding-3xl);
+  }
+
+  sp-section:not(:defined)[spacing="4xl"] {
+    padding-block: var(--sp-layout-section-padding-4xl);
+  }
+
+  sp-section:not(:defined)[hero="sm"] {
+    padding-top: var(--sp-layout-hero-padding-top-sm);
+    padding-bottom: var(--sp-layout-hero-padding-bottom-sm);
+  }
+
+  sp-section:not(:defined)[hero="md"] {
+    padding-top: var(--sp-layout-hero-padding-top-md);
+    padding-bottom: var(--sp-layout-hero-padding-bottom-md);
+  }
+
+  sp-section:not(:defined)[hero="lg"] {
+    padding-top: var(--sp-layout-hero-padding-top-lg);
+    padding-bottom: var(--sp-layout-hero-padding-bottom-lg);
+  }
+
+  sp-section:not(:defined)[attached] {
+    padding-top: 0;
+  }
+
+  sp-section:not(:defined)[gap="sm"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-layout-section-gap-sm);
+  }
+
+  sp-section:not(:defined)[gap="md"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-layout-section-gap-md);
+  }
+
+  sp-section:not(:defined)[gap="lg"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-layout-section-gap-lg);
+  }
+
+  sp-section:not(:defined)[gap="xl"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-layout-section-gap-xl);
+  }
+
+  sp-section:not(:defined)[gap="2xl"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-layout-section-gap-2xl);
+  }
+
+  sp-section:not(:defined)[gap="3xl"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-layout-section-gap-3xl);
+  }
+
+  sp-section:not(:defined)[gap="4xl"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-layout-section-gap-4xl);
+  }
+
+  sp-container:not(:defined) {
+    display: block;
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: var(--sp-layout-container-padding-inline-md);
+    max-width: var(--sp-layout-container-max-width);
+  }
+
+  sp-container:not(:defined)[padding="sm"] {
+    padding-inline: var(--sp-layout-container-padding-inline-sm);
+  }
+
+  sp-container:not(:defined)[padding="md"] {
+    padding-inline: var(--sp-layout-container-padding-inline-md);
+  }
+
+  sp-container:not(:defined)[padding="lg"] {
+    padding-inline: var(--sp-layout-container-padding-inline-lg);
+  }
+
+  sp-container:not(:defined)[padding="xl"] {
+    padding-inline: var(--sp-layout-container-padding-inline-xl);
+  }
+
+  sp-container:not(:defined)[padding="2xl"] {
+    padding-inline: var(--sp-layout-container-padding-inline-2xl);
+  }
+
+  sp-container:not(:defined)[padding="3xl"] {
+    padding-inline: var(--sp-layout-container-padding-inline-3xl);
+  }
+
+  sp-container:not(:defined)[padding="4xl"] {
+    padding-inline: var(--sp-layout-container-padding-inline-4xl);
+  }
+
+  sp-container:not(:defined)[max-width="prose"] {
+    max-width: var(--sp-layout-container-max-width-prose);
+  }
+
+  sp-container:not(:defined)[max-width="wide"] {
+    max-width: var(--sp-layout-container-max-width-wide);
+  }
+
+  sp-text:not(:defined) {
+    font-size: var(--sp-font-md-size);
+    line-height: var(--sp-font-md-line-height);
+    font-weight: var(--sp-font-md-weight);
+  }
+
+  sp-text:not(:defined):not([level="span"]) {
+    display: block;
+  }
+
+  sp-text:not(:defined)[size="xs"] {
+    font-size: var(--sp-font-xs-size);
+    line-height: var(--sp-font-xs-line-height);
+    font-weight: var(--sp-font-xs-weight);
+  }
+
+  sp-text:not(:defined)[size="sm"] {
+    font-size: var(--sp-font-sm-size);
+    line-height: var(--sp-font-sm-line-height);
+    font-weight: var(--sp-font-sm-weight);
+  }
+
+  sp-text:not(:defined)[size="md"] {
+    font-size: var(--sp-font-md-size);
+    line-height: var(--sp-font-md-line-height);
+    font-weight: var(--sp-font-md-weight);
+  }
+
+  sp-text:not(:defined)[size="lg"] {
+    font-size: var(--sp-font-lg-size);
+    line-height: var(--sp-font-lg-line-height);
+    font-weight: var(--sp-font-lg-weight);
+  }
+
+  sp-text:not(:defined)[size="xl"] {
+    font-size: var(--sp-font-xl-size);
+    line-height: var(--sp-font-xl-line-height);
+    font-weight: var(--sp-font-xl-weight);
+  }
+
+  sp-text:not(:defined)[size="2xl"] {
+    font-size: var(--sp-font-2xl-size);
+    line-height: var(--sp-font-2xl-line-height);
+    font-weight: var(--sp-font-2xl-weight);
+  }
+
+  sp-text:not(:defined)[size="3xl"] {
+    font-size: var(--sp-font-3xl-size);
+    line-height: var(--sp-font-3xl-line-height);
+    font-weight: var(--sp-font-3xl-weight);
+  }
+
+  sp-text:not(:defined)[size="4xl"] {
+    font-size: var(--sp-font-4xl-size);
+    line-height: var(--sp-font-4xl-line-height);
+    font-weight: var(--sp-font-4xl-weight);
+  }
+
+  sp-text:not(:defined)[size="5xl"] {
+    font-size: var(--sp-font-5xl-size);
+    line-height: var(--sp-font-5xl-line-height);
+    font-weight: var(--sp-font-5xl-weight);
+  }
+
+  sp-text:not(:defined)[size="6xl"] {
+    font-size: var(--sp-font-6xl-size);
+    line-height: var(--sp-font-6xl-line-height);
+    font-weight: var(--sp-font-6xl-weight);
+  }
+
+  sp-text:not(:defined)[size="7xl"] {
+    font-size: var(--sp-font-7xl-size);
+    line-height: var(--sp-font-7xl-line-height);
+    font-weight: var(--sp-font-7xl-weight);
+  }
+
+  sp-text:not(:defined)[size="8xl"] {
+    font-size: var(--sp-font-8xl-size);
+    line-height: var(--sp-font-8xl-line-height);
+    font-weight: var(--sp-font-8xl-weight);
+  }
+
+  sp-text:not(:defined)[size="9xl"] {
+    font-size: var(--sp-font-9xl-size);
+    line-height: var(--sp-font-9xl-line-height);
+    font-weight: var(--sp-font-9xl-weight);
+  }
+
+  sp-button:not(:defined) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-space-4);
+    min-height: var(--sp-control-md-height);
+    padding: var(--sp-space-4) var(--sp-control-md-padding-inline);
+    border: var(--sp-component-border-width) solid transparent;
+    font-size: var(--sp-font-md-size);
+    line-height: var(--sp-font-md-line-height);
+  }
+
+  sp-button:not(:defined)[size="sm"] {
+    min-height: var(--sp-control-sm-height);
+    padding: var(--sp-space-4) var(--sp-control-sm-padding-inline);
+    font-size: var(--sp-font-sm-size);
+    line-height: var(--sp-font-sm-line-height);
+  }
+
+  sp-button:not(:defined)[size="lg"] {
+    min-height: var(--sp-control-lg-height);
+    padding: var(--sp-space-8) var(--sp-control-lg-padding-inline);
+    font-size: var(--sp-font-xl-size);
+    line-height: var(--sp-font-xl-line-height);
+  }
+
+  sp-button:not(:defined)[full-width] {
+    display: flex;
+  }
+
+  sp-dropdown:not(:defined) > :not([slot="trigger"]) {
+    display: none;
+  }
+
+  sp-logo-cloud:not(:defined) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-layout-stack-gap-md);
+    min-block-size: var(--sp-space-96);
+  }
+
+  sp-logo-cloud:not(:defined)[size="sm"] {
+    min-block-size: var(--sp-space-64);
+  }
+
+  sp-logo-cloud:not(:defined)[size="lg"] {
+    min-block-size: var(--sp-space-128);
   }
 }

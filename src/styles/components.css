@@ -1474,6 +1474,44 @@
     color: var(--sp-component-input-role-text);
   }
 
+  /* Browser autofill paints its own fill with a UA !important background,
+     which hides the state colours. An inset shadow as deep as the control
+     covers that fill with the field's own role background. */
+  .sp-input:is(:autofill, :-webkit-autofill) {
+    --sp-component-input-autofill-bg: var(--sp-component-input-role-bg);
+    box-shadow: inset 0 0 0 var(--sp-component-control-height) var(--sp-component-input-autofill-bg);
+    -webkit-text-fill-color: var(--sp-component-input-role-text);
+    caret-color: var(--sp-component-input-role-text);
+  }
+
+  .sp-input--success:is(:autofill, :-webkit-autofill) {
+    --sp-component-input-autofill-bg: var(--sp-component-input-role-bg-success);
+  }
+
+  .sp-input--error:is(:autofill, :-webkit-autofill),
+  .sp-input[aria-invalid="true"]:is(:autofill, :-webkit-autofill) {
+    --sp-component-input-autofill-bg: var(--sp-component-input-role-bg-error);
+  }
+
+  .sp-input:focus:is(:autofill, :-webkit-autofill) {
+    box-shadow:
+      inset 0 0 0 var(--sp-component-control-height) var(--sp-component-input-autofill-bg),
+      0 0 0 calc(var(--sp-focus-ring-width) + var(--sp-component-border-width)) var(--sp-component-input-role-ring);
+  }
+
+  .sp-input:focus-visible:is(:autofill, :-webkit-autofill) {
+    box-shadow:
+      inset 0 0 0 var(--sp-component-control-height) var(--sp-component-input-autofill-bg),
+      0 0 0 calc(var(--sp-focus-ring-width) + var(--sp-component-border-width)) var(--sp-component-input-role-ring-focus-visible);
+  }
+
+  .sp-input--error:focus:is(:autofill, :-webkit-autofill),
+  .sp-input[aria-invalid="true"]:focus:is(:autofill, :-webkit-autofill) {
+    box-shadow:
+      inset 0 0 0 var(--sp-component-control-height) var(--sp-component-input-autofill-bg),
+      0 0 0 calc(var(--sp-focus-ring-width) + var(--sp-component-border-width)) var(--sp-color-focus-error);
+  }
+
   .sp-input:disabled,
   .sp-input[aria-disabled="true"],
   .sp-input--disabled {
@@ -5154,6 +5192,12 @@
     color: var(--sp-text-on-inverse-accent);
   }
 
+  /* Text on .sp-bg-gradient-action (text.onGradient.action), which reads at
+     every stop of the action surface gradient for every action family. */
+  .sp-text--on-gradient-action {
+    color: var(--sp-text-on-gradient-action);
+  }
+
   /* text inside a surface.card container */
   .sp-text--on-surface {
     color: var(--sp-text-on-surface-default);
@@ -5593,6 +5637,13 @@
   .sp-list-group--flush {
     border-width: 0;
     border-radius: 0;
+  }
+
+  /* Items drop their inline padding, so in a padded card (usually with
+     sp-list-group--flush) each row lines up with the card's heading. Block
+     padding and the row dividers stay. */
+  .sp-list-group--inset-none .sp-list-group__item {
+    padding-inline: 0;
   }
 
   .sp-list-group__item {

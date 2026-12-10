@@ -193,6 +193,9 @@ describe('fades', () => {
       const declarations = declarationsFor(`.${modifier}`)
       expect(declarations, modifier).toContain(`var(--sp-fade-${family}-solid)`)
       expect(declarations, modifier).toContain(`var(--sp-fade-${family}-clear)`)
+      // Corner stops are shares of the box's sides; farthest-corner would
+      // stretch 50% to about 0.7 of the box.
+      if (family === 'corner') expect(declarations, modifier).toContain('farthest-side at')
     }
     expect(getFadeClasses({ fade: 'bottomRight' })).toBe(
       'sp-fade sp-fade--bottom-right'

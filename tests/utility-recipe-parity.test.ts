@@ -19,6 +19,7 @@ import {
   getGridClasses,
   getLinkClasses,
   getProseClasses,
+  getQuoteTextClasses,
   getSectionClasses,
   getSectionHeadClasses,
   getSectionHeadLeadClasses,
@@ -147,6 +148,7 @@ const gaps = ['sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'] as const
 for (const direction of ['vertical', 'horizontal'] as const) {
   for (const gap of gaps) add(getStackClasses({ direction, gap }))
 }
+for (const gap of ['xxs', 'xs'] as const) add(getStackClasses({ gap }))
 add(getStackClasses({ basis: 'sidebar' }))
 for (const align of ['center', 'stretch'] as const) add(getStackClasses({ align }))
 for (const gap of gaps) {
@@ -156,6 +158,7 @@ for (const gap of gaps) {
 for (const hero of ['sm', 'md', 'lg'] as const) add(getSectionClasses({ hero }))
 add(getSectionClasses({ attached: true }))
 for (const maxWidth of ['prose', 'wide'] as const) add(getContainerClasses({ maxWidth }))
+add(getContainerClasses({ align: 'start' }))
 for (const layout of ['stacked', 'split'] as const) {
   for (const align of ['start', 'center'] as const) add(getSectionHeadClasses({ layout, align }))
 }
@@ -168,6 +171,7 @@ add(getLinkClasses({ tone: 'onInverse' }))
 add(getLinkClasses({ tone: 'action' }))
 add(getDividerClasses())
 add(getSurfaceClasses({ hover: true, selected: true, active: true }))
+add(getSurfaceClasses({ gradient: 'action' }))
 add(getTextClasses({ tabularNums: true, balance: true }))
 add(getTextClasses({ pretty: true, breakAnywhere: true, gradient: true }))
 add(getProseClasses({ linkTone: 'action' }))
@@ -216,6 +220,8 @@ for (const columns of [1, 2, 3, 4, 6, 12] as const) {
   add(getGridClasses({ columns: { md: columns, lg: columns } }))
 }
 add(getNavClasses())
+// Named in utilities.css only so .sp-prose blockquote skips it.
+add(getQuoteTextClasses())
 add(getFooterClasses())
 add(getTextClasses({ variant: 'onInverse' }))
 for (const columns of gridColumns) {

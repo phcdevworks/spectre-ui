@@ -17,6 +17,13 @@ const STACK_ALIGNS = {
 } as const
 
 const STACK_GAPS = {
+  /**
+   * `layout.stack.gap.xxs` and `xs` (`spectre-tokens` 4.19.0), the only
+   * steps below the 8px grid, for pairs that read as one unit such as a
+   * title and its subtitle.
+   */
+  xxs: true,
+  xs: true,
   sm: true,
   md: true,
   lg: true,

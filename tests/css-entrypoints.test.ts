@@ -114,7 +114,10 @@ const ENTRYPOINT_CONTRACTS = [
     // Raised again 2026-12-05 (base.css grew to 205113 bytes): the
     // spectre-tokens ^4.17.0 token block (role font families, decorative
     // namespace, two palettes) and the [hidden] and text-wrap base rules.
-    maxBytes: 210000
+    // Raised again 2026-12-10 (base.css grew to about 220500 bytes): the
+    // spectre-tokens ^4.19.0 token block, the pre-upgrade layout rules for
+    // nine custom elements, and the code token and Shiki syntax mappings.
+    maxBytes: 228000
   },
   {
     fileName: 'components.css',
@@ -397,6 +400,19 @@ describe('dist CSS entrypoints', () => {
         if (!variableName.startsWith('--sp-')) {
           nonSpectreVariables.add(variableName)
         }
+      }
+
+      // The base layer points the Shiki css-variables theme (and Astro's
+      // renamed copy) at the code syntax roles. Those names are fixed by the
+      // highlighter, so they are allowed when each one only forwards a
+      // Spectre token.
+      for (const match of css.matchAll(
+        /(--(?:shiki|astro-code)-[a-z-]+)\s*:\s*([^;]+);/g
+      )) {
+        expect(match[2].trim(), `${match[1]} must forward a Spectre token`).toMatch(
+          /^var\(--sp-[a-z0-9-]+\)$/
+        )
+        nonSpectreVariables.delete(match[1])
       }
 
       expect(

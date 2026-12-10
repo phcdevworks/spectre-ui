@@ -6,6 +6,98 @@ reflects package releases published to npm.
 
 ## [Unreleased]
 
+## [5.12.0] - 2026-12-11
+
+**Release Title:** Token-Aligned Layout and Code Styling
+
+Contract change type: semantic change
+
+### Added
+
+- `getContainerClasses({ align: 'start' })` emits
+  `sp-container--align-start`, which keeps the max width but drops the auto
+  margins, so a `maxWidth: 'prose'` column can share the start edge of a
+  hero above it. `ContainerAlign` is exported. Requested by a downstream
+  personal site building single-column reading layouts.
+- `.sp-bg-gradient-action` paints the `spectre-tokens` 4.18.0 action surface
+  gradient (`--sp-gradient-action-surface`) as `background-image` only, so a
+  solid `sp-bg-color-*` stays as the fallback. It follows
+  `data-spectre-action` and the colour mode. The supported text pairing is
+  `.sp-text--on-gradient-action` (`--sp-text-on-gradient-action`), which
+  holds at least 4.5:1 at every stop of the gradient for every action family
+  in light, dark, and high-contrast mode. A test checks this against the
+  published token values. Recipes: `getSurfaceClasses({ gradient: 'action' })`
+  (`SurfaceGradient` is exported) and `getTextClasses({ variant:
+  'onGradientAction' })`. Requested by a downstream documentation integration
+  for a case study stat panel, and via `spectre-base` for CTA panels and stat
+  tiles.
+- `getStackClasses({ gap: 'xxs' })` and `gap: 'xs'` emit
+  `sp-stack--gap-xxs` and `sp-stack--gap-xs` on the `spectre-tokens` 4.19.0
+  `layout.stack.gap.xxs` (2px) and `xs` (4px) steps, for a title and its
+  subtitle. Requested via `spectre-base`.
+- `getListGroupClasses({ inset: 'none' })` emits `sp-list-group--inset-none`,
+  which drops the items' inline padding, so a flush list in a padded card
+  lines up with the card's heading. Padded items stay the default, and
+  `flush` is unchanged. `ListGroupInset` is exported. Requested via
+  `spectre-base`.
+- Highlighted code on the `--sp-code-syntax-*` roles without raw colours.
+  `getCodeTokenClasses({ role })` emits `sp-code-token--{role}` for each of
+  the 11 syntax roles, in or out of a `pre` (`CodeTokenRole` is exported).
+  The base layer points Shiki's `css-variables` theme (`--shiki-token-*`,
+  `--shiki-foreground`, `--shiki-background`) and Astro's renamed copy
+  (`--astro-code-*`) at the syntax and prose code block roles. Every role
+  holds at least 4.5:1 on `--sp-prose-code-block-bg` in light, dark, and
+  high-contrast mode. Requested by a downstream documentation integration
+  whose code samples rendered unhighlighted.
+- Layout reserved before `@phcdevworks/spectre-components` upgrades. The base
+  layer gives each `:not(:defined)` host the box its rendered element will
+  have, from the same reflected attributes: `sp-nav` padding and accent rail,
+  `sp-stack` and `sp-grid` display and gaps, `sp-section` spacing and hero
+  padding, `sp-container` gutters and width, `sp-text` size and weight,
+  `sp-button` padding and line height, a hidden `sp-dropdown` panel, and the
+  `sp-logo-cloud` row height. On a throttled test page (4x CPU, slow
+  network) the upgrade's layout shift fell from 0.576 to 0, and every
+  projected child stayed in place. Requested via `spectre-base` by a page
+  that measured a desktop CLS of 0.94.
+
+### Changed
+
+- Requires `@phcdevworks/spectre-tokens` ^4.19.0. Through the token block,
+  `h4` to `h6` headings now use weight 700 (was 600).
+- The `@phcdevworks/spectre-ui/icons` entry now carries Lucide 1.89.0 (4 new
+  names) and `icons/brands` carries `simple-icons` 16.40.0 (1 new name). No
+  previously exported name was removed.
+- The `base.css` size budget in `tests/css-entrypoints.test.ts` rises from
+  210000 to 228000 bytes, for the 4.19.0 token block, the pre-upgrade layout
+  rules, and the code highlighting mappings. The CSS variable guard now
+  allows the `--shiki-*` and `--astro-code-*` names, and only when each one
+  forwards an `--sp-*` token.
+- `.sp-container` and its modifiers moved from `@layer utilities` to
+  `@layer components`, like `.sp-section`, so spacing utilities such as
+  `sp-ml-0` and `sp-px-0` now override a container's margins and padding.
+  Before, the container always won and a nested container could not be
+  reset with utilities.
+
+### Fixed
+
+- `.sp-prose blockquote` no longer styles the `blockquote.sp-quote__text`
+  inside an `sp-quote`, so a quote in editor content keeps its own accent
+  rail instead of showing two bars and the prose text colour. Requested via
+  `spectre-base` by a downstream child theme that carries a reset until
+  this ships.
+- Autofilled `sp-input` fields keep their state colours. The browser's
+  autofill fill (`:autofill` / `:-webkit-autofill`) is covered by an inset
+  shadow in `component.input` role background, including the success and
+  error fills, and the typed text stays in the input role text colour.
+  Focus rings still show on autofilled fields. Requested via `spectre-base`
+  by a lead form whose autofilled fields stayed blue.
+- Corner fades (`sp-fade--top-left`, `--top-right`, `--bottom-left`,
+  `--bottom-right`) now size to the far sides instead of the far corner, so
+  `--sp-fade-corner-clear: 50%` clears at half the box's width and height.
+  Before, it reached about 0.7 of the box. Requested by a downstream web
+  integration whose hand-built corner fade the 5.11.0 pattern layer
+  replaced.
+
 ## [5.11.0] - 2026-12-05
 
 **Release Title:** Decorative Patterns and CSS Validation

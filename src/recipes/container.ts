@@ -17,8 +17,14 @@ const CONTAINER_PADDINGS = {
   '4xl': true,
 } as const
 
+const CONTAINER_ALIGNS = {
+  center: true,
+  start: true,
+} as const
+
 export type ContainerMaxWidth = Exclude<keyof typeof CONTAINER_MAX_WIDTHS, 'none'>
 export type ContainerPadding = keyof typeof CONTAINER_PADDINGS
+export type ContainerAlign = keyof typeof CONTAINER_ALIGNS
 
 export interface ContainerRecipeOptions {
   maxWidth?: ContainerMaxWidth
@@ -27,10 +33,16 @@ export interface ContainerRecipeOptions {
    * the default `md` padding with no modifier class.
    */
   padding?: ContainerPadding
+  /**
+   * `start` keeps the max width but drops the auto margins, so the
+   * container sits at the start edge instead of centring. Defaults to
+   * `center` with no modifier class.
+   */
+  align?: ContainerAlign
 }
 
 export function getContainerClasses(opts: ContainerRecipeOptions = {}): string {
-  const { maxWidth: maxWidthInput, padding: paddingInput } = opts
+  const { maxWidth: maxWidthInput, padding: paddingInput, align: alignInput } = opts
 
   const maxWidth = resolveOption({
     name: 'container maxWidth',
@@ -49,9 +61,17 @@ export function getContainerClasses(opts: ContainerRecipeOptions = {}): string {
           fallback: 'md',
         })
 
+  const align = resolveOption({
+    name: 'container align',
+    value: alignInput,
+    allowed: CONTAINER_ALIGNS,
+    fallback: 'center',
+  })
+
   return cx(
     'sp-container',
     maxWidth !== 'none' && `sp-container--max-width-${maxWidth}`,
-    padding && `sp-container--padding-${padding}`
+    padding && `sp-container--padding-${padding}`,
+    align === 'start' && 'sp-container--align-start'
   )
 }

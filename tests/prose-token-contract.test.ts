@@ -37,4 +37,9 @@ describe('prose component.prose token contract', () => {
       expect(utilitiesCss).toContain(selector)
     }
   })
+
+  it('leaves an sp-quote inside prose to draw its own rail', () => {
+    expect(utilitiesCss).toContain('.sp-prose blockquote:not(.sp-quote__text)')
+    expect(utilitiesCss).not.toMatch(/\.sp-prose blockquote\s*\{/)
+  })
 })

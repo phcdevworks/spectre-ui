@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spectre UI — Decorative Pattern Layer</title>
+    <link rel="stylesheet" href="../dist/index.css" />
+    <!-- Append ?theme=dark or ?theme=high-contrast, and ?action=<family>. -->
+    <script>
+      const params = new URLSearchParams(location.search)
+      if (params.get('theme')) document.documentElement.setAttribute('data-spectre-theme', params.get('theme'))
+      if (params.get('action')) document.documentElement.setAttribute('data-spectre-action', params.get('action'))
+    </script>
+    <style>
+      /* Page chrome only — not part of Spectre UI. */
+      body {
+        margin: 0;
+        padding: var(--sp-space-32);
+        background-color: var(--sp-surface-page);
+        color: var(--sp-text-on-page-default);
+        font-family: var(--sp-font-family-sans);
+      }
+      .tiles {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(var(--sp-space-160), 1fr));
+        gap: var(--sp-space-16);
+      }
+      .tile {
+        margin: 0;
+      }
+      .swatch {
+        position: relative;
+        height: var(--sp-space-128);
+        border: var(--sp-component-border-width) solid var(--sp-surface-divider);
+        border-radius: var(--sp-radius-md);
+        background-color: var(--sp-surface-card);
+        overflow: hidden;
+      }
+      .swatch > div {
+        position: absolute;
+        inset: 0;
+      }
+      figcaption {
+        margin-top: var(--sp-space-8);
+        font-size: var(--sp-font-sm-size);
+        color: var(--sp-text-on-page-muted);
+      }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: var(--sp-space-64) var(--sp-space-32);
+        border-radius: var(--sp-radius-lg);
+      }
+      .hero > .sp-pattern {
+        position: absolute;
+        inset: 0;
+      }
+      .hero > :not(.sp-pattern) {
+        position: relative;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sp-stack sp-stack--gap-xl">
+      <header class="sp-stack sp-stack--gap-sm">
+        <h1 class="sp-m-0">Decorative pattern layer</h1>
+        <p class="sp-m-0 sp-text--muted">
+          The 5.11.0 pattern layer on the <code>spectre-tokens</code>
+          <code>decorative</code> namespace. Tiles mask a fill of
+          <code>currentColor</code>, so any text or palette utility colours
+          them; here they take <code>sp-text--action</code>.
+        </p>
+      </header>
+
+      <!-- getPatternClasses + getFadeClasses + getShimmerClasses -->
+      <section class="hero sp-surface--inverse sp-text--on-inverse">
+        <div class="sp-pattern sp-pattern--dots sp-pattern--cell-lg sp-pattern--strong sp-fade sp-fade--bottom-right sp-shimmer"></div>
+        <div class="sp-stack sp-stack--gap-sm">
+          <span class="sp-text sp-text--4xl sp-text-gradient sp-font-700">Gradient headline</span>
+          <span class="sp-text sp-text--lg sp-text-shimmer">Shimmering status text</span>
+          <span class="sp-text sp-text--md">Dots, strong, faded to the bottom right, with a shimmer band.</span>
+        </div>
+      </section>
+
+      <section class="sp-stack sp-stack--gap-md">
+        <h2 class="sp-m-0">All 16 tiles</h2>
+        <div class="tiles">
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--dots"></div></div>
+            <figcaption><code>dots</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--grid"></div></div>
+            <figcaption><code>grid</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--cross"></div></div>
+            <figcaption><code>cross</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--plus"></div></div>
+            <figcaption><code>plus</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--diagonal"></div></div>
+            <figcaption><code>diagonal</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--horizontal"></div></div>
+            <figcaption><code>horizontal</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--vertical"></div></div>
+            <figcaption><code>vertical</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--checker"></div></div>
+            <figcaption><code>checker</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--zigzag"></div></div>
+            <figcaption><code>zigzag</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--waves"></div></div>
+            <figcaption><code>waves</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--topographic"></div></div>
+            <figcaption><code>topographic</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--circuit"></div></div>
+            <figcaption><code>circuit</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--hexagons"></div></div>
+            <figcaption><code>hexagons</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--triangles"></div></div>
+            <figcaption><code>triangles</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--isometric"></div></div>
+            <figcaption><code>isometric</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--noise"></div></div>
+            <figcaption><code>noise</code></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="sp-stack sp-stack--gap-md">
+        <h2 class="sp-m-0">Density, weight, and opacity</h2>
+        <div class="tiles">
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--grid sp-pattern--cell-sm"></div></div>
+            <figcaption><code>density: 'sm'</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--grid sp-pattern--cell-md"></div></div>
+            <figcaption><code>density: 'md'</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--grid sp-pattern--cell-lg"></div></div>
+            <figcaption><code>density: 'lg'</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--grid sp-pattern--cell-xl"></div></div>
+            <figcaption><code>density: 'xl'</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--dots sp-pattern--weight-sm"></div></div>
+            <figcaption><code>weight: 'sm'</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--dots sp-pattern--weight-md"></div></div>
+            <figcaption><code>weight: 'md'</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--dots sp-pattern--weight-lg"></div></div>
+            <figcaption><code>weight: 'lg'</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--dots sp-pattern--subtle"></div></div>
+            <figcaption><code>opacity: 'subtle'</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--dots sp-pattern--muted"></div></div>
+            <figcaption><code>opacity: 'muted'</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--dots sp-pattern--strong"></div></div>
+            <figcaption><code>opacity: 'strong'</code></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="sp-stack sp-stack--gap-md">
+        <h2 class="sp-m-0">Fades</h2>
+        <p class="sp-m-0 sp-text--muted">The named edge or corner stays solid; <code>radial</code> keeps the centre.</p>
+        <div class="tiles">
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--grid sp-pattern--strong sp-fade sp-fade--radial"></div></div>
+            <figcaption><code>fade: 'radial'</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--grid sp-pattern--strong sp-fade sp-fade--top"></div></div>
+            <figcaption><code>fade: 'top'</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--grid sp-pattern--strong sp-fade sp-fade--right"></div></div>
+            <figcaption><code>fade: 'right'</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--grid sp-pattern--strong sp-fade sp-fade--bottom"></div></div>
+            <figcaption><code>fade: 'bottom'</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--grid sp-pattern--strong sp-fade sp-fade--left"></div></div>
+            <figcaption><code>fade: 'left'</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--grid sp-pattern--strong sp-fade sp-fade--top-left"></div></div>
+            <figcaption><code>fade: 'topLeft'</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--grid sp-pattern--strong sp-fade sp-fade--top-right"></div></div>
+            <figcaption><code>fade: 'topRight'</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--grid sp-pattern--strong sp-fade sp-fade--bottom-left"></div></div>
+            <figcaption><code>fade: 'bottomLeft'</code></figcaption>
+          </figure>
+          <figure class="tile">
+            <div class="swatch sp-text--action"><div class="sp-pattern sp-pattern--grid sp-pattern--strong sp-fade sp-fade--bottom-right"></div></div>
+            <figcaption><code>fade: 'bottomRight'</code></figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

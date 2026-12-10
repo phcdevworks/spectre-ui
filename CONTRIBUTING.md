@@ -157,11 +157,15 @@ surface. Each area of the contract has a dedicated enforcer:
 | Root export surface                                  | `scripts/validate-exports.ts` + `scripts/export-snapshot.json` |
 | CSS entrypoints (presence + manifest parity)         | `scripts/validate-css-contract.ts`                             |
 | CSS entrypoint isolation (no cross-bundle leakage)   | `tests/css-entrypoints.test.ts`                                |
+| Only `--sp-*` variables declared (Shiki bridge names allowed only when they forward an `--sp-*` token) | `tests/css-entrypoints.test.ts` |
 | CSS ↔ recipe class parity                            | `tests/css-contract.test.ts`                                   |
 | Recipe family parity (manifest → live output)        | `tests/recipe-parity.test.ts`                                  |
 | Token drift (CSS vars backed by published tokens)    | `tests/token-drift.test.ts` + `scripts/validate-tokens.ts`     |
 | Zero-hex enforcement (asserted component roles)      | `tests/aesthetic-audit.test.ts`                                |
 | Token parity (every published `--sp-*` var consumed) | `tests/token-parity.test.ts`                                   |
+| Every utility and component class reachable through a recipe | `tests/utility-recipe-parity.test.ts` + `tests/component-recipe-reachability.test.ts` |
+| Contrast of shipped text pairings (action gradient text, code syntax roles) | `tests/tokens-4-19-catch-up.test.ts` |
+| Pre-upgrade custom-element layout rules (`:not(:defined)`) | `tests/tokens-4-19-catch-up.test.ts` |
 | Emitted recipe classes have CSS (per family)         | `tests/*-recipe.test.ts` via `tests/support/component-css.ts`  |
 | Zero-hex/px/rem enforcement (all source stylesheets) | `scripts/validate-token-usage.ts`                              |
 | Built-package smoke (dist artifacts + import)        | `tests/package-smoke.test.ts`                                  |

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spectre UI — Tokens 4.19 and Child-Theme Follow-ups</title>
+    <link rel="stylesheet" href="../dist/index.css" />
+    <!--
+      Append ?theme=dark or ?theme=high-contrast, and ?action=<family>
+      (red, amber, teal, …), or use the switchers at the top of the page.
+    -->
+    <script>
+      const params = new URLSearchParams(location.search)
+      const root = document.documentElement
+      if (params.get('theme')) root.setAttribute('data-spectre-theme', params.get('theme'))
+      if (params.get('action')) root.setAttribute('data-spectre-action', params.get('action'))
+    </script>
+    <style>
+      /* Page chrome only — not part of Spectre UI. */
+      body {
+        margin: 0;
+        padding: var(--sp-space-32);
+        background-color: var(--sp-surface-page);
+        color: var(--sp-text-on-page-default);
+        font-family: var(--sp-font-family-sans);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sp-space-240)), 1fr));
+        gap: var(--sp-space-24);
+      }
+      .cell {
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-space-12);
+        min-width: 0;
+        padding: var(--sp-space-16);
+        border: var(--sp-component-border-width) solid var(--sp-surface-divider);
+        border-radius: var(--sp-radius-lg);
+        background-color: var(--sp-surface-card);
+      }
+      .cell > h2 {
+        margin: 0;
+        font-size: var(--sp-font-xs-size);
+        text-transform: uppercase;
+        color: var(--sp-text-on-page-muted);
+      }
+      .note {
+        margin: 0;
+        font-size: var(--sp-font-sm-size);
+        color: var(--sp-text-on-page-muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sp-stack sp-stack--gap-lg">
+      <header class="sp-stack sp-stack--gap-sm">
+        <h1 class="sp-m-0">Tokens 4.19 and child-theme follow-ups</h1>
+        <p class="note">
+          Phase 29 (<code>5.12.0</code>). Switch the colour mode and the
+          action family to check the gradient panel, code highlighting, and the
+          autofill fields in each.
+        </p>
+        <div class="sp-hstack sp-stack--gap-sm">
+          <button class="sp-btn sp-btn--secondary sp-btn--sm" data-theme="light">Light</button>
+          <button class="sp-btn sp-btn--secondary sp-btn--sm" data-theme="dark">Dark</button>
+          <button class="sp-btn sp-btn--secondary sp-btn--sm" data-theme="high-contrast">High contrast</button>
+          <button class="sp-btn sp-btn--ghost sp-btn--sm" data-action="brand">Brand</button>
+          <button class="sp-btn sp-btn--ghost sp-btn--sm" data-action="red">Red</button>
+          <button class="sp-btn sp-btn--ghost sp-btn--sm" data-action="amber">Amber</button>
+          <button class="sp-btn sp-btn--ghost sp-btn--sm" data-action="teal">Teal</button>
+          <button class="sp-btn sp-btn--ghost sp-btn--sm" data-action="violet">Violet</button>
+        </div>
+      </header>
+
+      <div class="grid">
+        <!-- getSurfaceClasses({ gradient: 'action' }) +
+             getTextClasses({ variant: 'onGradientAction' }) -->
+        <section class="cell">
+          <h2>Action gradient background</h2>
+          <div class="sp-bg-color-brand-800 sp-bg-gradient-action sp-p-24 sp-rounded-lg">
+            <div class="sp-stack sp-stack--gap-xs">
+              <span class="sp-text sp-text--4xl sp-text--on-gradient-action sp-font-700">42%</span>
+              <span class="sp-text sp-text--md sp-text--on-gradient-action">
+                Faster checkout after the redesign
+              </span>
+            </div>
+          </div>
+          <p class="note">
+            <code>sp-bg-gradient-action</code> sets only
+            <code>background-image</code>; <code>sp-bg-color-brand-800</code>
+            is the solid fallback. Text holds at least 4.5:1 across the
+            gradient for every action family and mode.
+          </p>
+        </section>
+
+        <!-- getStackClasses({ gap: 'xxs' | 'xs' | 'sm' }) -->
+        <section class="cell">
+          <h2>Stack gaps below sm</h2>
+          <div class="sp-stack sp-stack--gap-xxs">
+            <strong>Title with gap xxs</strong>
+            <span class="sp-text sp-text--sm sp-text--muted">Subtitle, 2px below</span>
+          </div>
+          <div class="sp-stack sp-stack--gap-xs">
+            <strong>Title with gap xs</strong>
+            <span class="sp-text sp-text--sm sp-text--muted">Subtitle, 4px below</span>
+          </div>
+          <div class="sp-stack sp-stack--gap-sm">
+            <strong>Title with gap sm</strong>
+            <span class="sp-text sp-text--sm sp-text--muted">Subtitle, 8px below</span>
+          </div>
+        </section>
+
+        <!-- getListGroupClasses({ flush: true, inset: 'none' }) -->
+        <section class="cell">
+          <h2>List group inset</h2>
+          <div class="sp-card">
+            <div class="sp-stack sp-stack--gap-sm">
+              <strong>Card heading</strong>
+              <ul class="sp-list-group sp-list-group--flush sp-list-group--inset-none">
+                <li class="sp-list-group__item">Row lines up with the heading</li>
+                <li class="sp-list-group__item">Second row</li>
+              </ul>
+              <ul class="sp-list-group sp-list-group--flush">
+                <li class="sp-list-group__item">Default inset, for comparison</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- getCodeTokenClasses({ role }) and the Shiki css-variables theme -->
+        <section class="cell">
+          <h2>Code highlighting</h2>
+          <div class="sp-prose">
+            <p>Shiki <code>css-variables</code> output:</p>
+            <pre style="background-color: var(--shiki-background); color: var(--shiki-foreground)"><code><span style="color: var(--shiki-token-comment)">// shiki</span>
+<span style="color: var(--shiki-token-keyword)">const</span> <span style="color: var(--shiki-token-constant)">total</span> <span style="color: var(--shiki-token-punctuation)">=</span> <span style="color: var(--shiki-token-function)">sum</span><span style="color: var(--shiki-token-punctuation)">(</span><span style="color: var(--shiki-token-parameter)">items</span><span style="color: var(--shiki-token-punctuation)">)</span>
+<span style="color: var(--shiki-token-keyword)">return</span> <span style="color: var(--shiki-token-string)">'done'</span></code></pre>
+            <p>Spectre classes from <code>getCodeTokenClasses</code>:</p>
+            <pre><code><span class="sp-code-token--comment">// radius in px</span>
+<span class="sp-code-token--keyword">function</span> <span class="sp-code-token--function">area</span><span class="sp-code-token--punctuation">(</span><span class="sp-code-token--variable">r</span><span class="sp-code-token--punctuation">:</span> <span class="sp-code-token--type">number</span><span class="sp-code-token--punctuation">)</span> <span class="sp-code-token--punctuation">{</span>
+  <span class="sp-code-token--keyword">return</span> <span class="sp-code-token--number">3.14</span> <span class="sp-code-token--operator">*</span> <span class="sp-code-token--variable">r</span>
+<span class="sp-code-token--punctuation">}</span>
+<span class="sp-code-token--tag">&lt;a</span> <span class="sp-code-token--attribute">href</span><span class="sp-code-token--operator">=</span><span class="sp-code-token--string">"/docs"</span><span class="sp-code-token--tag">&gt;</span></code></pre>
+          </div>
+        </section>
+
+        <!-- Prose blockquote next to an sp-quote (getQuoteClasses) -->
+        <section class="cell">
+          <h2>Prose blockquote and quote</h2>
+          <div class="sp-prose">
+            <p>Editor content with both kinds of quote:</p>
+            <blockquote><p>A plain prose blockquote keeps its rail and text colour.</p></blockquote>
+            <figure class="sp-quote sp-quote--md sp-quote--accent-edge sp-quote--accent-accent">
+              <blockquote class="sp-quote__text">
+                <p>An sp-quote inside prose draws only its own accent rail.</p>
+              </blockquote>
+            </figure>
+          </div>
+        </section>
+
+        <!-- Autofill: use the browser's saved card or address data. -->
+        <section class="cell">
+          <h2>Input autofill</h2>
+          <form class="sp-stack sp-stack--gap-sm" autocomplete="on" onsubmit="return false">
+            <input class="sp-input sp-input--md" name="name" autocomplete="name" placeholder="Name (default)" />
+            <input class="sp-input sp-input--md sp-input--success" name="email" autocomplete="email" placeholder="Email (success)" />
+            <input class="sp-input sp-input--md sp-input--error" aria-invalid="true" name="tel" autocomplete="tel" placeholder="Phone (error)" />
+          </form>
+          <p class="note">
+            Fill from the browser's saved details. Each field keeps its state
+            fill and border instead of the browser's autofill colour, and the
+            focus ring still shows.
+          </p>
+        </section>
+      </div>
+
+      <!-- Pre-upgrade layout: no components script loads on this page, so
+           these hosts stay :not(:defined) and show the reserved layout. -->
+      <section class="cell">
+        <h2>Custom elements before upgrade</h2>
+        <p class="note">
+          No <code>@phcdevworks/spectre-components</code> script runs here, so
+          each host below shows the box <code>base.css</code> reserves for it
+          before upgrade: nav padding and accent rail, section hero padding,
+          container gutters, stack gaps, text size, button padding, a hidden
+          dropdown panel, and the logo cloud row height.
+        </p>
+        <sp-nav accent="top" accent-color="cta">
+          <a href="#">Home</a>
+          <a href="#">About</a>
+          <sp-dropdown trigger-label="Menu">
+            <span slot="trigger">Menu</span>
+            <a href="#">Hidden until upgrade</a>
+          </sp-dropdown>
+        </sp-nav>
+        <sp-section hero="sm">
+          <sp-container max-width="wide">
+            <sp-stack gap="md">
+              <sp-text size="3xl" level="h2">Reserved headline</sp-text>
+              <sp-text size="lg">Lead copy at its final size.</sp-text>
+              <sp-stack direction="horizontal" gap="sm">
+                <sp-button size="lg">Primary</sp-button>
+                <sp-button>Secondary</sp-button>
+              </sp-stack>
+              <sp-logo-cloud size="sm"><span>Logo A</span><span>Logo B</span></sp-logo-cloud>
+            </sp-stack>
+          </sp-container>
+        </sp-section>
+      </section>
+    </div>
+
+    <script>
+      for (const button of document.querySelectorAll('[data-theme]')) {
+        button.addEventListener('click', () =>
+          root.setAttribute('data-spectre-theme', button.dataset.theme)
+        )
+      }
+      for (const button of document.querySelectorAll('[data-action]')) {
+        button.addEventListener('click', () =>
+          root.setAttribute('data-spectre-action', button.dataset.action)
+        )
+      }
+    </script>
+  </body>
+</html>

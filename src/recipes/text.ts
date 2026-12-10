@@ -51,6 +51,12 @@ const TEXT_VARIANTS = {
   onInverseBrand: true,
   onInverseAccent: true,
   /**
+   * For text on the action surface gradient
+   * (`getSurfaceClasses({ gradient: 'action' })`), from
+   * `text.onGradient.action` (`spectre-tokens` 4.18.0).
+   */
+  onGradientAction: true,
+  /**
    * For text inside a card-like `surface.card` container rather than directly
    * on the page background (`text.onSurface.*`).
    */
@@ -261,6 +267,7 @@ export function getTextClasses(opts: TextRecipeOptions = {}): string {
     onInverseMuted: 'sp-text--on-inverse-muted',
     onInverseBrand: 'sp-text--on-inverse-brand',
     onInverseAccent: 'sp-text--on-inverse-accent',
+    onGradientAction: 'sp-text--on-gradient-action',
     onSurface: 'sp-text--on-surface',
     onSurfaceMuted: 'sp-text--on-surface-muted',
     onSurfaceSubtle: 'sp-text--on-surface-subtle',

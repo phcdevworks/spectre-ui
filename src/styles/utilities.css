@@ -47,7 +47,17 @@
      getStackClasses". `md` is the default baked into .sp-stack/.sp-hstack
      directly, so only the sm/lg overrides need a class. Same @layer
      components as .sp-stack itself, so sp-gap-* still wins by layer
-     precedence over this too. */
+     precedence over this too. xxs and xs are the two steps below the
+     spacing grid, for pairs that read as one unit (a title and its
+     subtitle). */
+  .sp-stack--gap-xxs {
+    gap: var(--sp-layout-stack-gap-xxs);
+  }
+
+  .sp-stack--gap-xs {
+    gap: var(--sp-layout-stack-gap-xs);
+  }
+
   .sp-stack--gap-sm {
     gap: var(--sp-layout-stack-gap-sm);
   }
@@ -341,9 +351,10 @@
     flex-direction: column;
     gap: var(--sp-layout-section-gap-4xl);
   }
-}
 
-@layer utilities {
+  /* Shares margin and padding with the spacing utility scale, so it lives
+     here (not @layer utilities) for the same reason as .sp-section above:
+     sp-ml-0, sp-px-0, and the rest always win by layer precedence. */
   .sp-container {
     width: 100%;
     margin-left: auto;
@@ -400,6 +411,14 @@
     max-width: var(--sp-layout-container-max-width-wide);
   }
 
+  /* Keeps the max width but drops the auto margins, so a prose column can
+     share the start edge of the content above it. */
+  .sp-container--align-start {
+    margin-inline: 0 auto;
+  }
+}
+
+@layer utilities {
   /* sp-nav and sp-footer are flex containers, so a nested container is a
      flex item that shrink-wraps unless it is given a width. The flex item is
      either the .sp-container itself or, from spectre-components, the
@@ -555,8 +574,10 @@
   }
 
   /* Blockquote, code, highlight, and rule colors come from the
-     component.prose token contract (spectre-tokens 4.10.0). */
-  .sp-prose blockquote {
+     component.prose token contract (spectre-tokens 4.10.0). An sp-quote
+     renders its text as a blockquote and draws its own rail, so it is
+     skipped. */
+  .sp-prose blockquote:not(.sp-quote__text) {
     padding-inline-start: var(--sp-space-16);
     border-inline-start: var(--sp-border-width-thick) solid var(--sp-prose-blockquote-border);
     color: var(--sp-prose-blockquote-text);
@@ -2371,6 +2392,15 @@
     background-color: var(--sp-surface-input);
   }
 
+  /* The action surface gradient (decorative.gradient.actionSurface), which
+     follows data-spectre-action and the colour mode. It sets only
+     background-image, so a solid sp-bg-color-* on the same element stays
+     as the fallback colour. Pair it with the onGradientAction text
+     variant. */
+  .sp-bg-gradient-action {
+    background-image: var(--sp-gradient-action-surface);
+  }
+
   .sp-divider {
     border: none;
     border-top: var(--sp-component-border-width) solid var(--sp-surface-divider);
@@ -2727,7 +2757,9 @@
 
   /* Fade shapes, after .sp-pattern so a fade on the pattern element wins
      over its reset. The named edge or corner is where content stays solid;
-     radial keeps the centre. */
+     radial keeps the centre. Corner fades size to the far sides, not the far
+     corner, so the corner stops are shares of the box's width and height:
+     50% clears at half of each. */
   .sp-fade--radial {
     --sp-component-fade-image: radial-gradient(black var(--sp-fade-radial-solid), transparent var(--sp-fade-radial-clear));
   }
@@ -2749,19 +2781,19 @@
   }
 
   .sp-fade--top-left {
-    --sp-component-fade-image: radial-gradient(at left top, black var(--sp-fade-corner-solid), transparent var(--sp-fade-corner-clear));
+    --sp-component-fade-image: radial-gradient(farthest-side at left top, black var(--sp-fade-corner-solid), transparent var(--sp-fade-corner-clear));
   }
 
   .sp-fade--top-right {
-    --sp-component-fade-image: radial-gradient(at right top, black var(--sp-fade-corner-solid), transparent var(--sp-fade-corner-clear));
+    --sp-component-fade-image: radial-gradient(farthest-side at right top, black var(--sp-fade-corner-solid), transparent var(--sp-fade-corner-clear));
   }
 
   .sp-fade--bottom-left {
-    --sp-component-fade-image: radial-gradient(at left bottom, black var(--sp-fade-corner-solid), transparent var(--sp-fade-corner-clear));
+    --sp-component-fade-image: radial-gradient(farthest-side at left bottom, black var(--sp-fade-corner-solid), transparent var(--sp-fade-corner-clear));
   }
 
   .sp-fade--bottom-right {
-    --sp-component-fade-image: radial-gradient(at right bottom, black var(--sp-fade-corner-solid), transparent var(--sp-fade-corner-clear));
+    --sp-component-fade-image: radial-gradient(farthest-side at right bottom, black var(--sp-fade-corner-solid), transparent var(--sp-fade-corner-clear));
   }
 
   /* Ambient shimmer. The band image is three times the element, and

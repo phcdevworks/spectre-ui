@@ -1,6 +1,6 @@
 {
   "package": "simple-icons",
-  "version": "16.39.0",
+  "version": "16.40.0",
   "names": [
     "si1001tracklists",
     "si1and1",
@@ -402,6 +402,7 @@
     "siBrandfetch",
     "siBrandfolder",
     "siBrave",
+    "siBraveorigin",
     "siBreaker",
     "siBrenntag",
     "siBrevo",

@@ -73,12 +73,36 @@ Input radius checks including:
 - Small, medium, and large pill-radius inputs
 - Minimal fixture for fast visual validation
 
-### 🏷️ [Badge Secondary Verification](verification/badge-secondary.html)
+### 🏷️ [Badge State Verification](badge-state-verification.html)
 
 Single-purpose verification including:
 
-- Secondary badge rendering in isolation
+- Primary, CTA, secondary, and ghost badge states
 - Small fixture suited for targeted regression checks
+
+### 🌀 [Decorative Pattern Layer](decorative-verification.html)
+
+The 5.11.0 pattern layer (`getPatternClasses`, `getFadeClasses`,
+`getShimmerClasses`, `getTextClasses({ gradient: true })`). Append
+`?theme=dark` or `?action=<family>`:
+
+- All 16 `@phcdevworks/spectre-ui/patterns` tiles in `currentColor`
+- Density, weight, and opacity steps
+- Every fade shape, a shimmer band, shimmering text, and gradient text
+
+### 🎨 [Tokens 4.19 and Child-Theme Follow-ups](tokens-4-19-verification.html)
+
+Phase 29 (5.12.0). Use the switchers, or append `?theme=dark`,
+`?theme=high-contrast`, and `?action=<family>`:
+
+- `.sp-bg-gradient-action` with its `.sp-text--on-gradient-action` pairing
+- Stack `xxs`, `xs`, and `sm` gaps for title and subtitle pairs
+- List group `inset: 'none'` lining up with a card heading
+- Shiki `css-variables` output and `getCodeTokenClasses` highlighting
+- A prose blockquote next to an `sp-quote`
+- Default, success, and error inputs to fill with browser autofill
+- `sp-*` custom elements before upgrade, showing the layout `base.css`
+  reserves for them (no components script loads on the page)
 
 ## How to View
 
@@ -108,9 +132,9 @@ Examples are verification fixtures and usage illustrations. They are not part of
 the public package API and are not distributed to consumers.
 
 The public contract of `@phcdevworks/spectre-ui` is its exported recipe
-functions, CSS entrypoints, and Tailwind helpers as declared in
-`ui-contract.manifest.json`. Examples exist to validate and demonstrate that
-contract — they do not extend or redefine it.
+functions, CSS entrypoints, and the `./icons` and `./patterns` subpaths as
+declared in `ui-contract.manifest.json`. Examples exist to validate and
+demonstrate that contract — they do not extend or redefine it.
 
 Do not add markup patterns or class names to examples that are not already
 backed by the exported recipe and CSS contract. If an example needs a class that

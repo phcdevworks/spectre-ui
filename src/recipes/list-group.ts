@@ -19,6 +19,12 @@ const LIST_GROUP_ACCENT_COLORS = {
   accent: true
 } as const
 
+const LIST_GROUP_INSETS = {
+  default: true,
+  none: true
+} as const
+
+export type ListGroupInset = keyof typeof LIST_GROUP_INSETS
 export type ListGroupAccentEdge = keyof typeof LIST_GROUP_ACCENT_EDGES
 export type ListGroupAccentColor = keyof typeof LIST_GROUP_ACCENT_COLORS
 
@@ -27,6 +33,11 @@ export interface ListGroupRecipeOptions {
   flush?: boolean
   /** Lays items out in a row instead of a column. */
   horizontal?: boolean
+  /**
+   * `'none'` drops the items' inline padding, so rows in a padded card line
+   * up with the card's heading. Defaults to `'default'` (padded items).
+   */
+  inset?: ListGroupInset
   /**
    * Renders a thicker decorative rail on the given edge, sized from
    * `component.listGroup.accent.thickness` (`spectre-tokens` 4.10.0).
@@ -41,9 +52,17 @@ export function getListGroupClasses(opts: ListGroupRecipeOptions = {}): string {
   const {
     flush = false,
     horizontal = false,
+    inset: insetInput,
     accent: accentInput,
     accentColor: accentColorInput
   } = opts
+
+  const inset = resolveOption({
+    name: 'list group inset',
+    value: insetInput,
+    allowed: LIST_GROUP_INSETS,
+    fallback: 'default'
+  })
 
   let accentEdgeClass: string | false = false
   let accentColorClass: string | false = false
@@ -69,6 +88,7 @@ export function getListGroupClasses(opts: ListGroupRecipeOptions = {}): string {
     'sp-list-group',
     flush && 'sp-list-group--flush',
     horizontal && 'sp-list-group--horizontal',
+    inset !== 'default' && `sp-list-group--inset-${inset}`,
     accentEdgeClass,
     accentColorClass
   )
