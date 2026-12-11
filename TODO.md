@@ -15,3 +15,15 @@ package's backlog as soon as it ships. See
 [spectre-tokens/DOWNSTREAM_PARITY.md](../spectre-tokens/DOWNSTREAM_PARITY.md)
 and run `npm run audit:parity` from `spectre-tokens` for what has no recipe yet.
 Scope limits live in [ROADMAP.md](ROADMAP.md#explicitly-out-of-scope).
+
+## Requested by Downstream
+
+- [ ] **Ship a flat CTA button that keeps its focus ring.** Filed 2026-12-11
+  by `spectre-components` for `spectre-base`'s child theme. On a `cta`
+  button, `.sp-shadow-none` (in `@layer utilities`) beats
+  `.sp-btn--cta:focus-visible` (in `@layer components`), so it removes the
+  focus ring along with the resting shadow. Add a recipe option (for example
+  `getButtonClasses({ variant: 'cta', flat: true })`) that drops only the
+  resting `--sp-component-button-cta-shadow` and keeps the
+  `:focus-visible` ring, then `spectre-components` and `spectre-ui-astro`
+  will expose it. The child theme recolours a secondary button meanwhile.
