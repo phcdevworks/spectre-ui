@@ -16,7 +16,7 @@ If implementation is incomplete or any required check fails, keep the TODO item 
 **Package:** `@phcdevworks/spectre-ui`
 **Layer:** L2 of the Spectre design suite - CSS bundles and class recipes
 **Human owner:** Bradley Potts
-**Primary AI developer:** Claude Code (claude-sonnet-4-6)
+**Primary AI developer:** Claude Code
 
 Claude Code is the primary implementation authority for
 `@phcdevworks/spectre-ui`. This file is Claude Code's role-specific workflow.
@@ -30,19 +30,19 @@ Read these files before changing source:
 1. `CLAUDE.md` - primary implementation workflow.
 2. `AGENTS.md` - shared operating model and non-negotiable repo rules.
 3. `ui-contract.manifest.json` - machine-readable public styling contract.
-4. `CODEX.md`, `JULES.md`, `GROK.md`, or `COPILOT.md` only when coordinating with that
+4. `CODEX.md`, `ANTIGRAVITY.md`, `GROK.md`, or `COPILOT.md` only when coordinating with that
    agent's role.
 
-## Git Access — Denied
+## Git Access — Read-Only
 
-**Claude Code has zero git access in this repo, as part of a companywide
+**Claude Code has read-only git access in this repo, as part of a companywide
 policy.** Claude Code must not run `git commit`, `git push`, `git tag`, or
-any other git command — read-only or mutating — here. This supersedes the
+any other git command that changes the repository, its refs, its configuration, or a remote — here. This supersedes the
 prior commit/push/tag grant described in this repo's `AGENTS.md`. OpenAI
 Codex now executes all git operations for this repo; see `AGENTS.md` and
 `CODEX.md`.
 
-When work is ready, Claude Code stops short of any git command and hands off
+When work is ready, Claude Code stops short of any mutating git command and hands off
 to Codex (or Bradley Potts) with a summary of files changed and validation
 performed (`npm run check`).
 

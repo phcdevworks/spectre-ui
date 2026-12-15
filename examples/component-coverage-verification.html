@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spectre UI — Component Coverage Verification</title>
+    <link rel="stylesheet" href="../dist/index.css" />
+    <!--
+      Covers every component variant, state, and accent class that the other
+      example pages do not. Markup was generated from the dist recipe
+      functions, so class strings match the public API. Append ?theme=dark to
+      verify the token dark mode.
+    -->
+    <script>
+      if (new URLSearchParams(location.search).get('theme') === 'dark') {
+        document.documentElement.setAttribute('data-spectre-theme', 'dark')
+      }
+    </script>
+    <style>
+      body {
+        margin: 0;
+        padding: var(--sp-space-32);
+        background-color: var(--sp-surface-page);
+        color: var(--sp-text-on-page-default);
+        font-family: var(--sp-font-family-sans);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--sp-space-24);
+      }
+      .cell {
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-space-12);
+        min-width: 0;
+        padding: var(--sp-space-16);
+        border: var(--sp-component-border-width) solid var(--sp-surface-divider);
+        border-radius: var(--sp-radius-lg);
+        background-color: var(--sp-surface-card);
+      }
+      .cell--wide {
+        grid-column: 1 / -1;
+      }
+      .cell h2 {
+        margin: 0;
+        font-size: var(--sp-font-xs-size);
+        text-transform: uppercase;
+        color: var(--sp-text-on-page-muted);
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: var(--sp-space-8);
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-space-8);
+      }
+      .inverse {
+        padding: var(--sp-space-8);
+        background-color: var(--sp-surface-inverse);
+      }
+      .slide {
+        padding: var(--sp-space-8);
+        background-color: var(--sp-surface-inverse);
+        color: var(--sp-text-on-inverse-default);
+      }
+      /* A transformed stage becomes the containing block for fixed-position
+         components (sidebar, offcanvas), so they render inside the cell. */
+      .stage {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: var(--sp-space-16);
+        min-height: var(--sp-space-240);
+        overflow: hidden;
+        transform: translateZ(0);
+      }
+      .stage--tall {
+        padding-top: var(--sp-space-96);
+        min-height: calc(var(--sp-space-240) + var(--sp-space-96));
+      }
+      .stage--menu {
+        min-height: var(--sp-space-160);
+      }
+      .stage--panel {
+        flex: 1 1 0;
+        border: var(--sp-component-border-width) dashed var(--sp-surface-divider);
+      }
+      .menu-host {
+        position: relative;
+        width: 100%;
+        height: var(--sp-space-40);
+      }
+      .static {
+        position: static;
+      }
+      .tip-anchor {
+        position: relative;
+        display: inline-block;
+        margin-top: var(--sp-space-48);
+        width: var(--sp-space-96);
+        height: var(--sp-space-64);
+      }
+      .pop-anchor {
+        position: relative;
+        display: inline-block;
+        margin: var(--sp-space-96) var(--sp-space-160);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid">
+      <section class="cell">
+        <h2>Button — variants</h2>
+        <div class="row">
+          <button class="sp-btn sp-btn--cta sp-btn--sm">cta</button>
+          <button class="sp-btn sp-btn--action sp-btn--sm">action</button>
+          <button class="sp-btn sp-btn--action-outline sp-btn--sm">actionOutline</button>
+          <button class="sp-btn sp-btn--action-ghost sp-btn--sm">actionGhost</button>
+          <button class="sp-btn sp-btn--accent sp-btn--sm">accent</button>
+          <button class="sp-btn sp-btn--accent-outline sp-btn--sm">accentOutline</button>
+          <button class="sp-btn sp-btn--inverse sp-btn--sm">inverse</button>
+        </div>
+      </section>
+
+      <section class="cell">
+        <h2>Button — forced states / compact</h2>
+        <div class="row">
+          <button class="sp-btn sp-btn--primary sp-btn--md sp-btn--hover is-hover">Hover</button>
+          <button class="sp-btn sp-btn--primary sp-btn--md sp-btn--focus is-focus">Focus</button>
+          <button class="sp-btn sp-btn--primary sp-btn--md sp-btn--active is-active">Active</button>
+          <button class="sp-btn sp-btn--primary sp-btn--md sp-btn--disabled">Disabled</button>
+          <button class="sp-btn sp-btn--primary sp-btn--md sp-btn--compact">Compact</button>
+        </div>
+      </section>
+
+      <section class="cell">
+        <h2>External auth button — states</h2>
+        <div class="stack">
+          <button class="sp-external-auth-btn sp-external-auth-btn--full sp-external-auth-btn--hover is-hover"><span class="sp-external-auth-btn__icon"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="6" /></svg></span>hovered</button>
+          <button class="sp-external-auth-btn sp-external-auth-btn--full sp-external-auth-btn--focus is-focus"><span class="sp-external-auth-btn__icon"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="6" /></svg></span>focused</button>
+          <button class="sp-external-auth-btn sp-external-auth-btn--full sp-external-auth-btn--active is-active"><span class="sp-external-auth-btn__icon"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="6" /></svg></span>active</button>
+          <button class="sp-external-auth-btn sp-external-auth-btn--full sp-external-auth-btn--disabled"><span class="sp-external-auth-btn__icon"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="6" /></svg></span>disabled</button>
+          <button class="sp-external-auth-btn sp-external-auth-btn--full sp-external-auth-btn--loading"><span class="sp-external-auth-btn__icon"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="6" /></svg></span>loading</button>
+        </div>
+      </section>
+
+      <section class="cell">
+        <h2>Badge — states / outline / inverse</h2>
+        <div class="row">
+          <span class="sp-badge sp-badge--outline sp-badge--md">Outline</span>
+          <span class="inverse"><span class="sp-badge sp-badge--inverse sp-badge--md">Inverse</span></span>
+          <span class="sp-badge sp-badge--primary sp-badge--md sp-badge--disabled">Disabled</span>
+          <span class="sp-badge sp-badge--primary sp-badge--md sp-badge--loading">Loading</span>
+          <span class="sp-badge sp-badge--primary sp-badge--md sp-badge--full">Full width</span>
+        </div>
+      </section>
+
+      <section class="cell">
+        <h2>Badge — accent rail edges / colors</h2>
+        <div class="row">
+          <span class="sp-badge sp-badge--neutral sp-badge--md sp-badge--accent-rail-top sp-badge--accent-rail-brand">top</span>
+          <span class="sp-badge sp-badge--neutral sp-badge--md sp-badge--accent-rail-right sp-badge--accent-rail-brand">right</span>
+          <span class="sp-badge sp-badge--neutral sp-badge--md sp-badge--accent-rail-bottom sp-badge--accent-rail-brand">bottom</span>
+          <span class="sp-badge sp-badge--neutral sp-badge--md sp-badge--accent-rail-left sp-badge--accent-rail-brand">left</span>
+        </div>
+        <div class="row">
+          <span class="sp-badge sp-badge--neutral sp-badge--md sp-badge--accent-rail-left sp-badge--accent-rail-neutral">neutral</span>
+          <span class="sp-badge sp-badge--neutral sp-badge--md sp-badge--accent-rail-left sp-badge--accent-rail-brand">brand</span>
+          <span class="sp-badge sp-badge--neutral sp-badge--md sp-badge--accent-rail-left sp-badge--accent-rail-info">info</span>
+          <span class="sp-badge sp-badge--neutral sp-badge--md sp-badge--accent-rail-left sp-badge--accent-rail-success">success</span>
+          <span class="sp-badge sp-badge--neutral sp-badge--md sp-badge--accent-rail-left sp-badge--accent-rail-warning">warning</span>
+          <span class="sp-badge sp-badge--neutral sp-badge--md sp-badge--accent-rail-left sp-badge--accent-rail-danger">danger</span>
+          <span class="sp-badge sp-badge--neutral sp-badge--md sp-badge--accent-rail-left sp-badge--accent-rail-cta">cta</span>
+          <span class="sp-badge sp-badge--neutral sp-badge--md sp-badge--accent-rail-left sp-badge--accent-rail-accent">accent</span>
+        </div>
+      </section>
+
+      <section class="cell">
+        <h2>Tag — variants</h2>
+        <div class="row">
+          <span class="sp-tag sp-tag--primary">primary</span>
+          <span class="sp-tag sp-tag--secondary">secondary</span>
+          <span class="sp-tag sp-tag--success">success</span>
+          <span class="sp-tag sp-tag--warning">warning</span>
+          <span class="sp-tag sp-tag--danger">danger</span>
+          <span class="sp-tag sp-tag--info">info</span>
+          <span class="sp-tag sp-tag--neutral">neutral</span>
+          <span class="sp-tag sp-tag--accent">accent</span>
+          <span class="sp-tag sp-tag--cta">cta</span>
+        </div>
+      </section>
+
+      <section class="cell">
+        <h2>Tag — states</h2>
+        <div class="row">
+          <span class="sp-tag sp-tag--default sp-tag--interactive sp-tag--hover is-hover">Hover</span>
+          <span class="sp-tag sp-tag--default sp-tag--interactive sp-tag--focus is-focus">Focus</span>
+          <span class="sp-tag sp-tag--default sp-tag--interactive sp-tag--active is-active">Active</span>
+          <span class="sp-tag sp-tag--default sp-tag--full">Full width</span>
+        </div>
+      </section>
+
+      <section class="cell">
+        <h2>Icon box — variants / sizes</h2>
+        <div class="row">
+          <span class="sp-iconbox sp-iconbox--secondary sp-iconbox--md">★</span>
+          <span class="sp-iconbox sp-iconbox--neutral sp-iconbox--md">★</span>
+          <span class="sp-iconbox sp-iconbox--ghost sp-iconbox--md">★</span>
+          <span class="sp-iconbox sp-iconbox--cta sp-iconbox--md">★</span>
+          <span class="sp-iconbox sp-iconbox--outline sp-iconbox--md">★</span>
+        </div>
+        <div class="row">
+          <span class="sp-iconbox sp-iconbox--primary sp-iconbox--xs">★</span>
+          <span class="sp-iconbox sp-iconbox--primary sp-iconbox--md sp-iconbox--interactive sp-iconbox--hover is-hover">★</span>
+          <span class="sp-iconbox sp-iconbox--primary sp-iconbox--md sp-iconbox--interactive sp-iconbox--focus is-focus">★</span>
+          <span class="sp-iconbox sp-iconbox--primary sp-iconbox--md sp-iconbox--interactive sp-iconbox--active is-active">★</span>
+          <span class="sp-iconbox sp-iconbox--primary sp-iconbox--md sp-iconbox--disabled sp-iconbox--interactive">★</span>
+          <span class="sp-iconbox sp-iconbox--primary sp-iconbox--md sp-iconbox--loading sp-iconbox--interactive">★</span>
+        </div>
+        <div class="row">
+          <span class="sp-iconbox sp-iconbox--primary sp-iconbox--lg sp-iconbox--icon-xs"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="6" /></svg></span>
+          <span class="sp-iconbox sp-iconbox--primary sp-iconbox--lg sp-iconbox--icon-sm"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="6" /></svg></span>
+          <span class="sp-iconbox sp-iconbox--primary sp-iconbox--lg sp-iconbox--icon-md"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="6" /></svg></span>
+          <span class="sp-iconbox sp-iconbox--primary sp-iconbox--lg sp-iconbox--icon-lg"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="6" /></svg></span>
+          <span class="sp-iconbox sp-iconbox--primary sp-iconbox--lg sp-iconbox--icon-xl"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="6" /></svg></span>
+          <span class="sp-iconbox sp-iconbox--lg sp-iconbox--icon-2xl"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="6" /></svg></span>
+          <span class="sp-iconbox sp-iconbox--lg sp-iconbox--icon-3xl"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="6" /></svg></span>
+        </div>
+<span class="sp-iconbox sp-iconbox--primary sp-iconbox--md sp-iconbox--full">Full width</span>
+      </section>
+
+      <section class="cell">
+        <h2>Spinner — variants / sizes / states</h2>
+        <div class="row">
+          <span class="sp-spinner sp-spinner--secondary sp-spinner--md"></span>
+          <span class="sp-spinner sp-spinner--success sp-spinner--md"></span>
+          <span class="sp-spinner sp-spinner--warning sp-spinner--md"></span>
+          <span class="sp-spinner sp-spinner--danger sp-spinner--md"></span>
+          <span class="sp-spinner sp-spinner--info sp-spinner--md"></span>
+          <span class="sp-spinner sp-spinner--neutral sp-spinner--md"></span>
+          <span class="sp-spinner sp-spinner--accent sp-spinner--md"></span>
+          <span class="sp-spinner sp-spinner--cta sp-spinner--md"></span>
+        </div>
+        <div class="row">
+          <span class="sp-spinner sp-spinner--sm"></span>
+          <span class="sp-spinner sp-spinner--lg"></span>
+          <span class="sp-spinner sp-spinner--md sp-spinner--disabled"></span>
+          <span class="sp-spinner sp-spinner--md sp-spinner--loading"></span>
+        </div>
+      </section>
+
+      <section class="cell">
+        <h2>Avatar — forced states</h2>
+        <div class="row">
+          <span class="sp-avatar sp-avatar--md sp-avatar--circle sp-avatar--interactive sp-avatar--hover is-hover">AL</span>
+          <span class="sp-avatar sp-avatar--md sp-avatar--circle sp-avatar--interactive sp-avatar--focus is-focus">AL</span>
+          <span class="sp-avatar sp-avatar--md sp-avatar--circle sp-avatar--interactive sp-avatar--active is-active">AL</span>
+        </div>
+      </section>
+
+      <section class="cell cell--wide">
+        <h2>Card — accent edges / colors</h2>
+        <div class="row">
+          <div class="sp-card sp-card--outline sp-card--padded-sm sp-card--accent-top sp-card--accent-brand"><p class="sp-text sp-text--sm">top</p></div>
+          <div class="sp-card sp-card--outline sp-card--padded-sm sp-card--accent-right sp-card--accent-brand"><p class="sp-text sp-text--sm">right</p></div>
+          <div class="sp-card sp-card--outline sp-card--padded-sm sp-card--accent-bottom sp-card--accent-brand"><p class="sp-text sp-text--sm">bottom</p></div>
+          <div class="sp-card sp-card--outline sp-card--padded-sm sp-card--accent-left sp-card--accent-brand"><p class="sp-text sp-text--sm">left</p></div>
+        </div>
+        <div class="row">
+          <div class="sp-card sp-card--outline sp-card--padded-sm sp-card--accent-left sp-card--accent-neutral"><p class="sp-text sp-text--sm">neutral</p></div>
+          <div class="sp-card sp-card--outline sp-card--padded-sm sp-card--accent-left sp-card--accent-brand"><p class="sp-text sp-text--sm">brand</p></div>
+          <div class="sp-card sp-card--outline sp-card--padded-sm sp-card--accent-left sp-card--accent-info"><p class="sp-text sp-text--sm">info</p></div>
+          <div class="sp-card sp-card--outline sp-card--padded-sm sp-card--accent-left sp-card--accent-success"><p class="sp-text sp-text--sm">success</p></div>
+          <div class="sp-card sp-card--outline sp-card--padded-sm sp-card--accent-left sp-card--accent-warning"><p class="sp-text sp-text--sm">warning</p></div>
+          <div class="sp-card sp-card--outline sp-card--padded-sm sp-card--accent-left sp-card--accent-danger"><p class="sp-text sp-text--sm">danger</p></div>
+          <div class="sp-card sp-card--outline sp-card--padded-sm sp-card--accent-left sp-card--accent-cta"><p class="sp-text sp-text--sm">cta</p></div>
+          <div class="sp-card sp-card--outline sp-card--padded-sm sp-card--accent-left sp-card--accent-accent"><p class="sp-text sp-text--sm">accent</p></div>
+          <div class="sp-card sp-card--outline sp-card--padded-sm sp-card--accent-left sp-card--accent-action"><p class="sp-text sp-text--sm">action</p></div>
+        </div>
+      </section>
+
+      <section class="cell">
+        <h2>Card — padding / states</h2>
+        <div class="row">
+          <div class="sp-card sp-card--outline sp-card--padded-sm"><p class="sp-text sp-text--sm">padded sm</p></div>
+          <div class="sp-card sp-card--outline sp-card--padded"><p class="sp-text sp-text--sm">padded md</p></div>
+          <div class="sp-card sp-card--outline sp-card--padded-lg"><p class="sp-text sp-text--sm">padded lg</p></div>
+          <div class="sp-card sp-card--outline sp-card--padded-md"><p class="sp-text sp-text--sm">padded-md alias</p></div>
+          <div class="sp-card sp-card--outline sp-card--padded-sm sp-card--disabled"><p class="sp-text sp-text--sm">Disabled</p></div>
+          <div class="sp-card sp-card--outline sp-card--padded-sm sp-card--loading"><p class="sp-text sp-text--sm">Loading</p></div>
+          <div class="sp-card sp-card--outline sp-card--padded-sm sp-card--full"><p class="sp-text sp-text--sm">Full height</p></div>
+        </div>
+      </section>
+
+      <section class="cell cell--wide">
+        <h2>Card bleed</h2>
+        <div class="row">
+          <div class="sp-card sp-card--outline sp-card--padded"><div class="sp-card__bleed sp-card__bleed--top"><div class="slide">bleed top</div></div></div>
+          <div class="sp-card sp-card--outline sp-card--padded"><div class="sp-card__bleed sp-card__bleed--right"><div class="slide">bleed right</div></div></div>
+          <div class="sp-card sp-card--outline sp-card--padded"><div class="sp-card__bleed sp-card__bleed--bottom"><div class="slide">bleed bottom</div></div></div>
+          <div class="sp-card sp-card--outline sp-card--padded"><div class="sp-card__bleed sp-card__bleed--left"><div class="slide">bleed left</div></div></div>
+          <div class="sp-card sp-card--outline sp-card--padded"><div class="sp-card__bleed sp-card__bleed--top sp-card__bleed--right sp-card__bleed--bottom sp-card__bleed--left sp-card__bleed--padded">padded</div></div>
+          <div class="sp-card sp-card--outline sp-card--padded"><div class="sp-card__bleed sp-card__bleed--right sp-card__bleed--left sp-card__bleed--padded-sm">padded sm</div></div>
+          <div class="sp-card sp-card--outline sp-card--padded"><div class="sp-card__bleed sp-card__bleed--right sp-card__bleed--left sp-card__bleed--padded">padded md</div></div>
+          <div class="sp-card sp-card--outline sp-card--padded"><div class="sp-card__bleed sp-card__bleed--right sp-card__bleed--left sp-card__bleed--padded-lg">padded lg</div></div>
+          <div class="sp-card sp-card--outline sp-card--padded"><div class="sp-card__bleed sp-card__bleed--left sp-card__bleed--right sp-card__bleed--padded-md">padded-md alias</div></div>
+        </div>
+      </section>
+
+      <section class="cell cell--wide">
+        <h2>Pricing card — accent / states</h2>
+        <div class="row">
+          <div class="sp-pricing-card sp-pricing-card--accent-top sp-pricing-card--accent-brand"><div class="sp-pricing-card-price-container"><span class="sp-pricing-card-price">$29</span></div><p class="sp-pricing-card-description">top</p></div>
+          <div class="sp-pricing-card sp-pricing-card--accent-right sp-pricing-card--accent-brand"><div class="sp-pricing-card-price-container"><span class="sp-pricing-card-price">$29</span></div><p class="sp-pricing-card-description">right</p></div>
+          <div class="sp-pricing-card sp-pricing-card--accent-bottom sp-pricing-card--accent-brand"><div class="sp-pricing-card-price-container"><span class="sp-pricing-card-price">$29</span></div><p class="sp-pricing-card-description">bottom</p></div>
+          <div class="sp-pricing-card sp-pricing-card--accent-left sp-pricing-card--accent-brand"><div class="sp-pricing-card-price-container"><span class="sp-pricing-card-price">$29</span></div><p class="sp-pricing-card-description">left</p></div>
+        </div>
+        <div class="row">
+          <div class="sp-pricing-card sp-pricing-card--accent-top sp-pricing-card--accent-neutral"><div class="sp-pricing-card-price-container"><span class="sp-pricing-card-price">$29</span></div><p class="sp-pricing-card-description">neutral</p></div>
+          <div class="sp-pricing-card sp-pricing-card--accent-top sp-pricing-card--accent-brand"><div class="sp-pricing-card-price-container"><span class="sp-pricing-card-price">$29</span></div><p class="sp-pricing-card-description">brand</p></div>
+          <div class="sp-pricing-card sp-pricing-card--accent-top sp-pricing-card--accent-info"><div class="sp-pricing-card-price-container"><span class="sp-pricing-card-price">$29</span></div><p class="sp-pricing-card-description">info</p></div>
+          <div class="sp-pricing-card sp-pricing-card--accent-top sp-pricing-card--accent-success"><div class="sp-pricing-card-price-container"><span class="sp-pricing-card-price">$29</span></div><p class="sp-pricing-card-description">success</p></div>
+          <div class="sp-pricing-card sp-pricing-card--accent-top sp-pricing-card--accent-warning"><div class="sp-pricing-card-price-container"><span class="sp-pricing-card-price">$29</span></div><p class="sp-pricing-card-description">warning</p></div>
+          <div class="sp-pricing-card sp-pricing-card--accent-top sp-pricing-card--accent-danger"><div class="sp-pricing-card-price-container"><span class="sp-pricing-card-price">$29</span></div><p class="sp-pricing-card-description">danger</p></div>
+          <div class="sp-pricing-card sp-pricing-card--accent-top sp-pricing-card--accent-cta"><div class="sp-pricing-card-price-container"><span class="sp-pricing-card-price">$29</span></div><p class="sp-pricing-card-description">cta</p></div>
+          <div class="sp-pricing-card sp-pricing-card--accent-top sp-pricing-card--accent-accent"><div class="sp-pricing-card-price-container"><span class="sp-pricing-card-price">$29</span></div><p class="sp-pricing-card-description">accent</p></div>
+        </div>
+        <div class="row">
+          <div class="sp-pricing-card sp-pricing-card--interactive"><div class="sp-pricing-card-price-container"><span class="sp-pricing-card-price">$29</span></div><p class="sp-pricing-card-description">interactive</p></div>
+          <div class="sp-pricing-card sp-pricing-card--interactive sp-pricing-card--hover is-hover"><div class="sp-pricing-card-price-container"><span class="sp-pricing-card-price">$29</span></div><p class="sp-pricing-card-description">hovered</p></div>
+          <div class="sp-pricing-card sp-pricing-card--interactive sp-pricing-card--focus is-focus"><div class="sp-pricing-card-price-container"><span class="sp-pricing-card-price">$29</span></div><p class="sp-pricing-card-description">focused</p></div>
+          <div class="sp-pricing-card sp-pricing-card--interactive sp-pricing-card--active is-active"><div class="sp-pricing-card-price-container"><span class="sp-pricing-card-price">$29</span></div><p class="sp-pricing-card-description">active</p></div>
+          <div class="sp-pricing-card sp-pricing-card--disabled sp-pricing-card--interactive"><div class="sp-pricing-card-price-container"><span class="sp-pricing-card-price">$29</span></div><p class="sp-pricing-card-description">disabled</p></div>
+          <div class="sp-pricing-card sp-pricing-card--interactive sp-pricing-card--full"><div class="sp-pricing-card-price-container"><span class="sp-pricing-card-price">$29</span></div><p class="sp-pricing-card-description">fullHeight</p></div>
+        </div>
+      </section>
+
+      <section class="cell cell--wide">
+        <h2>Testimonial — variants / accent / states</h2>
+        <div class="row">
+          <div class="sp-testimonial sp-testimonial--elevated"><p class="sp-testimonial-quote">elevated</p><div class="sp-testimonial-author"><div class="sp-testimonial-author-info"><span class="sp-testimonial-author-name">Ada L.</span><span class="sp-testimonial-author-title">Engineer</span></div></div></div>
+          <div class="sp-testimonial sp-testimonial--flat"><p class="sp-testimonial-quote">flat</p><div class="sp-testimonial-author"><div class="sp-testimonial-author-info"><span class="sp-testimonial-author-name">Ada L.</span><span class="sp-testimonial-author-title">Engineer</span></div></div></div>
+          <div class="sp-testimonial sp-testimonial--ghost"><p class="sp-testimonial-quote">ghost</p><div class="sp-testimonial-author"><div class="sp-testimonial-author-info"><span class="sp-testimonial-author-name">Ada L.</span><span class="sp-testimonial-author-title">Engineer</span></div></div></div>
+        </div>
+        <div class="row">
+          <div class="sp-testimonial sp-testimonial--outline sp-testimonial--accent-top sp-testimonial--accent-brand"><p class="sp-testimonial-quote">top</p><div class="sp-testimonial-author"><div class="sp-testimonial-author-info"><span class="sp-testimonial-author-name">Ada L.</span><span class="sp-testimonial-author-title">Engineer</span></div></div></div>
+          <div class="sp-testimonial sp-testimonial--outline sp-testimonial--accent-right sp-testimonial--accent-brand"><p class="sp-testimonial-quote">right</p><div class="sp-testimonial-author"><div class="sp-testimonial-author-info"><span class="sp-testimonial-author-name">Ada L.</span><span class="sp-testimonial-author-title">Engineer</span></div></div></div>
+          <div class="sp-testimonial sp-testimonial--outline sp-testimonial--accent-bottom sp-testimonial--accent-brand"><p class="sp-testimonial-quote">bottom</p><div class="sp-testimonial-author"><div class="sp-testimonial-author-info"><span class="sp-testimonial-author-name">Ada L.</span><span class="sp-testimonial-author-title">Engineer</span></div></div></div>
+          <div class="sp-testimonial sp-testimonial--outline sp-testimonial--accent-left sp-testimonial--accent-brand"><p class="sp-testimonial-quote">left</p><div class="sp-testimonial-author"><div class="sp-testimonial-author-info"><span class="sp-testimonial-author-name">Ada L.</span><span class="sp-testimonial-author-title">Engineer</span></div></div></div>
+        </div>
+        <div class="row">
+          <div class="sp-testimonial sp-testimonial--outline sp-testimonial--accent-left sp-testimonial--accent-neutral"><p class="sp-testimonial-quote">neutral</p><div class="sp-testimonial-author"><div class="sp-testimonial-author-info"><span class="sp-testimonial-author-name">Ada L.</span><span class="sp-testimonial-author-title">Engineer</span></div></div></div>
+          <div class="sp-testimonial sp-testimonial--outline sp-testimonial--accent-left sp-testimonial--accent-brand"><p class="sp-testimonial-quote">brand</p><div class="sp-testimonial-author"><div class="sp-testimonial-author-info"><span class="sp-testimonial-author-name">Ada L.</span><span class="sp-testimonial-author-title">Engineer</span></div></div></div>
+          <div class="sp-testimonial sp-testimonial--outline sp-testimonial--accent-left sp-testimonial--accent-info"><p class="sp-testimonial-quote">info</p><div class="sp-testimonial-author"><div class="sp-testimonial-author-info"><span class="sp-testimonial-author-name">Ada L.</span><span class="sp-testimonial-author-title">Engineer</span></div></div></div>
+          <div class="sp-testimonial sp-testimonial--outline sp-testimonial--accent-left sp-testimonial--accent-success"><p class="sp-testimonial-quote">success</p><div class="sp-testimonial-author"><div class="sp-testimonial-author-info"><span class="sp-testimonial-author-name">Ada L.</span><span class="sp-testimonial-author-title">Engineer</span></div></div></div>
+          <div class="sp-testimonial sp-testimonial--outline sp-testimonial--accent-left sp-testimonial--accent-warning"><p class="sp-testimonial-quote">warning</p><div class="sp-testimonial-author"><div class="sp-testimonial-author-info"><span class="sp-testimonial-author-name">Ada L.</span><span class="sp-testimonial-author-title">Engineer</span></div></div></div>
+          <div class="sp-testimonial sp-testimonial--outline sp-testimonial--accent-left sp-testimonial--accent-danger"><p class="sp-testimonial-quote">danger</p><div class="sp-testimonial-author"><div class="sp-testimonial-author-info"><span class="sp-testimonial-author-name">Ada L.</span><span class="sp-testimonial-author-title">Engineer</span></div></div></div>
+          <div class="sp-testimonial sp-testimonial--outline sp-testimonial--accent-left sp-testimonial--accent-cta"><p class="sp-testimonial-quote">cta</p><div class="sp-testimonial-author"><div class="sp-testimonial-author-info"><span class="sp-testimonial-author-name">Ada L.</span><span class="sp-testimonial-author-title">Engineer</span></div></div></div>
+          <div class="sp-testimonial sp-testimonial--outline sp-testimonial--accent-left sp-testimonial--accent-accent"><p class="sp-testimonial-quote">accent</p><div class="sp-testimonial-author"><div class="sp-testimonial-author-info"><span class="sp-testimonial-author-name">Ada L.</span><span class="sp-testimonial-author-title">Engineer</span></div></div></div>
+        </div>
+        <div class="row">
+          <div class="sp-testimonial sp-testimonial--outline sp-testimonial--interactive sp-testimonial--hover is-hover"><p class="sp-testimonial-quote">hovered</p><div class="sp-testimonial-author"><div class="sp-testimonial-author-info"><span class="sp-testimonial-author-name">Ada L.</span><span class="sp-testimonial-author-title">Engineer</span></div></div></div>
+          <div class="sp-testimonial sp-testimonial--outline sp-testimonial--interactive sp-testimonial--focus is-focus"><p class="sp-testimonial-quote">focused</p><div class="sp-testimonial-author"><div class="sp-testimonial-author-info"><span class="sp-testimonial-author-name">Ada L.</span><span class="sp-testimonial-author-title">Engineer</span></div></div></div>
+          <div class="sp-testimonial sp-testimonial--outline sp-testimonial--interactive sp-testimonial--active is-active"><p class="sp-testimonial-quote">active</p><div class="sp-testimonial-author"><div class="sp-testimonial-author-info"><span class="sp-testimonial-author-name">Ada L.</span><span class="sp-testimonial-author-title">Engineer</span></div></div></div>
+          <div class="sp-testimonial sp-testimonial--outline sp-testimonial--disabled sp-testimonial--interactive"><p class="sp-testimonial-quote">disabled</p><div class="sp-testimonial-author"><div class="sp-testimonial-author-info"><span class="sp-testimonial-author-name">Ada L.</span><span class="sp-testimonial-author-title">Engineer</span></div></div></div>
+          <div class="sp-testimonial sp-testimonial--outline sp-testimonial--loading sp-testimonial--interactive"><p class="sp-testimonial-quote">loading</p><div class="sp-testimonial-author"><div class="sp-testimonial-author-info"><span class="sp-testimonial-author-name">Ada L.</span><span class="sp-testimonial-author-title">Engineer</span></div></div></div>
+          <div class="sp-testimonial sp-testimonial--outline sp-testimonial--interactive sp-testimonial--full"><p class="sp-testimonial-quote">fullHeight</p><div class="sp-testimonial-author"><div class="sp-testimonial-author-info"><span class="sp-testimonial-author-name">Ada L.</span><span class="sp-testimonial-author-title">Engineer</span></div></div></div>
+        </div>
+      </section>
+
+      <section class="cell">
+        <h2>Rating — sizes / states</h2>
+        <div class="stack">
+          <div class="sp-rating sp-rating--sm"><span class="sp-rating-stars"><span class="sp-rating-star sp-rating-star--filled">★</span><span class="sp-rating-star sp-rating-star--filled">★</span><span class="sp-rating-star">★</span></span><span class="sp-rating-text">sm</span></div>
+          <div class="sp-rating sp-rating--lg"><span class="sp-rating-stars"><span class="sp-rating-star sp-rating-star--filled">★</span><span class="sp-rating-star sp-rating-star--filled">★</span><span class="sp-rating-star">★</span></span><span class="sp-rating-text">lg</span></div>
+          <div class="sp-rating sp-rating--md sp-rating--pill"><span class="sp-rating-stars"><span class="sp-rating-star sp-rating-star--filled">★</span><span class="sp-rating-star sp-rating-star--filled">★</span><span class="sp-rating-star">★</span></span><span class="sp-rating-text">pill</span></div>
+          <div class="sp-rating sp-rating--md sp-rating--full"><span class="sp-rating-stars"><span class="sp-rating-star sp-rating-star--filled">★</span><span class="sp-rating-star sp-rating-star--filled">★</span><span class="sp-rating-star">★</span></span><span class="sp-rating-text">full width</span></div>
+          <div class="sp-rating sp-rating--md sp-rating--interactive sp-rating--hover is-hover"><span class="sp-rating-stars"><span class="sp-rating-star sp-rating-star--filled">★</span><span class="sp-rating-star sp-rating-star--filled">★</span><span class="sp-rating-star">★</span></span><span class="sp-rating-text">hovered</span></div>
+          <div class="sp-rating sp-rating--md sp-rating--interactive sp-rating--focus is-focus"><span class="sp-rating-stars"><span class="sp-rating-star sp-rating-star--filled">★</span><span class="sp-rating-star sp-rating-star--filled">★</span><span class="sp-rating-star">★</span></span><span class="sp-rating-text">focused</span></div>
+          <div class="sp-rating sp-rating--md sp-rating--interactive sp-rating--active is-active"><span class="sp-rating-stars"><span class="sp-rating-star sp-rating-star--filled">★</span><span class="sp-rating-star sp-rating-star--filled">★</span><span class="sp-rating-star">★</span></span><span class="sp-rating-text">active</span></div>
+          <div class="sp-rating sp-rating--md sp-rating--disabled sp-rating--interactive"><span class="sp-rating-stars"><span class="sp-rating-star sp-rating-star--filled">★</span><span class="sp-rating-star sp-rating-star--filled">★</span><span class="sp-rating-star">★</span></span><span class="sp-rating-text sp-rating-text--disabled">disabled</span></div>
+          <div class="sp-rating sp-rating--md sp-rating--loading sp-rating--interactive"><span class="sp-rating-stars"><span class="sp-rating-star sp-rating-star--filled">★</span><span class="sp-rating-star sp-rating-star--filled">★</span><span class="sp-rating-star">★</span></span><span class="sp-rating-text">loading</span></div>
+        </div>
+      </section>
+
+      <section class="cell cell--wide">
+        <h2>Quote — sizes / surfaces / align</h2>
+        <div class="stack">
+          <figure class="sp-quote sp-quote--sm sp-quote--accent-edge sp-quote--accent-accent"><blockquote class="sp-quote__text">Size sm</blockquote><figcaption class="sp-quote__attribution"><span class="sp-quote__name">Ada Lovelace</span><span class="sp-quote__role">Analyst</span></figcaption></figure>
+          <figure class="sp-quote sp-quote--lg sp-quote--accent-edge sp-quote--accent-accent"><blockquote class="sp-quote__text">Size lg</blockquote><figcaption class="sp-quote__attribution"><span class="sp-quote__name">Ada Lovelace</span><span class="sp-quote__role">Analyst</span></figcaption></figure>
+          <figure class="sp-quote sp-quote--xl sp-quote--accent-edge sp-quote--accent-accent"><blockquote class="sp-quote__text">Size xl</blockquote><figcaption class="sp-quote__attribution"><span class="sp-quote__name">Ada Lovelace</span><span class="sp-quote__role">Analyst</span></figcaption></figure>
+          <figure class="sp-quote sp-quote--md sp-quote--surface-subtle sp-quote--accent-edge sp-quote--accent-accent"><blockquote class="sp-quote__text">Subtle surface</blockquote><figcaption class="sp-quote__attribution sp-quote__attribution--avatar"><span class="sp-avatar sp-avatar--sm sp-avatar--circle">AL</span><span class="sp-quote__name">Ada Lovelace</span><span class="sp-quote__role">Analyst</span></figcaption></figure>
+          <figure class="sp-quote sp-quote--md sp-quote--surface-inverse sp-quote--accent-edge sp-quote--accent-accent"><blockquote class="sp-quote__text">Inverse surface</blockquote><figcaption class="sp-quote__attribution sp-quote__attribution--avatar"><span class="sp-avatar sp-avatar--sm sp-avatar--circle">AL</span><span class="sp-quote__name">Ada Lovelace</span><span class="sp-quote__role">Analyst</span></figcaption></figure>
+          <figure class="sp-quote sp-quote--md sp-quote--accent-mark sp-quote--accent-accent sp-quote--center"><blockquote class="sp-quote__text">Centered with mark accent</blockquote><figcaption class="sp-quote__attribution"><span class="sp-quote__name">Ada Lovelace</span><span class="sp-quote__role">Analyst</span></figcaption></figure>
+        </div>
+      </section>
+
+      <section class="cell">
+        <h2>Quote — accent colors</h2>
+        <div class="stack">
+          <figure class="sp-quote sp-quote--sm sp-quote--accent-edge sp-quote--accent-neutral"><blockquote class="sp-quote__text">neutral</blockquote><figcaption class="sp-quote__attribution"><span class="sp-quote__name">Ada Lovelace</span><span class="sp-quote__role">Analyst</span></figcaption></figure>
+          <figure class="sp-quote sp-quote--sm sp-quote--accent-edge sp-quote--accent-brand"><blockquote class="sp-quote__text">brand</blockquote><figcaption class="sp-quote__attribution"><span class="sp-quote__name">Ada Lovelace</span><span class="sp-quote__role">Analyst</span></figcaption></figure>
+          <figure class="sp-quote sp-quote--sm sp-quote--accent-edge sp-quote--accent-info"><blockquote class="sp-quote__text">info</blockquote><figcaption class="sp-quote__attribution"><span class="sp-quote__name">Ada Lovelace</span><span class="sp-quote__role">Analyst</span></figcaption></figure>
+          <figure class="sp-quote sp-quote--sm sp-quote--accent-edge sp-quote--accent-success"><blockquote class="sp-quote__text">success</blockquote><figcaption class="sp-quote__attribution"><span class="sp-quote__name">Ada Lovelace</span><span class="sp-quote__role">Analyst</span></figcaption></figure>
+          <figure class="sp-quote sp-quote--sm sp-quote--accent-edge sp-quote--accent-warning"><blockquote class="sp-quote__text">warning</blockquote><figcaption class="sp-quote__attribution"><span class="sp-quote__name">Ada Lovelace</span><span class="sp-quote__role">Analyst</span></figcaption></figure>
+          <figure class="sp-quote sp-quote--sm sp-quote--accent-edge sp-quote--accent-danger"><blockquote class="sp-quote__text">danger</blockquote><figcaption class="sp-quote__attribution"><span class="sp-quote__name">Ada Lovelace</span><span class="sp-quote__role">Analyst</span></figcaption></figure>
+          <figure class="sp-quote sp-quote--sm sp-quote--accent-edge sp-quote--accent-cta"><blockquote class="sp-quote__text">cta</blockquote><figcaption class="sp-quote__attribution"><span class="sp-quote__name">Ada Lovelace</span><span class="sp-quote__role">Analyst</span></figcaption></figure>
+          <figure class="sp-quote sp-quote--sm sp-quote--accent-edge sp-quote--accent-accent"><blockquote class="sp-quote__text">accent</blockquote><figcaption class="sp-quote__attribution"><span class="sp-quote__name">Ada Lovelace</span><span class="sp-quote__role">Analyst</span></figcaption></figure>
+          <figure class="sp-quote sp-quote--sm sp-quote--accent-edge sp-quote--accent-action"><blockquote class="sp-quote__text">action</blockquote><figcaption class="sp-quote__attribution"><span class="sp-quote__name">Ada Lovelace</span><span class="sp-quote__role">Analyst</span></figcaption></figure>
+        </div>
+      </section>
+
+      <section class="cell cell--wide">
+        <h2>Stat — sizes / align / surface</h2>
+        <div class="row">
+          <div class="sp-stat sp-stat--sm"><span class="sp-stat__figure">98<span class="sp-stat__unit">%</span></span><span class="sp-stat__label">sm</span></div>
+          <div class="sp-stat sp-stat--md"><span class="sp-stat__figure">98<span class="sp-stat__unit">%</span></span><span class="sp-stat__label">md</span></div>
+          <div class="sp-stat sp-stat--lg"><span class="sp-stat__figure">98<span class="sp-stat__unit">%</span></span><span class="sp-stat__label">lg</span></div>
+          <div class="sp-stat sp-stat--xl"><span class="sp-stat__figure">98<span class="sp-stat__unit">%</span></span><span class="sp-stat__label">xl</span></div>
+        </div>
+        <div class="row">
+          <div class="sp-stat sp-stat--md sp-stat--align-center"><span class="sp-stat__figure">98<span class="sp-stat__unit">%</span></span><span class="sp-stat__label">center</span></div>
+          <div class="sp-stat sp-stat--md sp-stat--align-end"><span class="sp-stat__figure">98<span class="sp-stat__unit">%</span></span><span class="sp-stat__label">end</span></div>
+          <div class="sp-stat sp-stat--md sp-stat--unit-action"><span class="sp-stat__figure">98<span class="sp-stat__unit">%</span></span><span class="sp-stat__label">action unit</span></div>
+        </div>
+        <div class="sp-card sp-card--outline sp-card--padded-sm"><div class="sp-stat sp-stat--md sp-stat--on-surface"><span class="sp-stat__figure">98<span class="sp-stat__unit">%</span></span><span class="sp-stat__label">on surface</span></div></div>
+        <div class="inverse"><div class="sp-stat sp-stat--md sp-stat--on-inverse"><span class="sp-stat__figure">98<span class="sp-stat__unit">%</span></span><span class="sp-stat__label">on inverse</span></div></div>
+      </section>
+
+      <section class="cell cell--wide">
+        <h2>Logo cloud — sizes / fills / muted</h2>
+        <div class="stack">
+          <ul class="sp-logo-cloud sp-logo-cloud--sm sp-logo-cloud--fill-subtle"><li class="sp-logo-cloud__item">Acme</li><li class="sp-logo-cloud__item">Globex</li><li class="sp-logo-cloud__item">Initech</li><li class="sp-logo-cloud__item">Umbrella</li></ul>
+          <ul class="sp-logo-cloud sp-logo-cloud--md sp-logo-cloud--fill-subtle"><li class="sp-logo-cloud__item">Acme</li><li class="sp-logo-cloud__item">Globex</li><li class="sp-logo-cloud__item">Initech</li><li class="sp-logo-cloud__item">Umbrella</li></ul>
+          <ul class="sp-logo-cloud sp-logo-cloud--lg sp-logo-cloud--fill-subtle"><li class="sp-logo-cloud__item">Acme</li><li class="sp-logo-cloud__item">Globex</li><li class="sp-logo-cloud__item">Initech</li><li class="sp-logo-cloud__item">Umbrella</li></ul>
+          <ul class="sp-logo-cloud sp-logo-cloud--md sp-logo-cloud--fill-subtle"><li class="sp-logo-cloud__item">Acme</li><li class="sp-logo-cloud__item">Globex</li><li class="sp-logo-cloud__item">Initech</li><li class="sp-logo-cloud__item">Umbrella</li></ul>
+          <ul class="sp-logo-cloud sp-logo-cloud--md sp-logo-cloud--fill-card"><li class="sp-logo-cloud__item">Acme</li><li class="sp-logo-cloud__item">Globex</li><li class="sp-logo-cloud__item">Initech</li><li class="sp-logo-cloud__item">Umbrella</li></ul>
+          <ul class="sp-logo-cloud sp-logo-cloud--md sp-logo-cloud--fill-none"><li class="sp-logo-cloud__item">Acme</li><li class="sp-logo-cloud__item">Globex</li><li class="sp-logo-cloud__item">Initech</li><li class="sp-logo-cloud__item">Umbrella</li></ul>
+          <ul class="sp-logo-cloud sp-logo-cloud--md sp-logo-cloud--fill-subtle sp-logo-cloud--muted"><li class="sp-logo-cloud__item">Acme</li><li class="sp-logo-cloud__item">Globex</li><li class="sp-logo-cloud__item">Initech</li><li class="sp-logo-cloud__item">Umbrella</li></ul>
+        </div>
+      </section>
+
+      <section class="cell">
+        <h2>Skeleton</h2>
+        <div class="stack">
+          <span class="sp-skeleton sp-skeleton--text"></span>
+          <span class="sp-skeleton sp-skeleton--text sp-skeleton--animated"></span>
+          <span class="sp-skeleton sp-skeleton--rect sp-skeleton--animated" style="height: var(--sp-space-64)"></span>
+          <span class="sp-skeleton sp-skeleton--circle" style="width: var(--sp-space-48); height: var(--sp-space-48)"></span>
+        </div>
+      </section>
+
+      <section class="cell cell--wide">
+        <h2>Display / lead / headings</h2>
+        <div class="stack">
+          <p class="sp-display sp-display--1">Display 1</p>
+          <p class="sp-display sp-display--2">Display 2</p>
+          <p class="sp-display sp-display--3">Display 3</p>
+          <p class="sp-display sp-display--4">Display 4</p>
+          <p class="sp-display sp-display--5">Display 5</p>
+          <p class="sp-display sp-display--6">Display 6</p>
+          <p class="sp-lead">Lead paragraph for introductions.</p>
+          <p class="sp-heading sp-heading--h1">Heading h1</p>
+          <p class="sp-heading sp-heading--h2">Heading h2</p>
+          <p class="sp-heading sp-heading--h3">Heading h3</p>
+          <p class="sp-heading sp-heading--h5">Heading h5</p>
+          <p class="sp-heading sp-heading--h6">Heading h6</p>
+        </div>
+      </section>
+
+      <section class="cell cell--wide">
+        <h2>Text — sizes / families / transforms</h2>
+        <div class="stack">
+          <p class="sp-text sp-text--xs sp-text--default">Size xs</p>
+          <p class="sp-text sp-text--xl sp-text--default">Size xl</p>
+          <p class="sp-text sp-text--2xl sp-text--default">Size 2xl</p>
+          <p class="sp-text sp-text--3xl sp-text--default">Size 3xl</p>
+          <p class="sp-text sp-text--4xl sp-text--default">Size 4xl</p>
+          <p class="sp-text sp-text--5xl sp-text--default">Size 5xl</p>
+          <p class="sp-text sp-text--6xl sp-text--default">Size 6xl</p>
+          <p class="sp-text sp-text--7xl sp-text--default">Size 7xl</p>
+          <p class="sp-text sp-text--8xl sp-text--default">Size 8xl</p>
+          <p class="sp-text sp-text--9xl sp-text--default">Size 9xl</p>
+          <p class="sp-text sp-text--md sp-text--default sp-text--sans">Family sans</p>
+          <p class="sp-text sp-text--md sp-text--default sp-text--serif">Family serif</p>
+          <p class="sp-text sp-text--md sp-text--default sp-text--mono">Family mono</p>
+          <p class="sp-text sp-text--md sp-text--default sp-text--heading">Family heading</p>
+          <p class="sp-text sp-text--md sp-text--default sp-text--body">Family body</p>
+          <p class="sp-text sp-text--md sp-text--default sp-text--uppercase">transform uppercase</p>
+          <p class="sp-text sp-text--md sp-text--default sp-text--lowercase">transform lowercase</p>
+          <p class="sp-text sp-text--md sp-text--default sp-text--capitalize">transform capitalize</p>
+        </div>
+      </section>
+
+      <section class="cell">
+        <h2>Text — leading</h2>
+        <div class="stack">
+          <p class="sp-text sp-text--md sp-text--default sp-text--leading-none">Leading none: two lines of text<br />to show the line height.</p>
+          <p class="sp-text sp-text--md sp-text--default sp-text--leading-tight">Leading tight: two lines of text<br />to show the line height.</p>
+          <p class="sp-text sp-text--md sp-text--default sp-text--leading-snug">Leading snug: two lines of text<br />to show the line height.</p>
+          <p class="sp-text sp-text--md sp-text--default sp-text--leading-normal">Leading normal: two lines of text<br />to show the line height.</p>
+          <p class="sp-text sp-text--md sp-text--default sp-text--leading-relaxed">Leading relaxed: two lines of text<br />to show the line height.</p>
+          <p class="sp-text sp-text--md sp-text--default sp-text--leading-loose">Leading loose: two lines of text<br />to show the line height.</p>
+        </div>
+      </section>
+
+      <section class="cell">
+        <h2>Text — tones</h2>
+        <div class="stack">
+          <p class="sp-text sp-text--md sp-text--default">default</p>
+          <p class="sp-text sp-text--md sp-text--subtle">subtle</p>
+          <p class="sp-text sp-text--md sp-text--meta">meta</p>
+          <p class="sp-text sp-text--md sp-text--brand">brand</p>
+          <p class="sp-text sp-text--md sp-text--accent">accent</p>
+          <p class="sp-text sp-text--md sp-text--action-rail">actionRail</p>
+        </div>
+        <div class="sp-card sp-card--outline sp-card--padded-sm"><p class="sp-text sp-text--md sp-text--on-surface">onSurface</p><p class="sp-text sp-text--md sp-text--on-surface-muted">onSurfaceMuted</p><p class="sp-text sp-text--md sp-text--on-surface-subtle">onSurfaceSubtle</p><p class="sp-text sp-text--md sp-text--on-surface-meta">onSurfaceMeta</p><p class="sp-text sp-text--md sp-text--on-surface-accent">onSurfaceAccent</p></div>
+        <div class="inverse"><p class="sp-text sp-text--md sp-text--on-inverse-muted">onInverseMuted</p><p class="sp-text sp-text--md sp-text--on-inverse-brand">onInverseBrand</p><p class="sp-text sp-text--md sp-text--on-inverse-accent">onInverseAccent</p></div>
+      </section>
+
+      <section class="cell">
+        <h2>Select — sizes / states</h2>
+        <div class="stack">
+          <select class="sp-select sp-select--sm"><option>Select sm</option></select>
+          <select class="sp-select sp-select--md"><option>Select md</option></select>
+          <select class="sp-select sp-select--lg"><option>Select lg</option></select>
+          <select class="sp-select sp-select--md sp-select--invalid"><option>Invalid</option></select>
+          <select class="sp-select sp-select--md sp-select--success"><option>Success</option></select>
+          <select class="sp-select sp-select--md sp-select--focus is-focus"><option>Focus</option></select>
+          <select class="sp-select sp-select--md sp-select--loading"><option>Loading</option></select>
+          <select class="sp-select sp-select--md sp-select--pill"><option>Pill</option></select>
+          <select class="sp-select sp-select--md sp-select--full"><option>Full width</option></select>
+          <select class="sp-select sp-select--md sp-select--disabled" disabled><option>Disabled</option></select>
+        </div>
+      </section>
+
+      <section class="cell">
+        <h2>Textarea — sizes / states</h2>
+        <div class="stack">
+          <textarea class="sp-textarea sp-textarea--sm" rows="1">Textarea sm</textarea>
+          <textarea class="sp-textarea sp-textarea--md" rows="1">Textarea md</textarea>
+          <textarea class="sp-textarea sp-textarea--lg" rows="1">Textarea lg</textarea>
+          <textarea class="sp-textarea sp-textarea--md sp-textarea--invalid" rows="1">Invalid</textarea>
+          <textarea class="sp-textarea sp-textarea--md sp-textarea--success" rows="1">Success</textarea>
+          <textarea class="sp-textarea sp-textarea--md sp-textarea--focus is-focus" rows="1">Focus</textarea>
+          <textarea class="sp-textarea sp-textarea--md sp-textarea--loading" rows="1">Loading</textarea>
+          <textarea class="sp-textarea sp-textarea--md sp-textarea--pill" rows="1">Pill</textarea>
+          <textarea class="sp-textarea sp-textarea--md sp-textarea--full" rows="1">Full width</textarea>
+          <textarea class="sp-textarea sp-textarea--md sp-textarea--disabled" rows="1" disabled>Disabled</textarea>
+        </div>
+      </section>
+
+      <section class="cell">
+        <h2>Fieldset / labels / helper text</h2>
+        <div class="stack">
+          <fieldset class="sp-fieldset"><legend class="sp-fieldset__legend">Contact</legend><label class="sp-form-label sp-form-label--required">Email</label><input class="sp-input sp-input--md" placeholder="you@example.com" /><label class="sp-form-label sp-form-label--disabled">Disabled label</label></fieldset>
+          <label class="sp-label sp-label--disabled">Disabled input label</label>
+          <span class="sp-helper-text sp-helper-text--disabled">Disabled helper text</span>
+        </div>
+      </section>
+
+      <section class="cell">
+        <h2>Input — states</h2>
+        <div class="stack">
+          <input class="sp-input sp-input--md sp-input--hover is-hover" value="Hover" />
+          <input class="sp-input sp-input--md sp-input--active is-active" value="Active" />
+          <input class="sp-input sp-input--md sp-input--loading" value="Loading" />
+          <div class="sp-input-group sp-input-group--disabled"><span class="sp-input-group__addon">@</span><input class="sp-input sp-input--md" value="Disabled group" disabled /></div>
+        </div>
+      </section>
+
+      <section class="cell">
+        <h2>File input — sizes / states</h2>
+        <div class="stack">
+          <input type="file" class="sp-file-input sp-file-input--md" />
+          <input type="file" class="sp-file-input sp-file-input--lg" />
+          <input type="file" class="sp-file-input sp-file-input--md sp-file-input--invalid" />
+          <input type="file" class="sp-file-input sp-file-input--md sp-file-input--success" />
+          <input type="file" class="sp-file-input sp-file-input--md sp-file-input--focus is-focus" />
+          <input type="file" class="sp-file-input sp-file-input--md sp-file-input--disabled" disabled />
+        </div>
+      </section>
+
+      <section class="cell">
+        <h2>Switch / range / glyphs / choice</h2>
+        <div class="row">
+          <input type="checkbox" role="switch" class="sp-switch sp-switch--md sp-switch--action sp-switch--checked" checked />
+          <input type="checkbox" role="switch" class="sp-switch sp-switch--md sp-switch--checked" checked />
+          <input type="checkbox" role="switch" class="sp-switch sp-switch--md sp-switch--focus is-focus" />
+          <input type="checkbox" role="switch" class="sp-switch sp-switch--md sp-switch--disabled" disabled />
+        </div>
+        <input type="range" class="sp-range sp-range--focus is-focus" value="40" style="--sp-component-range-value: 40%" />
+        <input type="range" class="sp-range sp-range--disabled" value="60" style="--sp-component-range-value: 60%" disabled />
+        <div class="row">
+          <span class="sp-checkbox-indicator sp-checkbox-indicator--disabled"></span>
+          <span class="sp-radio-indicator sp-radio-indicator--disabled"></span>
+        </div>
+        <div class="stack">
+          <label class="sp-choice-card sp-choice-card--selected"><input type="radio" name="cc" /> selected</label>
+          <label class="sp-choice-card sp-choice-card--hover is-hover"><input type="radio" name="cc" /> hovered</label>
+          <label class="sp-choice-card sp-choice-card--focus is-focus"><input type="radio" name="cc" /> focused</label>
+          <label class="sp-choice-card sp-choice-card--disabled"><input type="radio" name="cc" /> disabled</label>
+        </div>
+        <div class="row">
+          <button class="sp-day sp-day--hover is-hover">12</button>
+          <button class="sp-day sp-day--focus is-focus">13</button>
+        </div>
+      </section>
+
+      <section class="cell">
+        <h2>Accordion — flush / states</h2>
+        <div class="sp-accordion sp-accordion--flush">
+          <div class="sp-accordion__item sp-accordion__item--expanded"><button class="sp-accordion__header sp-accordion__header--expanded">Expanded<span class="sp-accordion__icon sp-accordion__icon--expanded"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M4 6l4 4 4-4" /></svg></span></button><div class="sp-accordion__panel sp-accordion__panel--expanded">Panel for Expanded.</div></div>
+          <div class="sp-accordion__item"><button class="sp-accordion__header sp-accordion__header--hover is-hover">Hover<span class="sp-accordion__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M4 6l4 4 4-4" /></svg></span></button><div class="sp-accordion__panel">Panel for Hover.</div></div>
+          <div class="sp-accordion__item"><button class="sp-accordion__header sp-accordion__header--focus is-focus">Focus<span class="sp-accordion__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M4 6l4 4 4-4" /></svg></span></button><div class="sp-accordion__panel">Panel for Focus.</div></div>
+          <div class="sp-accordion__item sp-accordion__item--disabled"><button class="sp-accordion__header sp-accordion__header--disabled">Disabled<span class="sp-accordion__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M4 6l4 4 4-4" /></svg></span></button><div class="sp-accordion__panel">Panel for Disabled.</div></div>
+        </div>
+      </section>
+
+      <section class="cell">
+        <h2>Alert — forced states</h2>
+        <div class="stack">
+          <div class="sp-alert sp-alert--info sp-alert--sm sp-alert--interactive sp-alert--hover is-hover"><span class="sp-alert__icon"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="6" /></svg></span>hovered</div>
+          <div class="sp-alert sp-alert--info sp-alert--sm sp-alert--interactive sp-alert--focus is-focus"><span class="sp-alert__icon"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="6" /></svg></span>focused</div>
+          <div class="sp-alert sp-alert--info sp-alert--sm sp-alert--interactive sp-alert--active is-active"><span class="sp-alert__icon"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="6" /></svg></span>active</div>
+          <div class="sp-alert sp-alert--info sp-alert--sm sp-alert--dismissed">Dismissed (hidden)</div>
+        </div>
+      </section>
+
+      <section class="cell">
+        <h2>Breadcrumb — separator / current</h2>
+        <ol class="sp-breadcrumb sp-breadcrumb--custom-separator">
+          <li class="sp-breadcrumb__item"><a class="sp-breadcrumb__link" href="#">Home</a></li>
+          <li class="sp-breadcrumb__separator" aria-hidden="true">/</li>
+          <li class="sp-breadcrumb__item"><a class="sp-breadcrumb__link" href="#">Docs</a></li>
+          <li class="sp-breadcrumb__separator" aria-hidden="true">/</li>
+          <li class="sp-breadcrumb__item sp-breadcrumb__item--current">Current</li>
+        </ol>
+      </section>
+
+      <section class="cell">
+        <h2>Pagination — sizes / states</h2>
+        <div class="stack">
+          <ul class="sp-pagination sp-pagination--sm"><li><a class="sp-pagination__item sp-pagination__item--hover is-hover" href="#">1</a></li><li><a class="sp-pagination__item sp-pagination__item--active is-active" href="#">2</a></li><li><a class="sp-pagination__item sp-pagination__item--focus is-focus" href="#">3</a></li></ul>
+          <ul class="sp-pagination sp-pagination--lg"><li><a class="sp-pagination__item sp-pagination__item--hover is-hover" href="#">1</a></li><li><a class="sp-pagination__item sp-pagination__item--active is-active" href="#">2</a></li><li><a class="sp-pagination__item sp-pagination__item--focus is-focus" href="#">3</a></li></ul>
+        </div>
+      </section>
+
+      <section class="cell">
+        <h2>Tabs — vertical / full width</h2>
+        <div class="stack">
+          <div class="sp-tabs sp-tabs--line sp-tabs--vertical"><div class="sp-tabs__list" role="tablist"><button class="sp-tabs__item sp-tabs__item--active is-active" role="tab">Active</button><button class="sp-tabs__item sp-tabs__item--hover is-hover" role="tab">Hover</button><button class="sp-tabs__item sp-tabs__item--focus is-focus" role="tab">Focus</button></div><div class="sp-tabs__panel">Panel</div></div>
+          <div class="sp-tabs sp-tabs--line sp-tabs--full"><div class="sp-tabs__list" role="tablist"><button class="sp-tabs__item sp-tabs__item--active is-active" role="tab">Active</button><button class="sp-tabs__item sp-tabs__item--hover is-hover" role="tab">Hover</button><button class="sp-tabs__item sp-tabs__item--focus is-focus" role="tab">Focus</button></div><div class="sp-tabs__panel">Panel</div></div>
+        </div>
+      </section>
+
+      <section class="cell cell--wide">
+        <h2>List group — accent / horizontal</h2>
+        <div class="row">
+          <ul class="sp-list-group sp-list-group--accent-top sp-list-group--accent-brand"><li class="sp-list-group__item">top</li><li class="sp-list-group__item sp-list-group__item--interactive sp-list-group__item--hover is-hover">Hover</li><li class="sp-list-group__item sp-list-group__item--interactive sp-list-group__item--focus is-focus">Focus</li></ul>
+          <ul class="sp-list-group sp-list-group--accent-right sp-list-group--accent-brand"><li class="sp-list-group__item">right</li><li class="sp-list-group__item sp-list-group__item--interactive sp-list-group__item--hover is-hover">Hover</li><li class="sp-list-group__item sp-list-group__item--interactive sp-list-group__item--focus is-focus">Focus</li></ul>
+          <ul class="sp-list-group sp-list-group--accent-bottom sp-list-group--accent-brand"><li class="sp-list-group__item">bottom</li><li class="sp-list-group__item sp-list-group__item--interactive sp-list-group__item--hover is-hover">Hover</li><li class="sp-list-group__item sp-list-group__item--interactive sp-list-group__item--focus is-focus">Focus</li></ul>
+          <ul class="sp-list-group sp-list-group--accent-left sp-list-group--accent-brand"><li class="sp-list-group__item">left</li><li class="sp-list-group__item sp-list-group__item--interactive sp-list-group__item--hover is-hover">Hover</li><li class="sp-list-group__item sp-list-group__item--interactive sp-list-group__item--focus is-focus">Focus</li></ul>
+        </div>
+        <div class="row">
+          <ul class="sp-list-group sp-list-group--accent-left sp-list-group--accent-neutral"><li class="sp-list-group__item">neutral</li><li class="sp-list-group__item sp-list-group__item--interactive sp-list-group__item--hover is-hover">Hover</li><li class="sp-list-group__item sp-list-group__item--interactive sp-list-group__item--focus is-focus">Focus</li></ul>
+          <ul class="sp-list-group sp-list-group--accent-left sp-list-group--accent-brand"><li class="sp-list-group__item">brand</li><li class="sp-list-group__item sp-list-group__item--interactive sp-list-group__item--hover is-hover">Hover</li><li class="sp-list-group__item sp-list-group__item--interactive sp-list-group__item--focus is-focus">Focus</li></ul>
+          <ul class="sp-list-group sp-list-group--accent-left sp-list-group--accent-info"><li class="sp-list-group__item">info</li><li class="sp-list-group__item sp-list-group__item--interactive sp-list-group__item--hover is-hover">Hover</li><li class="sp-list-group__item sp-list-group__item--interactive sp-list-group__item--focus is-focus">Focus</li></ul>
+          <ul class="sp-list-group sp-list-group--accent-left sp-list-group--accent-success"><li class="sp-list-group__item">success</li><li class="sp-list-group__item sp-list-group__item--interactive sp-list-group__item--hover is-hover">Hover</li><li class="sp-list-group__item sp-list-group__item--interactive sp-list-group__item--focus is-focus">Focus</li></ul>
+          <ul class="sp-list-group sp-list-group--accent-left sp-list-group--accent-warning"><li class="sp-list-group__item">warning</li><li class="sp-list-group__item sp-list-group__item--interactive sp-list-group__item--hover is-hover">Hover</li><li class="sp-list-group__item sp-list-group__item--interactive sp-list-group__item--focus is-focus">Focus</li></ul>
+          <ul class="sp-list-group sp-list-group--accent-left sp-list-group--accent-danger"><li class="sp-list-group__item">danger</li><li class="sp-list-group__item sp-list-group__item--interactive sp-list-group__item--hover is-hover">Hover</li><li class="sp-list-group__item sp-list-group__item--interactive sp-list-group__item--focus is-focus">Focus</li></ul>
+          <ul class="sp-list-group sp-list-group--accent-left sp-list-group--accent-cta"><li class="sp-list-group__item">cta</li><li class="sp-list-group__item sp-list-group__item--interactive sp-list-group__item--hover is-hover">Hover</li><li class="sp-list-group__item sp-list-group__item--interactive sp-list-group__item--focus is-focus">Focus</li></ul>
+          <ul class="sp-list-group sp-list-group--accent-left sp-list-group--accent-accent"><li class="sp-list-group__item">accent</li><li class="sp-list-group__item sp-list-group__item--interactive sp-list-group__item--hover is-hover">Hover</li><li class="sp-list-group__item sp-list-group__item--interactive sp-list-group__item--focus is-focus">Focus</li></ul>
+        </div>
+        <ul class="sp-list-group sp-list-group--horizontal"><li class="sp-list-group__item">Horizontal</li><li class="sp-list-group__item sp-list-group__item--interactive sp-list-group__item--hover is-hover">Hover</li><li class="sp-list-group__item sp-list-group__item--interactive sp-list-group__item--focus is-focus">Focus</li></ul>
+      </section>
+
+      <section class="cell">
+        <h2>Stepper — tones</h2>
+        <ol class="sp-stepper sp-stepper--horizontal">
+          <li class="sp-stepper__step sp-stepper__step--done sp-stepper__step--tone-brand"><span class="sp-stepper__indicator">1</span><span class="sp-stepper__label">Brand</span></li>
+          <li class="sp-stepper__step sp-stepper__step--active sp-stepper__step--tone-accent"><span class="sp-stepper__indicator">2</span><span class="sp-stepper__label">Accent</span></li>
+        </ol>
+      </section>
+
+      <section class="cell">
+        <h2>Progress — bar variants</h2>
+        <div class="stack">
+          <div class="sp-progress sp-progress--md"><div class="sp-progress__bar sp-progress__bar--neutral" style="width: 55%"></div></div>
+          <div class="sp-progress sp-progress--md"><div class="sp-progress__bar sp-progress__bar--info" style="width: 55%"></div></div>
+          <div class="sp-progress sp-progress--md"><div class="sp-progress__bar sp-progress__bar--danger" style="width: 55%"></div></div>
+        </div>
+      </section>
+
+      <section class="cell">
+        <h2>Table — md / bordered / row tones</h2>
+        <div class="sp-table-wrapper">
+          <table class="sp-table sp-table--md sp-table--bordered">
+            <thead><tr><th>Row</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr class="sp-table__row sp-table__row--neutral"><td>neutral</td><td>1</td></tr>
+              <tr class="sp-table__row sp-table__row--info"><td>info</td><td>1</td></tr>
+              <tr class="sp-table__row sp-table__row--warning"><td>warning</td><td>1</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="cell cell--wide">
+        <h2>Nav — align / sticky / links / accent</h2>
+        <div class="stack">
+          <nav class="sp-nav sp-nav--align-start"><span>start</span><ul class="sp-nav__links"><li><a class="sp-nav__link sp-nav__link--active" href="#">Home</a></li><li><a class="sp-nav__link" href="#">Docs</a></li></ul></nav>
+          <nav class="sp-nav sp-nav--align-center"><span>center</span><ul class="sp-nav__links"><li><a class="sp-nav__link sp-nav__link--active" href="#">Home</a></li><li><a class="sp-nav__link" href="#">Docs</a></li></ul></nav>
+          <nav class="sp-nav sp-nav--align-end"><span>end</span><ul class="sp-nav__links"><li><a class="sp-nav__link sp-nav__link--active" href="#">Home</a></li><li><a class="sp-nav__link" href="#">Docs</a></li></ul></nav>
+          <nav class="sp-nav sp-nav--sticky"><span>sticky</span><ul class="sp-nav__links"><li><a class="sp-nav__link sp-nav__link--active" href="#">Home</a></li><li><a class="sp-nav__link" href="#">Docs</a></li></ul></nav>
+          <nav class="sp-nav sp-nav--links-action"><span>action links</span><ul class="sp-nav__links"><li><a class="sp-nav__link sp-nav__link--active" href="#">Home</a></li><li><a class="sp-nav__link" href="#">Docs</a></li></ul></nav>
+        </div>
+        <div class="stack">
+          <nav class="sp-nav sp-nav--accent-top sp-nav--accent-brand"><span>top</span><ul class="sp-nav__links"><li><a class="sp-nav__link sp-nav__link--active" href="#">Home</a></li><li><a class="sp-nav__link" href="#">Docs</a></li></ul></nav>
+          <nav class="sp-nav sp-nav--accent-right sp-nav--accent-brand"><span>right</span><ul class="sp-nav__links"><li><a class="sp-nav__link sp-nav__link--active" href="#">Home</a></li><li><a class="sp-nav__link" href="#">Docs</a></li></ul></nav>
+          <nav class="sp-nav sp-nav--accent-bottom sp-nav--accent-brand"><span>bottom</span><ul class="sp-nav__links"><li><a class="sp-nav__link sp-nav__link--active" href="#">Home</a></li><li><a class="sp-nav__link" href="#">Docs</a></li></ul></nav>
+          <nav class="sp-nav sp-nav--accent-left sp-nav--accent-brand"><span>left</span><ul class="sp-nav__links"><li><a class="sp-nav__link sp-nav__link--active" href="#">Home</a></li><li><a class="sp-nav__link" href="#">Docs</a></li></ul></nav>
+        </div>
+        <div class="stack">
+          <nav class="sp-nav sp-nav--accent-bottom sp-nav--accent-neutral"><span>neutral</span><ul class="sp-nav__links"><li><a class="sp-nav__link sp-nav__link--active" href="#">Home</a></li><li><a class="sp-nav__link" href="#">Docs</a></li></ul></nav>
+          <nav class="sp-nav sp-nav--accent-bottom sp-nav--accent-brand"><span>brand</span><ul class="sp-nav__links"><li><a class="sp-nav__link sp-nav__link--active" href="#">Home</a></li><li><a class="sp-nav__link" href="#">Docs</a></li></ul></nav>
+          <nav class="sp-nav sp-nav--accent-bottom sp-nav--accent-info"><span>info</span><ul class="sp-nav__links"><li><a class="sp-nav__link sp-nav__link--active" href="#">Home</a></li><li><a class="sp-nav__link" href="#">Docs</a></li></ul></nav>
+          <nav class="sp-nav sp-nav--accent-bottom sp-nav--accent-success"><span>success</span><ul class="sp-nav__links"><li><a class="sp-nav__link sp-nav__link--active" href="#">Home</a></li><li><a class="sp-nav__link" href="#">Docs</a></li></ul></nav>
+          <nav class="sp-nav sp-nav--accent-bottom sp-nav--accent-warning"><span>warning</span><ul class="sp-nav__links"><li><a class="sp-nav__link sp-nav__link--active" href="#">Home</a></li><li><a class="sp-nav__link" href="#">Docs</a></li></ul></nav>
+          <nav class="sp-nav sp-nav--accent-bottom sp-nav--accent-danger"><span>danger</span><ul class="sp-nav__links"><li><a class="sp-nav__link sp-nav__link--active" href="#">Home</a></li><li><a class="sp-nav__link" href="#">Docs</a></li></ul></nav>
+          <nav class="sp-nav sp-nav--accent-bottom sp-nav--accent-cta"><span>cta</span><ul class="sp-nav__links"><li><a class="sp-nav__link sp-nav__link--active" href="#">Home</a></li><li><a class="sp-nav__link" href="#">Docs</a></li></ul></nav>
+          <nav class="sp-nav sp-nav--accent-bottom sp-nav--accent-accent"><span>accent</span><ul class="sp-nav__links"><li><a class="sp-nav__link sp-nav__link--active" href="#">Home</a></li><li><a class="sp-nav__link" href="#">Docs</a></li></ul></nav>
+        </div>
+      </section>
+
+      <section class="cell cell--wide">
+        <h2>Footer — appearance / surfaces</h2>
+        <div class="stack">
+          <footer class="sp-footer"><p class="sp-footer__heading">Dark (default)</p><ul class="sp-footer__links"><li><a class="sp-footer__link" href="#">Link</a></li><li><a class="sp-footer__link sp-footer__link--active" href="#">Active</a></li><li><a class="sp-footer__link sp-footer__link--hover is-hover" href="#">Hover</a></li><li><a class="sp-footer__link sp-footer__link--focus is-focus" href="#">Focus</a></li><li><a class="sp-footer__link sp-footer__link--disabled" href="#">Disabled</a></li></ul><hr class="sp-footer__divider" /><p class="sp-footer__text">Footer text <span class="sp-footer__muted">muted</span></p><div class="row"><span class="sp-footer__chip">Chip</span><span class="sp-footer__chip sp-footer__chip--hover is-hover">Hover</span><span class="sp-footer__chip sp-footer__chip--focus is-focus">Focus</span><span class="sp-footer__chip sp-footer__chip--disabled">Disabled</span></div></footer>
+          <footer class="sp-footer sp-footer--bordered sp-footer--light"><p class="sp-footer__heading">Light, bordered</p><ul class="sp-footer__links"><li><a class="sp-footer__link" href="#">Link</a></li><li><a class="sp-footer__link sp-footer__link--active" href="#">Active</a></li><li><a class="sp-footer__link sp-footer__link--hover is-hover" href="#">Hover</a></li><li><a class="sp-footer__link sp-footer__link--focus is-focus" href="#">Focus</a></li><li><a class="sp-footer__link sp-footer__link--disabled" href="#">Disabled</a></li></ul><hr class="sp-footer__divider" /><p class="sp-footer__text">Footer text <span class="sp-footer__muted">muted</span></p><div class="row"><span class="sp-footer__chip">Chip</span><span class="sp-footer__chip sp-footer__chip--hover is-hover">Hover</span><span class="sp-footer__chip sp-footer__chip--focus is-focus">Focus</span><span class="sp-footer__chip sp-footer__chip--disabled">Disabled</span></div></footer>
+          <footer class="sp-footer sp-footer--full sp-footer--system sp-footer--links-action"><p class="sp-footer__heading">System, action links, full</p><ul class="sp-footer__links"><li><a class="sp-footer__link" href="#">Link</a></li><li><a class="sp-footer__link sp-footer__link--active" href="#">Active</a></li><li><a class="sp-footer__link sp-footer__link--hover is-hover" href="#">Hover</a></li><li><a class="sp-footer__link sp-footer__link--focus is-focus" href="#">Focus</a></li><li><a class="sp-footer__link sp-footer__link--disabled" href="#">Disabled</a></li></ul><hr class="sp-footer__divider" /><p class="sp-footer__text">Footer text <span class="sp-footer__muted">muted</span></p><div class="row"><span class="sp-footer__chip">Chip</span><span class="sp-footer__chip sp-footer__chip--hover is-hover">Hover</span><span class="sp-footer__chip sp-footer__chip--focus is-focus">Focus</span><span class="sp-footer__chip sp-footer__chip--disabled">Disabled</span></div></footer>
+          <footer class="sp-footer sp-footer--system sp-footer--surface-page"><p class="sp-footer__heading">System on surface page</p><ul class="sp-footer__links"><li><a class="sp-footer__link" href="#">Link</a></li><li><a class="sp-footer__link sp-footer__link--active" href="#">Active</a></li><li><a class="sp-footer__link sp-footer__link--hover is-hover" href="#">Hover</a></li><li><a class="sp-footer__link sp-footer__link--focus is-focus" href="#">Focus</a></li><li><a class="sp-footer__link sp-footer__link--disabled" href="#">Disabled</a></li></ul><hr class="sp-footer__divider" /><p class="sp-footer__text">Footer text <span class="sp-footer__muted">muted</span></p><div class="row"><span class="sp-footer__chip">Chip</span><span class="sp-footer__chip sp-footer__chip--hover is-hover">Hover</span><span class="sp-footer__chip sp-footer__chip--focus is-focus">Focus</span><span class="sp-footer__chip sp-footer__chip--disabled">Disabled</span></div></footer>
+          <footer class="sp-footer sp-footer--system sp-footer--surface-card"><p class="sp-footer__heading">System on surface card</p><ul class="sp-footer__links"><li><a class="sp-footer__link" href="#">Link</a></li><li><a class="sp-footer__link sp-footer__link--active" href="#">Active</a></li><li><a class="sp-footer__link sp-footer__link--hover is-hover" href="#">Hover</a></li><li><a class="sp-footer__link sp-footer__link--focus is-focus" href="#">Focus</a></li><li><a class="sp-footer__link sp-footer__link--disabled" href="#">Disabled</a></li></ul><hr class="sp-footer__divider" /><p class="sp-footer__text">Footer text <span class="sp-footer__muted">muted</span></p><div class="row"><span class="sp-footer__chip">Chip</span><span class="sp-footer__chip sp-footer__chip--hover is-hover">Hover</span><span class="sp-footer__chip sp-footer__chip--focus is-focus">Focus</span><span class="sp-footer__chip sp-footer__chip--disabled">Disabled</span></div></footer>
+          <footer class="sp-footer sp-footer--system sp-footer--surface-subtle"><p class="sp-footer__heading">System on surface subtle</p><ul class="sp-footer__links"><li><a class="sp-footer__link" href="#">Link</a></li><li><a class="sp-footer__link sp-footer__link--active" href="#">Active</a></li><li><a class="sp-footer__link sp-footer__link--hover is-hover" href="#">Hover</a></li><li><a class="sp-footer__link sp-footer__link--focus is-focus" href="#">Focus</a></li><li><a class="sp-footer__link sp-footer__link--disabled" href="#">Disabled</a></li></ul><hr class="sp-footer__divider" /><p class="sp-footer__text">Footer text <span class="sp-footer__muted">muted</span></p><div class="row"><span class="sp-footer__chip">Chip</span><span class="sp-footer__chip sp-footer__chip--hover is-hover">Hover</span><span class="sp-footer__chip sp-footer__chip--focus is-focus">Focus</span><span class="sp-footer__chip sp-footer__chip--disabled">Disabled</span></div></footer>
+          <footer class="sp-footer sp-footer--surface-inverse"><p class="sp-footer__heading">Surface inverse</p><ul class="sp-footer__links"><li><a class="sp-footer__link" href="#">Link</a></li><li><a class="sp-footer__link sp-footer__link--active" href="#">Active</a></li><li><a class="sp-footer__link sp-footer__link--hover is-hover" href="#">Hover</a></li><li><a class="sp-footer__link sp-footer__link--focus is-focus" href="#">Focus</a></li><li><a class="sp-footer__link sp-footer__link--disabled" href="#">Disabled</a></li></ul><hr class="sp-footer__divider" /><p class="sp-footer__text">Footer text <span class="sp-footer__muted">muted</span></p><div class="row"><span class="sp-footer__chip">Chip</span><span class="sp-footer__chip sp-footer__chip--hover is-hover">Hover</span><span class="sp-footer__chip sp-footer__chip--focus is-focus">Focus</span><span class="sp-footer__chip sp-footer__chip--disabled">Disabled</span></div></footer>
+          <footer class="sp-footer sp-footer--surface-hero"><p class="sp-footer__heading">Surface hero</p><ul class="sp-footer__links"><li><a class="sp-footer__link" href="#">Link</a></li><li><a class="sp-footer__link sp-footer__link--active" href="#">Active</a></li><li><a class="sp-footer__link sp-footer__link--hover is-hover" href="#">Hover</a></li><li><a class="sp-footer__link sp-footer__link--focus is-focus" href="#">Focus</a></li><li><a class="sp-footer__link sp-footer__link--disabled" href="#">Disabled</a></li></ul><hr class="sp-footer__divider" /><p class="sp-footer__text">Footer text <span class="sp-footer__muted">muted</span></p><div class="row"><span class="sp-footer__chip">Chip</span><span class="sp-footer__chip sp-footer__chip--hover is-hover">Hover</span><span class="sp-footer__chip sp-footer__chip--focus is-focus">Focus</span><span class="sp-footer__chip sp-footer__chip--disabled">Disabled</span></div></footer>
+          <footer class="sp-footer sp-footer--surface-action"><p class="sp-footer__heading">Surface action</p><ul class="sp-footer__links"><li><a class="sp-footer__link" href="#">Link</a></li><li><a class="sp-footer__link sp-footer__link--active" href="#">Active</a></li><li><a class="sp-footer__link sp-footer__link--hover is-hover" href="#">Hover</a></li><li><a class="sp-footer__link sp-footer__link--focus is-focus" href="#">Focus</a></li><li><a class="sp-footer__link sp-footer__link--disabled" href="#">Disabled</a></li></ul><hr class="sp-footer__divider" /><p class="sp-footer__text">Footer text <span class="sp-footer__muted">muted</span></p><div class="row"><span class="sp-footer__chip">Chip</span><span class="sp-footer__chip sp-footer__chip--hover is-hover">Hover</span><span class="sp-footer__chip sp-footer__chip--focus is-focus">Focus</span><span class="sp-footer__chip sp-footer__chip--disabled">Disabled</span></div></footer>
+        </div>
+      </section>
+
+      <section class="cell cell--wide">
+        <h2>Footer — accent edges / colors</h2>
+        <div class="stack">
+          <footer class="sp-footer sp-footer--accent-top sp-footer--accent-brand"><p class="sp-footer__text">Accent top</p></footer>
+          <footer class="sp-footer sp-footer--accent-right sp-footer--accent-brand"><p class="sp-footer__text">Accent right</p></footer>
+          <footer class="sp-footer sp-footer--accent-bottom sp-footer--accent-brand"><p class="sp-footer__text">Accent bottom</p></footer>
+          <footer class="sp-footer sp-footer--accent-left sp-footer--accent-brand"><p class="sp-footer__text">Accent left</p></footer>
+          <footer class="sp-footer sp-footer--accent-top sp-footer--accent-neutral"><p class="sp-footer__text">neutral</p></footer>
+          <footer class="sp-footer sp-footer--accent-top sp-footer--accent-brand"><p class="sp-footer__text">brand</p></footer>
+          <footer class="sp-footer sp-footer--accent-top sp-footer--accent-info"><p class="sp-footer__text">info</p></footer>
+          <footer class="sp-footer sp-footer--accent-top sp-footer--accent-success"><p class="sp-footer__text">success</p></footer>
+          <footer class="sp-footer sp-footer--accent-top sp-footer--accent-warning"><p class="sp-footer__text">warning</p></footer>
+          <footer class="sp-footer sp-footer--accent-top sp-footer--accent-danger"><p class="sp-footer__text">danger</p></footer>
+          <footer class="sp-footer sp-footer--accent-top sp-footer--accent-cta"><p class="sp-footer__text">cta</p></footer>
+          <footer class="sp-footer sp-footer--accent-top sp-footer--accent-accent"><p class="sp-footer__text">accent</p></footer>
+          <footer class="sp-footer sp-footer--accent-top sp-footer--accent-action"><p class="sp-footer__text">action</p></footer>
+        </div>
+      </section>
+
+      <section class="cell">
+        <h2>Sidebar (docked at ≥ 768px)</h2>
+        <div class="stage">
+          <button class="sp-sidebar-toggle" aria-label="Open menu">☰</button>
+          <div class="sp-sidebar-backdrop"></div>
+          <aside class="sp-sidebar sp-sidebar--bordered">
+            <div class="sp-sidebar__header">Workspace</div>
+            <a class="sp-sidebar__link sp-sidebar__link--active" href="#">Active</a>
+            <a class="sp-sidebar__link sp-sidebar__link--hover is-hover" href="#">Hover</a>
+            <a class="sp-sidebar__link sp-sidebar__link--focus is-focus" href="#">Focus</a>
+            <a class="sp-sidebar__link sp-sidebar__link--disabled" href="#">Disabled</a>
+            <details class="sp-sidebar__group" open>
+              <summary class="sp-sidebar__group-summary">Group<span class="sp-sidebar__group-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M4 6l4 4 4-4" /></svg></span></summary>
+              <div class="sp-sidebar__group-content"><a class="sp-sidebar__link sp-sidebar__link--child" href="#">Child link</a></div>
+            </details>
+          </aside>
+        </div>
+      </section>
+
+      <section class="cell cell--wide">
+        <h2>Dropdown menu — accent edges / colors</h2>
+        <div class="row">
+          <div class="sp-dropdown__menu sp-dropdown__menu--bottom-start sp-dropdown__menu--open sp-dropdown__menu--accent-top sp-dropdown__menu--accent-brand static"><a class="sp-dropdown__item sp-dropdown__item--hover is-hover" href="#">top</a></div>
+          <div class="sp-dropdown__menu sp-dropdown__menu--bottom-start sp-dropdown__menu--open sp-dropdown__menu--accent-right sp-dropdown__menu--accent-brand static"><a class="sp-dropdown__item sp-dropdown__item--hover is-hover" href="#">right</a></div>
+          <div class="sp-dropdown__menu sp-dropdown__menu--bottom-start sp-dropdown__menu--open sp-dropdown__menu--accent-bottom sp-dropdown__menu--accent-brand static"><a class="sp-dropdown__item sp-dropdown__item--hover is-hover" href="#">bottom</a></div>
+          <div class="sp-dropdown__menu sp-dropdown__menu--bottom-start sp-dropdown__menu--open sp-dropdown__menu--accent-left sp-dropdown__menu--accent-brand static"><a class="sp-dropdown__item sp-dropdown__item--hover is-hover" href="#">left</a></div>
+        </div>
+        <div class="row">
+          <div class="sp-dropdown__menu sp-dropdown__menu--bottom-start sp-dropdown__menu--open sp-dropdown__menu--accent-left sp-dropdown__menu--accent-neutral static"><a class="sp-dropdown__item" href="#">neutral</a></div>
+          <div class="sp-dropdown__menu sp-dropdown__menu--bottom-start sp-dropdown__menu--open sp-dropdown__menu--accent-left sp-dropdown__menu--accent-brand static"><a class="sp-dropdown__item" href="#">brand</a></div>
+          <div class="sp-dropdown__menu sp-dropdown__menu--bottom-start sp-dropdown__menu--open sp-dropdown__menu--accent-left sp-dropdown__menu--accent-info static"><a class="sp-dropdown__item" href="#">info</a></div>
+          <div class="sp-dropdown__menu sp-dropdown__menu--bottom-start sp-dropdown__menu--open sp-dropdown__menu--accent-left sp-dropdown__menu--accent-success static"><a class="sp-dropdown__item" href="#">success</a></div>
+          <div class="sp-dropdown__menu sp-dropdown__menu--bottom-start sp-dropdown__menu--open sp-dropdown__menu--accent-left sp-dropdown__menu--accent-warning static"><a class="sp-dropdown__item" href="#">warning</a></div>
+          <div class="sp-dropdown__menu sp-dropdown__menu--bottom-start sp-dropdown__menu--open sp-dropdown__menu--accent-left sp-dropdown__menu--accent-danger static"><a class="sp-dropdown__item" href="#">danger</a></div>
+          <div class="sp-dropdown__menu sp-dropdown__menu--bottom-start sp-dropdown__menu--open sp-dropdown__menu--accent-left sp-dropdown__menu--accent-cta static"><a class="sp-dropdown__item" href="#">cta</a></div>
+          <div class="sp-dropdown__menu sp-dropdown__menu--bottom-start sp-dropdown__menu--open sp-dropdown__menu--accent-left sp-dropdown__menu--accent-accent static"><a class="sp-dropdown__item" href="#">accent</a></div>
+        </div>
+      </section>
+
+      <section class="cell cell--wide">
+        <h2>Dropdown — placements / mega / viewport</h2>
+        <div class="stage stage--tall">
+          <div class="sp-dropdown drop-anchor"><button class="sp-btn sp-btn--secondary sp-btn--sm">top-start</button><div class="sp-dropdown__menu sp-dropdown__menu--top-start sp-dropdown__menu--open"><a class="sp-dropdown__item" href="#">Item</a></div></div>
+          <div class="sp-dropdown drop-anchor"><button class="sp-btn sp-btn--secondary sp-btn--sm">top-end</button><div class="sp-dropdown__menu sp-dropdown__menu--top-end sp-dropdown__menu--open"><a class="sp-dropdown__item" href="#">Item</a></div></div>
+        </div>
+        <div class="stage stage--menu">
+          <div class="menu-host"><div class="sp-dropdown sp-dropdown--mega"><button class="sp-btn sp-btn--secondary sp-btn--sm">Mega</button><div class="sp-dropdown__menu sp-dropdown__menu--bottom-start sp-dropdown__menu--open sp-dropdown__menu--mega"><a class="sp-dropdown__item" href="#">Mega item</a><a class="sp-dropdown__item" href="#">Mega item</a></div></div></div>
+        </div>
+        <div class="stage stage--menu">
+          <div class="menu-host"><div class="sp-dropdown sp-dropdown--viewport"><button class="sp-btn sp-btn--secondary sp-btn--sm">Viewport</button><div class="sp-dropdown__menu sp-dropdown__menu--bottom-start sp-dropdown__menu--open sp-dropdown__menu--viewport"><a class="sp-dropdown__item" href="#">Viewport-wide item</a></div></div></div>
+        </div>
+      </section>
+
+      <section class="cell cell--wide">
+        <h2>Tooltip — accent edges / colors</h2>
+        <div class="row">
+          <span class="tip-anchor"><span class="sp-tooltip sp-tooltip--top sp-tooltip--visible sp-tooltip--accent-top sp-tooltip--accent-brand">top</span></span>
+          <span class="tip-anchor"><span class="sp-tooltip sp-tooltip--top sp-tooltip--visible sp-tooltip--accent-right sp-tooltip--accent-brand">right</span></span>
+          <span class="tip-anchor"><span class="sp-tooltip sp-tooltip--top sp-tooltip--visible sp-tooltip--accent-bottom sp-tooltip--accent-brand">bottom</span></span>
+          <span class="tip-anchor"><span class="sp-tooltip sp-tooltip--top sp-tooltip--visible sp-tooltip--accent-left sp-tooltip--accent-brand">left</span></span>
+        </div>
+        <div class="row">
+          <span class="tip-anchor"><span class="sp-tooltip sp-tooltip--top sp-tooltip--visible sp-tooltip--accent-left sp-tooltip--accent-neutral">neutral</span></span>
+          <span class="tip-anchor"><span class="sp-tooltip sp-tooltip--top sp-tooltip--visible sp-tooltip--accent-left sp-tooltip--accent-brand">brand</span></span>
+          <span class="tip-anchor"><span class="sp-tooltip sp-tooltip--top sp-tooltip--visible sp-tooltip--accent-left sp-tooltip--accent-info">info</span></span>
+          <span class="tip-anchor"><span class="sp-tooltip sp-tooltip--top sp-tooltip--visible sp-tooltip--accent-left sp-tooltip--accent-success">success</span></span>
+          <span class="tip-anchor"><span class="sp-tooltip sp-tooltip--top sp-tooltip--visible sp-tooltip--accent-left sp-tooltip--accent-warning">warning</span></span>
+          <span class="tip-anchor"><span class="sp-tooltip sp-tooltip--top sp-tooltip--visible sp-tooltip--accent-left sp-tooltip--accent-danger">danger</span></span>
+          <span class="tip-anchor"><span class="sp-tooltip sp-tooltip--top sp-tooltip--visible sp-tooltip--accent-left sp-tooltip--accent-cta">cta</span></span>
+          <span class="tip-anchor"><span class="sp-tooltip sp-tooltip--top sp-tooltip--visible sp-tooltip--accent-left sp-tooltip--accent-accent">accent</span></span>
+        </div>
+      </section>
+
+      <section class="cell cell--wide">
+        <h2>Popover — placements</h2>
+        <div class="row">
+          <span class="pop-anchor"><button class="sp-btn sp-btn--secondary sp-btn--sm">bottom</button><div class="sp-popover sp-popover--bottom sp-popover--open"><div class="sp-popover__arrow"></div><div class="sp-popover__body">bottom</div></div></span>
+          <span class="pop-anchor"><button class="sp-btn sp-btn--secondary sp-btn--sm">left</button><div class="sp-popover sp-popover--left sp-popover--open"><div class="sp-popover__arrow"></div><div class="sp-popover__body">left</div></div></span>
+          <span class="pop-anchor"><button class="sp-btn sp-btn--secondary sp-btn--sm">right</button><div class="sp-popover sp-popover--right sp-popover--open"><div class="sp-popover__arrow"></div><div class="sp-popover__body">right</div></div></span>
+        </div>
+      </section>
+
+      <section class="cell cell--wide">
+        <h2>Toast — accent / icon / dismissed</h2>
+        <div class="stack">
+          <div class="sp-toast sp-toast--neutral sp-toast--accent-top sp-toast--accent-brand">top</div>
+          <div class="sp-toast sp-toast--neutral sp-toast--accent-right sp-toast--accent-brand">right</div>
+          <div class="sp-toast sp-toast--neutral sp-toast--accent-bottom sp-toast--accent-brand">bottom</div>
+          <div class="sp-toast sp-toast--neutral sp-toast--accent-left sp-toast--accent-brand">left</div>
+        </div>
+        <div class="stack">
+          <div class="sp-toast sp-toast--neutral sp-toast--accent-left sp-toast--accent-neutral">neutral</div>
+          <div class="sp-toast sp-toast--neutral sp-toast--accent-left sp-toast--accent-brand">brand</div>
+          <div class="sp-toast sp-toast--neutral sp-toast--accent-left sp-toast--accent-info">info</div>
+          <div class="sp-toast sp-toast--neutral sp-toast--accent-left sp-toast--accent-success">success</div>
+          <div class="sp-toast sp-toast--neutral sp-toast--accent-left sp-toast--accent-warning">warning</div>
+          <div class="sp-toast sp-toast--neutral sp-toast--accent-left sp-toast--accent-danger">danger</div>
+          <div class="sp-toast sp-toast--neutral sp-toast--accent-left sp-toast--accent-cta">cta</div>
+          <div class="sp-toast sp-toast--neutral sp-toast--accent-left sp-toast--accent-accent">accent</div>
+        </div>
+        <div class="stack">
+          <div class="sp-toast sp-toast--neutral"><span class="sp-toast__icon sp-toast__icon--neutral"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="6" /></svg></span>Neutral icon</div>
+          <div class="sp-toast sp-toast--info sp-toast--dismissed">Dismissed (hidden)</div>
+        </div>
+      </section>
+
+      <section class="cell cell--wide">
+        <h2>Modal panel — accent / full width</h2>
+        <div class="row">
+          <div class="sp-modal sp-modal--open sp-modal--accent-top sp-modal--accent-brand"><p class="sp-text sp-text--sm">top</p></div>
+          <div class="sp-modal sp-modal--open sp-modal--accent-right sp-modal--accent-brand"><p class="sp-text sp-text--sm">right</p></div>
+          <div class="sp-modal sp-modal--open sp-modal--accent-bottom sp-modal--accent-brand"><p class="sp-text sp-text--sm">bottom</p></div>
+          <div class="sp-modal sp-modal--open sp-modal--accent-left sp-modal--accent-brand"><p class="sp-text sp-text--sm">left</p></div>
+        </div>
+        <div class="row">
+          <div class="sp-modal sp-modal--open sp-modal--accent-top sp-modal--accent-neutral"><p class="sp-text sp-text--sm">neutral</p></div>
+          <div class="sp-modal sp-modal--open sp-modal--accent-top sp-modal--accent-brand"><p class="sp-text sp-text--sm">brand</p></div>
+          <div class="sp-modal sp-modal--open sp-modal--accent-top sp-modal--accent-info"><p class="sp-text sp-text--sm">info</p></div>
+          <div class="sp-modal sp-modal--open sp-modal--accent-top sp-modal--accent-success"><p class="sp-text sp-text--sm">success</p></div>
+          <div class="sp-modal sp-modal--open sp-modal--accent-top sp-modal--accent-warning"><p class="sp-text sp-text--sm">warning</p></div>
+          <div class="sp-modal sp-modal--open sp-modal--accent-top sp-modal--accent-danger"><p class="sp-text sp-text--sm">danger</p></div>
+          <div class="sp-modal sp-modal--open sp-modal--accent-top sp-modal--accent-cta"><p class="sp-text sp-text--sm">cta</p></div>
+          <div class="sp-modal sp-modal--open sp-modal--accent-top sp-modal--accent-accent"><p class="sp-text sp-text--sm">accent</p></div>
+        </div>
+        <div class="sp-modal sp-modal--open sp-modal--full"><p class="sp-text sp-text--sm">Full width</p></div>
+      </section>
+
+      <section class="cell cell--wide">
+        <h2>Offcanvas — placements</h2>
+        <div class="row">
+          <div class="stage stage--panel"><aside class="sp-offcanvas sp-offcanvas--start sp-offcanvas--open"><div class="sp-offcanvas__header">start</div><div class="sp-offcanvas__body">Body</div></aside></div>
+          <div class="stage stage--panel"><aside class="sp-offcanvas sp-offcanvas--top sp-offcanvas--open"><div class="sp-offcanvas__header">top</div><div class="sp-offcanvas__body">Body</div></aside></div>
+          <div class="stage stage--panel"><aside class="sp-offcanvas sp-offcanvas--bottom sp-offcanvas--open"><div class="sp-offcanvas__header">bottom</div><div class="sp-offcanvas__body">Body</div></aside></div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

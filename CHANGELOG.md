@@ -6,6 +6,38 @@ reflects package releases published to npm.
 
 ## [Unreleased]
 
+Contract change type: semantic change
+
+### Changed
+
+- Brought the repo to the companywide repo standard (`REPO_STANDARD.md` in both
+  HQ roots, 2026-12-15): standard `.editorconfig`, `.gitattributes`, and
+  `.claude/settings.json`, Dependabot config, and issue templates; every agent
+  guide carries the required sections; guides name Claude Code without a model
+  ID. Retired issue templates `docs_request.md`; their standard replacements
+  cover them.
+- Google Antigravity replaces Google Jules as the bounded automated-maintenance
+  agent (Bradley Potts, 2026-12-15), with the same scope and commit authority:
+  `JULES.md` is now `ANTIGRAVITY.md`, and every agent guide names Antigravity.
+  Docs only: no CSS, recipe, or export changes.
+- The `Publish to npm` workflow now matches the companywide copy (a
+  15-minute timeout).
+- Added `examples/component-coverage-verification.html`, so every class in
+  `components.css` now appears in an example. Before this, 487 of 806
+  component classes had none: sidebar, footer, select, textarea, fieldset,
+  skeleton, stat, quote attribution, logo cloud items, display text, and most
+  accent, state, and scale modifiers. The page's markup comes from the
+  recipe functions and is listed in both example indexes. `vanilla.html`
+  and `showroom.html` no longer show the stale `v0.4.1` version or a fixed
+  test count. Examples only: no CSS, recipe, or export changes.
+- Added an `Examples` workflow (`.github/workflows/examples.yml`, adapted
+  from `spectre-tokens`) that builds `dist/` and publishes `examples/` to
+  GitHub Pages on pushes to `main` that touch the examples or source.
+- Claude Code now has read-only git access here, as companywide (Bradley
+  Potts, 2026-12-12): it may read status, diffs, and history, and every
+  mutating git command stays denied in the agent guides and
+  `.claude/settings.json`. Codex still executes all commits and pushes.
+
 ## [5.12.0] - 2026-12-11
 
 **Release Title:** Token-Aligned Layout and Code Styling

@@ -17,7 +17,7 @@ changes, then stage, commit, and push. Codex does not publish or make
 release-cutting decisions unless Bradley explicitly requests that action.
 
 Codex is also responsible for executing git operations on Claude Code's
-behalf in this repo, now that Claude Code has zero git access: when Claude
+behalf in this repo, now that Claude Code has read-only git access: when Claude
 Code hands off validated work, Codex — not Claude Code — stages, commits,
 tags, and pushes it, in addition to Codex's own documentation and hygiene
 commits.
@@ -43,7 +43,7 @@ At the start of every Codex session:
 5. Stop and report a token gap when a required visual value is missing from the
    published `@phcdevworks/spectre-tokens` package.
 6. Do not weaken Claude Code's lead role, assign ownership to Copilot, or expand
-   Jules beyond bounded automated maintenance.
+   Antigravity beyond bounded automated maintenance.
 
 ## Primary Responsibilities
 
@@ -57,7 +57,7 @@ Audit sequence:
 2. `package.json` - package export and side-effect metadata.
 3. `README.md` - consumer-facing usage and package overview.
 4. `CONTRIBUTING.md` - human contributor workflow and contract coverage map.
-5. `CLAUDE.md`, `CODEX.md`, `JULES.md`, `GROK.md`, `COPILOT.md` - role-specific guidance
+5. `CLAUDE.md`, `CODEX.md`, `ANTIGRAVITY.md`, `GROK.md`, `COPILOT.md` - role-specific guidance
    (roster and authority table live in `AGENTS.md`).
 6. `CHANGELOG.md` - release notes and contract change classification.
 
@@ -193,7 +193,10 @@ Use this checklist before cutting every release (tag + GitHub Release).
    headings, and every bullet. Never summarize, condense, paraphrase, add to,
    or omit the remaining changelog content — `--notes` inline freeform text
    is never used, even for a short release.
-7. `npm publish` is **not** run by Codex — that stays with Bradley Potts.
+7. `npm publish` is **not** run by Codex — that stays with Bradley Potts, who
+   runs the manual `Publish to npm` workflow
+   (`.github/workflows/publish.yml`) from the Actions tab once the tag is
+   pushed.
 8. Handoff summary prepared for Bradley Potts, including the npm publish step
    still pending his action.
 

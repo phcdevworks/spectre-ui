@@ -30,7 +30,7 @@ edits and local cleanup described below.
 
 Follow the shared PR requirements in `AGENTS.md`.
 
-## Source Of Detailed Guidance
+## Source of Detailed Guidance
 
 Primary Copilot guidance lives in `.github/copilot-instructions.md`.
 Shared repo boundaries live in `AGENTS.md`.

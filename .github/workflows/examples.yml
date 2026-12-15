@@ -1,0 +1,76 @@
+name: Examples
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - examples/**
+      - src/**
+      - scripts/**
+      - package.json
+      - package-lock.json
+      - .github/workflows/examples.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy examples
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.x
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      # dist/ is gitignored here (unlike spectre-tokens), so build it before
+      # assembling the site.
+      - name: Build
+        run: npm run build
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site/examples _site/dist
+          cp examples/*.html examples/*.md _site/examples/
+          cp dist/index.css dist/components.css _site/dist/
+          cat > _site/index.html <<'EOF'
+          <!doctype html>
+          <meta charset="utf-8" />
+          <title>Spectre UI Examples</title>
+          <meta http-equiv="refresh" content="0; url=examples/examples.html" />
+          <link rel="canonical" href="examples/examples.html" />
+          <a href="examples/examples.html">Spectre UI examples</a>
+          EOF
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

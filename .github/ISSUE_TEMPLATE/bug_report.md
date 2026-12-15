@@ -17,7 +17,7 @@ labels: bug
 ## Environment
 
 - Version:
-- Node/NPM:
+- Runtime (Node, PHP, browser):
 - OS:
 
 ## Additional Context

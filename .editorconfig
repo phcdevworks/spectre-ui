@@ -1,4 +1,5 @@
 # EditorConfig for consistent coding styles across editors
+# https://editorconfig.org
 
 root = true
 
@@ -13,3 +14,12 @@ trim_trailing_whitespace = true
 [*.{md,mdx}]
 indent_size = 2
 trim_trailing_whitespace = false
+
+[*.code-workspace]
+indent_size = 2
+
+[Makefile]
+indent_style = tab
+
+[*.php]
+indent_size = 4

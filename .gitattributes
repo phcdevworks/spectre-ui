@@ -25,6 +25,7 @@
 *.scss      text eol=lf
 *.less      text eol=lf
 *.md        text eol=lf
+*.txt       text eol=lf
 *.yml       text eol=lf
 *.yaml      text eol=lf
 *.toml      text eol=lf
@@ -173,6 +174,7 @@ docker-compose*.yml merge=union
 .gitlab/      export-ignore
 .vscode/      export-ignore
 .idea/        export-ignore
+.claude/      export-ignore
 .editorconfig export-ignore
 *.code-workspace export-ignore
 # Tests, examples, docs (toggle to taste)

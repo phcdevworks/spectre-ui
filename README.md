@@ -35,7 +35,7 @@ to consume Spectre's visual language.
 | Claude Code | [CLAUDE.md](CLAUDE.md)       |
 | Codex       | [CODEX.md](CODEX.md)         |
 | Copilot     | [COPILOT.md](COPILOT.md)     |
-| Jules       | [JULES.md](JULES.md)         |
+| Antigravity       | [ANTIGRAVITY.md](ANTIGRAVITY.md)         |
 | Grok        | [GROK.md](GROK.md)           |
 | Roadmap     | [ROADMAP.md](ROADMAP.md)     |
 | Todo        | [TODO.md](TODO.md)           |
@@ -1357,6 +1357,9 @@ Available examples include:
 - `showroom.html` for a richer marketing-style composition
 - `component-inventory-verification.html` for the full component inventory in
   light and dark mode
+- `component-coverage-verification.html` for every variant, state, and
+  accent class the other pages leave out, so each class in `components.css`
+  appears in at least one example
 - `decorative-verification.html` for the pattern layer: every tile, density,
   weight, opacity, fade, shimmer, and gradient text
 - `tokens-4-19-verification.html` for the action gradient panel, tight stack
@@ -1381,12 +1384,12 @@ manifest check. All steps must pass.
 
 ## AI And Automation Boundaries
 
-Claude Code (`claude-sonnet-4-6`) is the primary development agent for this
+Claude Code is the primary development agent for this
 repository. Codex handles releases, including cutting tagged releases and GitHub
-Releases, and production stabilization. Jules handles small automated fixes and
+Releases, and production stabilization. Antigravity handles small automated fixes and
 token sync passes. GitHub Copilot provides development support.
 
-All AI agents with repository access (Claude Code, Codex, Copilot, Jules) have
+All AI agents with repository access (Claude Code, Codex, Copilot, Antigravity) have
 commit, push, and tag authority in this repository. Publishing to npm remains
 Bradley Potts's sole authority. See [AGENTS.md](AGENTS.md) for the full
 commit-policy and release-authority grant.

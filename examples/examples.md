@@ -80,6 +80,18 @@ Single-purpose verification including:
 - Primary, CTA, secondary, and ghost badge states
 - Small fixture suited for targeted regression checks
 
+### 🗂️ [Component Coverage Verification](component-coverage-verification.html)
+
+Fills the gaps the other pages leave, so every component class in
+`components.css` appears in at least one example (append `?theme=dark`):
+
+- Sidebar, footer, select, textarea, fieldset, skeleton, stat, quote, logo
+  cloud, display, and lead
+- Accent edges and colours on cards, pricing cards, testimonials, list groups,
+  nav, dropdowns, tooltips, toasts, and modals
+- Forced hover, focus, active, disabled, and loading states, plus the text
+  size, family, leading, and tone scales
+
 ### 🌀 [Decorative Pattern Layer](decorative-verification.html)
 
 The 5.11.0 pattern layer (`getPatternClasses`, `getFadeClasses`,

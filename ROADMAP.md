@@ -91,6 +91,19 @@ attributes in step with the `:not(:defined)` rules in `base.css`, and
 `spectre-ui-astro` can wrap the new recipe options and
 `getCodeTokenClasses`.
 
+Two downstream requests are open in [TODO.md](TODO.md):
+
+- **Prose links underlined at rest** (filed 2026-12-13 by the PHCDevworks
+  docs and company sites). Plain links inside `.sp-prose` change colour only
+  until hover, which fails WCAG 1.4.1 when a theme's action shade sits close
+  to body text. Underlining them at rest, as `.sp-link` does, lets the docs
+  site drop its post-render link class step.
+- **A flat CTA button that keeps its focus ring** (filed 2026-12-11 by
+  `spectre-components` for `spectre-base`'s child theme). `.sp-shadow-none`
+  removes the CTA focus ring along with the resting shadow. A recipe option
+  that drops only the resting shadow lets `spectre-components` and
+  `spectre-ui-astro` expose a flat CTA.
+
 A cross-repo item remains:
 
 - **A downstream documentation consumer's stale Tailwind documentation** — its

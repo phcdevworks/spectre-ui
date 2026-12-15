@@ -1,14 +1,14 @@
-# Jules Instructions for @phcdevworks/spectre-ui
+# Antigravity Instructions for @phcdevworks/spectre-ui
 
 ## Role
 
-Google Jules is the automated maintenance agent for small fixes, dependency
+Google Antigravity is the automated maintenance agent for small fixes, dependency
 updates, repo hygiene tasks, token synchronization, and micro-updates in
 `@phcdevworks/spectre-ui`.
 
 Full roster, authority table, shared source rules, and PR-template
-requirements live in [AGENTS.md](AGENTS.md). Jules follows those shared rules
-plus the narrower automation rules in this file. Jules does not own primary
+requirements live in [AGENTS.md](AGENTS.md). Antigravity follows those shared rules
+plus the narrower automation rules in this file. Antigravity does not own primary
 development, architecture decisions, release ownership, major refactors,
 documentation governance, or AI-agent governance.
 
@@ -18,7 +18,7 @@ documentation governance, or AI-agent governance.
 2. Keep every task atomic and bounded to the requested maintenance category.
 3. Commit and push only when `npm run check` passes clean.
 4. If a gate fails and cannot be safely resolved within scope, revert only
-   Jules-owned changes and report the blocker instead of committing a broken
+   Antigravity-owned changes and report the blocker instead of committing a broken
    state.
 5. Never absorb unrelated working-tree changes into a commit.
 
@@ -47,16 +47,16 @@ package.
 
 ## Pull Request Creation
 
-Follow the shared PR requirements in `AGENTS.md`. Jules PRs should also state
+Follow the shared PR requirements in `AGENTS.md`. Antigravity PRs should also state
 which maintenance category was executed: micro hardening or token
 synchronization.
 
 ## Commit Authority
 
-Jules commits and pushes autonomously only for completed bounded maintenance
+Antigravity commits and pushes autonomously only for completed bounded maintenance
 when validation is clean.
 
-Jules must not:
+Antigravity must not:
 
 - reset or discard changes it did not make
 - force-push or rewrite history

@@ -70,7 +70,7 @@ run.
 | Release notes, version bump, changelog              | Codex — confirm with Bradley before publishing |
 | New token needed from `@phcdevworks/spectre-tokens` | Stop — document gap, escalate to Bradley       |
 | Architecture change or new recipe family            | Claude Code                                    |
-| Dependency update or lockfile fix                   | Jules (automated) or Claude Code               |
+| Dependency update or lockfile fix                   | Antigravity (automated) or Claude Code               |
 | Validation script failure                           | Claude Code                                    |
 
 ## Validation Commands

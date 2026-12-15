@@ -18,6 +18,7 @@ jobs:
   publish:
     name: Validate and publish
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Check out repository

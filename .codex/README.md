@@ -16,6 +16,6 @@ note support, and config standardization.
 ## Related Root Files
 
 - `CODEX.md` - Codex operating guide.
-- `JULES.md` - Jules automated maintenance guide.
+- `ANTIGRAVITY.md` - Antigravity automated maintenance guide.
 - `.github/instructions/maintenance-contract.instructions.md` - Copilot scoped
   maintenance guidance.
