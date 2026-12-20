@@ -277,7 +277,7 @@ describe('getProseClasses', () => {
     expect(css).toContain('.sp-prose blockquote')
   })
 
-  it('does not restyle headings or links, leaving that to the consuming theme', () => {
+  it('does not restyle headings or recolour links, leaving that to the consuming theme', () => {
     const cssPath = path.join(__dirname, '..', 'dist', 'utilities.css')
     const css = fs.readFileSync(cssPath, 'utf8')
     const root = postcss.parse(css, { from: cssPath })
@@ -296,7 +296,14 @@ describe('getProseClasses', () => {
       // The opt-in linkTone: 'action' scope is the one prose rule that
       // paints links; default prose leaves them to the theme.
       if (rule.selector.startsWith('.sp-prose--links-action')) return
-      if (/\ba\b/.test(rule.selector)) hasLinkRule = true
+      // Plain links are underlined at rest (WCAG 1.4.1), never coloured.
+      if (/\ba\b/.test(rule.selector)) {
+        rule.walkDecls((decl) => {
+          if (!/^text-(decoration|underline)/.test(decl.prop)) {
+            hasLinkRule = true
+          }
+        })
+      }
     })
 
     expect(hasHeadingRule).toBe(false)

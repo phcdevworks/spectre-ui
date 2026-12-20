@@ -425,6 +425,7 @@
       "fn": "getIconBoxClasses",
       "variants": [
         "primary",
+        "brand",
         "secondary",
         "success",
         "warning",
@@ -541,7 +542,8 @@
       "gaps": ["xxs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl"]
     },
     "section": {
-      "fn": "getSectionClasses"
+      "fn": "getSectionClasses",
+      "backgrounds": ["plain", "wash"]
     },
     "sectionHead": {
       "fn": "getSectionHeadClasses",
@@ -714,7 +716,7 @@
         "inverse",
         "hero"
       ],
-      "gradients": ["action"]
+      "gradients": ["action", "wash"]
     },
     "divider": {
       "fn": "getDividerClasses"

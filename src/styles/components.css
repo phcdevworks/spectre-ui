@@ -238,6 +238,8 @@
     --sp-component-iconbox-primary-bg: var(--sp-icon-box-bg);
     --sp-component-iconbox-border-color: var(--sp-icon-box-border);
     --sp-component-iconbox-primary-text: var(--sp-icon-box-icon-default);
+    --sp-component-iconbox-brand-bg: var(--sp-icon-box-bg-brand);
+    --sp-component-iconbox-brand-text: var(--sp-icon-box-icon-brand);
     --sp-component-iconbox-success-bg: var(--sp-color-success-50);
     --sp-component-iconbox-success-text: var(--sp-icon-box-icon-success);
     --sp-component-iconbox-warning-bg: var(--sp-color-warning-50);
@@ -761,6 +763,14 @@
     width: var(--sp-min-touch-target);
     height: var(--sp-min-touch-target);
     transform: translate(-50%, -50%);
+  }
+
+  /* Drops only the resting shadow of the variants that have one (primary and
+     cta). The focus ring is a box-shadow too, but it does not read these
+     variables, so it still shows; sp-shadow-none would remove both. */
+  .sp-btn--flat {
+    --sp-component-button-shadow: var(--sp-shadow-none);
+    --sp-component-button-cta-shadow: var(--sp-shadow-none);
   }
 
   /* sizes */
@@ -2190,6 +2200,11 @@
     background-color: var(--sp-component-iconbox-secondary-bg);
     color: var(--sp-component-iconbox-secondary-text);
     border-color: var(--sp-component-iconbox-secondary-border);
+  }
+
+  .sp-iconbox--brand {
+    background-color: var(--sp-component-iconbox-brand-bg);
+    color: var(--sp-component-iconbox-brand-text);
   }
 
   .sp-iconbox--success {

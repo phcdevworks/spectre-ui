@@ -246,6 +246,7 @@ export {
 export {
   getSectionClasses,
   type SectionRecipeOptions,
+  type SectionBackground,
   type SectionSpacing,
   type SectionGap
 } from './section'

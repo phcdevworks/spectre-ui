@@ -461,7 +461,7 @@
     margin-top: var(--sp-layout-prose-flow-list);
   }
 
-  .sp-prose > * + blockquote {
+  .sp-prose > * + :where(blockquote) {
     margin-top: var(--sp-layout-prose-flow-blockquote);
   }
 
@@ -547,6 +547,64 @@
     color: var(--sp-table-caption-text);
     font-size: var(--sp-font-md-size);
     line-height: var(--sp-font-md-line-height);
+  }
+
+  /* Plain tables (no class, as rendered Markdown produces) get the sp-table
+     look at its md size, from the same component.table roles. The child
+     combinators keep a classed table nested in a cell untouched. Any author
+     text-align beats the align attribute Markdown column alignment renders
+     to, so only a heading cell without one is aligned here. */
+  .sp-prose :where(table:not([class])) {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    color: var(--sp-table-text);
+    font-family: var(--sp-font-family-sans);
+    font-size: var(--sp-font-md-size);
+    line-height: var(--sp-font-md-line-height);
+    text-align: start;
+    --sp-component-table-cell-padding-y: var(--sp-space-8);
+    --sp-component-table-cell-padding-x: var(--sp-space-16);
+  }
+
+  .sp-prose :where(table:not([class]) > * > tr > :is(th, td)) {
+    padding: var(--sp-component-table-cell-padding-y) var(--sp-component-table-cell-padding-x);
+    border-bottom: var(--sp-component-border-width) solid var(--sp-table-divider);
+    vertical-align: top;
+  }
+
+  .sp-prose :where(table:not([class]) > * > tr > th:not([align])) {
+    text-align: inherit;
+  }
+
+  .sp-prose :where(table:not([class]) > thead > tr > th) {
+    background-color: var(--sp-table-header-bg);
+    color: var(--sp-table-header-text);
+    font-weight: var(--sp-font-weight-medium);
+    vertical-align: bottom;
+  }
+
+  .sp-prose :where(table:not([class]) > tfoot > tr > :is(th, td)) {
+    background-color: var(--sp-table-footer-bg);
+    color: var(--sp-table-footer-text);
+    font-weight: var(--sp-font-weight-semibold);
+    border-bottom: 0;
+  }
+
+  .sp-prose :where(table:not([class]) > caption) {
+    padding-block: var(--sp-space-8);
+    text-align: start;
+  }
+
+  /* Markdown cannot add a scrolling wrapper, so below the md breakpoint the
+     table is its own scroll container. From md up it is a table box again
+     and fills the column like sp-table. */
+  @media (min-width: 768px) {
+    .sp-prose :where(table:not([class])) {
+      display: table;
+      overflow-x: visible;
+    }
   }
 
   /* Edit marks from component.prose.del / .ins; <s> (no longer accurate)
@@ -645,9 +703,22 @@
     --sp-prose-code-block-bg: var(--sp-surface-page);
   }
 
+  /* Plain links are underlined at rest, like .sp-link, so they do not rely
+     on colour alone (WCAG 1.4.1). Their colour stays with the theme. */
+  .sp-prose :where(a:not([class])) {
+    text-decoration-line: underline;
+    text-decoration-color: var(--sp-link-underline);
+    text-decoration-thickness: var(--sp-text-decoration-thickness-thin);
+    text-underline-offset: var(--sp-text-decoration-offset-md);
+  }
+
+  .sp-prose :where(a:not([class]):is(:hover, :focus-visible)) {
+    text-decoration-color: var(--sp-link-underline-hover);
+  }
+
   /* Plain links (no class, as rendered Markdown and page copy produce) in
      the theme's action colour (action.onPage) in every state, like
-     .sp-link--action. The link roles follow too, so the base hover
+     .sp-link--action. The link roles follow too, so the
      underline and any .sp-link inside match. Works on any wrapper. */
   .sp-prose--links-action {
     --sp-link-default: var(--sp-action-on-page);
@@ -2399,6 +2470,13 @@
      variant. */
   .sp-bg-gradient-action {
     background-image: var(--sp-gradient-action-surface);
+  }
+
+  /* The soft action-tinted glow for a hero or section band
+     (decorative.gradient.wash, spectre-tokens 4.20.0). It fades to
+     surface.page and carries the on-page default and muted text roles. */
+  .sp-bg-gradient-wash {
+    background-image: var(--sp-gradient-wash);
   }
 
   .sp-divider {

@@ -14,13 +14,16 @@ const SURFACE_CLASS_OVERRIDES: Partial<Record<string, string>> = {
 export type SurfaceBackground = (typeof SURFACE_ROLES)[number]
 
 const SURFACE_GRADIENTS = {
-  action: true
+  action: true,
+  wash: true
 } as const
 
 /**
  * A background gradient that carries text. `action` is
  * `decorative.gradient.actionSurface` (`spectre-tokens` 4.18.0); pair it
- * with `getTextClasses({ variant: 'onGradientAction' })`.
+ * with `getTextClasses({ variant: 'onGradientAction' })`. `wash` is
+ * `decorative.gradient.wash` (4.20.0), a soft glow behind a hero or section
+ * band that fades to `surface.page` and carries the on-page text roles.
  */
 export type SurfaceGradient = keyof typeof SURFACE_GRADIENTS
 

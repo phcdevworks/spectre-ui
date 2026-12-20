@@ -62,6 +62,11 @@ export interface ButtonRecipeOptions {
    * silently dropping the touch target.
    */
   compact?: boolean;
+  /**
+   * Drops the resting shadow of a `primary` or `cta` button and keeps its
+   * focus ring. Use it instead of `sp-shadow-none`, which removes both.
+   */
+  flat?: boolean;
 }
 
 export function getButtonClasses(opts: ButtonRecipeOptions = {}): string {
@@ -77,6 +82,7 @@ export function getButtonClasses(opts: ButtonRecipeOptions = {}): string {
     iconOnly = false,
     pill = false,
     compact = false,
+    flat = false,
   } = opts;
 
   const variant = resolveOption({
@@ -132,5 +138,6 @@ export function getButtonClasses(opts: ButtonRecipeOptions = {}): string {
     iconOnly && "sp-btn--icon",
     pill && "sp-btn--pill",
     compact && "sp-btn--compact",
+    flat && "sp-btn--flat",
   );
 }

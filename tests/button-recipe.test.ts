@@ -58,6 +58,7 @@ describe('getButtonClasses', () => {
       iconOnly: true,
       pill: true,
       compact: true,
+      flat: true,
     });
 
     expect(result).toContain('sp-btn--full');
@@ -69,6 +70,7 @@ describe('getButtonClasses', () => {
     expect(result).toContain('sp-btn--icon');
     expect(result).toContain('sp-btn--pill');
     expect(result).toContain('sp-btn--compact');
+    expect(result).toContain('sp-btn--flat');
   });
 
   it('creates trimmed, space-delimited class strings with no duplicates', () => {

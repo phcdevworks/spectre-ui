@@ -17,9 +17,15 @@ const SECTION_HERO_SIZES = {
   lg: true
 } as const
 
+const SECTION_BACKGROUNDS = {
+  plain: true,
+  wash: true
+} as const
+
 export type SectionSpacing = keyof typeof SECTION_SCALE
 export type SectionGap = keyof typeof SECTION_SCALE
 export type SectionHero = keyof typeof SECTION_HERO_SIZES
+export type SectionBackground = keyof typeof SECTION_BACKGROUNDS
 
 export interface SectionRecipeOptions {
   /**
@@ -41,6 +47,12 @@ export interface SectionRecipeOptions {
    * upper section's bottom padding alone.
    */
   attached?: boolean
+  /**
+   * `wash` paints the soft action-tinted glow (`decorative.gradient.wash`,
+   * `spectre-tokens` 4.20.0) behind the band. `plain`, the default, paints
+   * nothing.
+   */
+  background?: SectionBackground
 }
 
 export function getSectionClasses(opts: SectionRecipeOptions = {}): string {
@@ -48,7 +60,8 @@ export function getSectionClasses(opts: SectionRecipeOptions = {}): string {
     spacing: spacingInput,
     gap: gapInput,
     hero: heroInput,
-    attached = false
+    attached = false,
+    background: backgroundInput
   } = opts
 
   const spacing =
@@ -81,11 +94,19 @@ export function getSectionClasses(opts: SectionRecipeOptions = {}): string {
           fallback: 'md'
         })
 
+  const background = resolveOption({
+    name: 'section background',
+    value: backgroundInput,
+    allowed: SECTION_BACKGROUNDS,
+    fallback: 'plain'
+  })
+
   return cx(
     'sp-section',
     !hero && spacing && `sp-section--spacing-${spacing}`,
     hero && `sp-section--hero-${hero}`,
     gap && `sp-section--gap-${gap}`,
-    attached && 'sp-section--attached'
+    attached && 'sp-section--attached',
+    background === 'wash' && 'sp-bg-gradient-wash'
   )
 }

@@ -6,10 +6,45 @@ reflects package releases published to npm.
 
 ## [Unreleased]
 
+## [5.13.0] - 2026-12-20
+
+**Release Title:** Wash Surfaces and Prose Accessibility
+
 Contract change type: semantic change
+
+### Added
+
+- `getButtonClasses({ flat: true })` (`sp-btn--flat`) drops the resting shadow
+  of a `cta` or `primary` button and keeps its focus ring, which
+  `.sp-shadow-none` also removed. Requested by `spectre-components` on
+  2026-12-11.
+- Plain tables in `.sp-prose` (a `<table>` without a class, as rendered
+  Markdown produces) get the `.sp-table` look from the same `--sp-table-*`
+  roles. Markdown column alignment is kept, and below 768px a wide table
+  scrolls inside itself. Requested by a downstream personal site on
+  2026-12-20.
+- `spectre-tokens` 4.20.0 parity: `getIconBoxClasses({ variant: 'brand' })`
+  (`sp-iconbox--brand`), and the wash gradient as `.sp-bg-gradient-wash`,
+  `getSurfaceClasses({ gradient: 'wash' })`, and
+  `getSectionClasses({ background: 'wash' })`. `SectionBackground` is
+  exported. Requested by `spectre-base` on 2026-12-11.
+- `EggCrack` and `Leather` icons, from Lucide 1.94.0.
+- Added `examples/prose-flat-verification.html` for the link, table, button,
+  icon box, and wash changes.
+
+### Fixed
+
+- Plain links in `.sp-prose` (an `<a>` without a class) are underlined at
+  rest like `.sp-link`, not only on hover, so they no longer rely on colour
+  alone (WCAG 1.4.1). Their colour is unchanged. Requested by the PHCDevworks
+  docs and company sites on 2026-12-13.
+- A blockquote directly after a heading in `.sp-prose` takes the
+  heading-after gap instead of the larger blockquote gap.
 
 ### Changed
 
+- Raised `@phcdevworks/spectre-tokens` to `^4.20.0`, which darkens light-mode
+  form borders and fixes dark-mode field states, and `lucide` to 1.94.0.
 - Brought the repo to the companywide repo standard (`REPO_STANDARD.md` in both
   HQ roots, 2026-12-15): standard `.editorconfig`, `.gitattributes`, and
   `.claude/settings.json`, Dependabot config, and issue templates; every agent

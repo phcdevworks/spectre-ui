@@ -16,7 +16,7 @@ to consume Spectre's visual language.
 | Project team           | `project-design`                   |
 | Repository role        | Spectre L2 CSS and recipe contract |
 | Package/artifact       | `@phcdevworks/spectre-ui`          |
-| Current version/status | 5.12.0                             |
+| Current version/status | 5.13.0                             |
 
 ## Standard Workflow
 
@@ -243,13 +243,13 @@ recipe axes may retain documented visual fallbacks.
 
 | Recipe               | Function                       | Variants                                                                                                                                                                                     | Sizes                                | Common boolean flags                                                                                                                                                                                         |
 | -------------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Button               | `getButtonClasses`             | `primary` `secondary` `ghost` `danger` `success` `cta` `action` `actionOutline` `actionGhost` `accent` `accentOutline` `inverse` `warning` `link` `light` `dark`                                                                           | `sm` `md` `lg`                       | `disabled` `loading` `fullWidth` `pill` `iconOnly` `compact`                                                                                                                                                 |
+| Button               | `getButtonClasses`             | `primary` `secondary` `ghost` `danger` `success` `cta` `action` `actionOutline` `actionGhost` `accent` `accentOutline` `inverse` `warning` `link` `light` `dark`                                                                           | `sm` `md` `lg`                       | `disabled` `loading` `fullWidth` `pill` `iconOnly` `compact` `flat`                                                                                                                                                 |
 | Badge                | `getBadgeClasses`              | `primary` `secondary` `success` `warning` `danger` `neutral` `info` `ghost` `outline` `accent` `cta` `inverse` `brand`                                                                       | `sm` `md` `lg`                       | `interactive` `dot` `disabled` `loading` `fullWidth`, `accentRail`: `top`\|`right`\|`bottom`\|`left`, `accentRailColor`: `neutral`\|`brand`\|`info`\|`success`\|`warning`\|`danger`\|`cta`\|`accent`                   |
 | Card                 | `getCardClasses`               | `elevated` `flat` `outline` `ghost`                                                                                                                                                          | `padded`: `sm` `md` `lg`             | `interactive` `padded` (also accepts a size) `fullHeight` `disabled` `loading`, `accent`: `top`\|`right`\|`bottom`\|`left`, `accentColor`: `neutral`\|`brand`\|`info`\|`success`\|`warning`\|`danger`\|`cta`\|`accent`\|`action` |
 | Card bleed           | `getCardBleedClasses`          | —                                                                                                                                                                                            | `padded`: `sm` `md` `lg`             | `edges`: single edge, an array, or `'all'`                                                                                                                                                                   |
 | Input                | `getInputClasses`              | —                                                                                                                                                                                            | `sm` `md` `lg`                       | `disabled` `loading` `fullWidth` `pill`                                                                                                                                                                      |
 | Input state          | `getInputClasses`              | `state`: `default` `error` `success` `disabled` `loading`                                                                                                                                    | —                                    | —                                                                                                                                                                                                            |
-| IconBox              | `getIconBoxClasses`            | `primary` `secondary` `success` `warning` `danger` `info` `neutral` `ghost` `accent` `cta` `outline`                                                                                         | `xs` `sm` `md` `lg`                  | `interactive` `disabled` `loading` `pill` `fullWidth`, `iconSize`: `xs`\|`sm`\|`md`\|`lg`\|`xl`\|`2xl`\|`3xl`                                                                                                                                                        |
+| IconBox              | `getIconBoxClasses`            | `primary` `brand` `secondary` `success` `warning` `danger` `info` `neutral` `ghost` `accent` `cta` `outline`                                                                                         | `xs` `sm` `md` `lg`                  | `interactive` `disabled` `loading` `pill` `fullWidth`, `iconSize`: `xs`\|`sm`\|`md`\|`lg`\|`xl`\|`2xl`\|`3xl`                                                                                                                                                        |
 | PricingCard          | `getPricingCardClasses`        | —                                                                                                                                                                                            | —                                    | `featured` `interactive` `disabled` `loading` `fullHeight`, `accent`: `top`\|`right`\|`bottom`\|`left`, `accentColor`: `neutral`\|`brand`\|`info`\|`success`\|`warning`\|`danger`\|`cta`\|`accent`                     |
 | Rating               | `getRatingClasses`             | —                                                                                                                                                                                            | `sm` `md` `lg`                       | `interactive` `disabled` `loading` `pill` `fullWidth`                                                                                                                                                        |
 | Testimonial          | `getTestimonialClasses`        | `elevated` `flat` `outline` `ghost`                                                                                                                                                          | —                                    | `interactive` `disabled` `loading` `fullHeight`, `accent`: `top`\|`right`\|`bottom`\|`left`, `accentColor`: `neutral`\|`brand`\|`info`\|`success`\|`warning`\|`danger`\|`cta`\|`accent`                                |
@@ -268,7 +268,7 @@ recipe axes may retain documented visual fallbacks.
 | Modal                | `getModalClasses`              | —                                                                                                                                                                                            | —                                    | `open` `fullWidth`, `accent`: `top`\|`right`\|`bottom`\|`left`, `accentColor`: `neutral`\|`brand`\|`info`\|`success`\|`warning`\|`danger`\|`cta`\|`accent`                                                             |
 | Container            | `getContainerClasses`          | maxWidth: `prose` `wide`, padding: `sm` `md` `lg` `xl` `2xl` `3xl` `4xl`                                                                                                                     | —                                    | —                                                                                                                                                                                                            |
 | Stack                | `getStackClasses`              | direction: `vertical` `horizontal`, basis: `sidebar`, align: `center` `stretch`, gap: `xxs` `xs` `sm` `md` `lg` `xl` `2xl` `3xl` `4xl`                                                      | —                                    | —                                                                                                                                                                                                            |
-| Section              | `getSectionClasses`            | spacing: `sm` `md` `lg` `xl` `2xl` `3xl` `4xl`, gap: `sm` `md` `lg` `xl` `2xl` `3xl` `4xl`, hero: `sm` `md` `lg` (replaces `spacing`)                                                        | —                                    | `attached` (drops top padding for a band that belongs to the section above)                                                                                                                                  |
+| Section              | `getSectionClasses`            | spacing: `sm` `md` `lg` `xl` `2xl` `3xl` `4xl`, gap: `sm` `md` `lg` `xl` `2xl` `3xl` `4xl`, hero: `sm` `md` `lg` (replaces `spacing`), background: `plain` `wash`                                                        | —                                    | `attached` (drops top padding for a band that belongs to the section above)                                                                                                                                  |
 | Section head         | `getSectionHeadClasses`        | layout: `stacked` `split`, align (stacked): `start` `center`                                                                                                                                 | —                                    | — |
 | Prose                | `getProseClasses`              | —                                                                                                                                                                                            | `md` `lg` `xl`                       | `accentMarkers`, `linkTone`: `default` `action` (plain links in `action.onPage`)                                                                                                                                                                                                            |
 | Grid                 | `getGridClasses`               | columns: `1` `2` `3` `4` `6` `12` `auto`                                                                                                                                                     | gap/columnGap/rowGap: `sm` `md` `lg` `xl` `2xl` `3xl` `4xl` | `span`/`offset`/`rowSpan`/`rowOffset`/`order`: `1`–`12`/`0`–`11`/`first`\|`last`\|`none`\|`1`–`12`, per-breakpoint `{ base, md, lg }`                                                                       |
@@ -540,7 +540,7 @@ These are opt-in: the default links, nav, secondary, and ghost buttons keep
 their published colours. `linkTone: 'action'` on `getProseClasses` is a scope
 for links that cannot take a class, such as rendered Markdown and page copy:
 every `<a>` without a class inside it takes `action.onPage` in every state,
-and it points the `--sp-link-*` roles at the same colour, so the base hover
+and it points the `--sp-link-*` roles at the same colour, so the
 underline and any `sp-link` inside match. The class works on any wrapper. The footer's action step follows the footer's own
 palette (`action-400` on the dark default, `action-700` on `light`), not the
 page mode, because the default footer is dark on a light page.
@@ -550,6 +550,10 @@ colour with `action.text` for every text role, and links underline on hover.
 An inverse stat keeps its `onInverse` accent unit, because `action` has no
 inverse role. The action button has no disabled colour; the shared disabled
 opacity applies.
+
+`getButtonClasses({ variant: 'cta', flat: true })` drops the resting shadow of
+a `cta` (or `primary`) button and keeps its focus ring. Do not use
+`.sp-shadow-none` for this: it removes the ring too.
 
 `getDisplayClasses({ level })` (`1`–`6`) applies the `typography.display`
 presets, for hero and marketing headings one scale step larger than the matching
@@ -593,6 +597,7 @@ guards this. In plain HTML, apply the class name directly.
 | `.sp-surface--active`   | `--sp-surface-active`                                                        | Pressed/active state for clickable surfaces.                                                                                                     |
 | `.sp-surface--hero`     | `--sp-surface-hero`                                                          | Gradient background for a hero/jumbotron band; pair with the on-inverse text roles.                                                              |
 | `.sp-bg-gradient-action` | `--sp-gradient-action-surface`                                             | The action surface gradient for a panel that carries text (stat tiles, CTA panels). Sets only `background-image`, so a solid `sp-bg-color-*` stays as the fallback; follows `data-spectre-action` and the colour mode. Pair with `.sp-text--on-gradient-action`. |
+| `.sp-bg-gradient-wash` | `--sp-gradient-wash` | A soft action-tinted glow for a hero or section band (`getSurfaceClasses({ gradient: 'wash' })`). Fades to `surface.page`, follows `data-spectre-action` and the colour mode, is flat in high-contrast mode, and carries the on-page default and muted text roles. |
 | `.sp-surface--input`    | `--sp-surface-input`                                                         | An input-like well that is not itself a form control.                                                                                            |
 | `.sp-surface--inverse`  | `--sp-surface-inverse`                                                       | Background for an on-dark/inverse content island; pairs with the `.sp-text--on-inverse*`/`.sp-link--on-inverse`/`inverse` Badge/Button variants. |
 | `.sp-divider`           | `--sp-surface-divider`                                                       | `<hr>`, section separators, table borders.                                                                                                       |
@@ -704,7 +709,10 @@ lists, list items, blockquotes, figures, rules, and the space before and after
 headings, which get no type styling) and styles `<del>`, `<ins>`, `<s>`, list
 markers (`getProseClasses({ accentMarkers: true })` for the accent colour),
 the body text size (`getProseClasses({ size: 'lg' })`; `md`, `lg`, or `xl`),
-`<dl>`/`<dt>`/`<dd>`, `<figcaption>`, and `<caption>`. Inline code wraps a
+`<dl>`/`<dt>`/`<dd>`, `<figcaption>`, and `<caption>`. A link without a class
+is underlined at rest with the `.sp-link` underline (its colour stays with the
+theme), and a table without a class gets the `.sp-table` look, keeps Markdown
+column alignment, and scrolls sideways below 768px. Inline code wraps a
 long identifier (`overflow-wrap: anywhere`), and inside a card
 (`.sp-card` or `.sp-bg-surface-card`) code blocks sit in `surface.page`, so
 they stay visible where `component.prose.codeBlock.bg` matches the dark card. `.sp-table` styles
@@ -1365,6 +1373,8 @@ Available examples include:
 - `tokens-4-19-verification.html` for the action gradient panel, tight stack
   gaps, list group inset, code highlighting, autofill, and custom elements
   before upgrade, with colour mode and action family switchers
+- `prose-flat-verification.html` for plain prose links and tables, flat
+  buttons, the brand icon box, and the wash gradient
 - `verification.html` and focused verification fixtures for regression checks
 
 Run `npm run build` first; the pages load `dist/index.css`.

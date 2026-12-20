@@ -54,6 +54,7 @@ file does not restate delivered work.
 | 27    | Downstream contract gaps reported on 2026-11-26 and 2026-12-02 — footer and nav accent rails render (missing `border-*-style`); `appearance: 'system'` footer follows the nearest `data-spectre-theme`; opt-in action colour on card/footer `accentColor`, switch `tone`, `getTextClasses({ variant: 'action' })`, `getLinkClasses({ tone: 'action' })`, nav/footer `linkTone`, and `actionOutline`/`actionGhost` buttons; dark-mode text for ghost and link buttons, dark neutral icon box, and visible dark neutral card rail; manual npm Trusted Publishing workflow | 5.10.0 |
 | 28    | `spectre-tokens` 4.17.0 parity and downstream site gaps reported 2026-12-03 and 2026-12-05 — decorative pattern layer (`./patterns` SVG tile data, `getPatternClasses`, `getFadeClasses`, `getShimmerClasses`, gradient text); `spectre-validate-css` bin for downstream token-usage checks; prose `linkTone: 'action'` scope, inline-code wrapping, and visible code blocks on dark cards; text `actionRail`, `heading`/`body` families, `pretty`, `breakAnywhere`; print utilities and accordion panels that print open; `[hidden]` beats display rules; base `text-wrap: pretty`; sticky-nav anchor offset | 5.11.0 |
 | 29    | `spectre-tokens` 4.18.0 and 4.19.0 parity and the `spectre-base` child-theme follow-ups of 2026-12-10 — `.sp-bg-gradient-action` with its `onGradientAction` text pairing (4.5:1 across the gradient for every action family and mode); stack `xxs`/`xs` gaps; list group `inset: 'none'`; `getCodeTokenClasses` and the Shiki/Astro `css-variables` mapping onto `--sp-code-syntax-*`; layout reserved on `:not(:defined)` custom-element hosts (throttled upgrade CLS 0.576 → 0); prose blockquotes skip `sp-quote`; autofilled inputs keep their state colours; container `align: 'start'` and the container move to `@layer components`; corner fades sized to the far sides | 5.12.0 |
+| 30    | `spectre-tokens` 4.20.0 parity and the downstream requests of 2026-12-11 to 2026-12-20 — plain `.sp-prose` links underlined at rest (WCAG 1.4.1); plain `.sp-prose` tables styled like `.sp-table`, scrolling below 768px; `getButtonClasses({ flat: true })`, which keeps the focus ring; brand icon box; wash gradient on `getSurfaceClasses` and `getSectionClasses({ background: 'wash' })`; blockquote-after-heading gap | Unreleased |
 
 Phase 4f (Icon/AspectRatio recipes) was dropped, not delivered — see "What's
 Next" below.
@@ -91,18 +92,12 @@ attributes in step with the `:not(:defined)` rules in `base.css`, and
 `spectre-ui-astro` can wrap the new recipe options and
 `getCodeTokenClasses`.
 
-Two downstream requests are open in [TODO.md](TODO.md):
-
-- **Prose links underlined at rest** (filed 2026-12-13 by the PHCDevworks
-  docs and company sites). Plain links inside `.sp-prose` change colour only
-  until hover, which fails WCAG 1.4.1 when a theme's action shade sits close
-  to body text. Underlining them at rest, as `.sp-link` does, lets the docs
-  site drop its post-render link class step.
-- **A flat CTA button that keeps its focus ring** (filed 2026-12-11 by
-  `spectre-components` for `spectre-base`'s child theme). `.sp-shadow-none`
-  removes the CTA focus ring along with the resting shadow. A recipe option
-  that drops only the resting shadow lets `spectre-components` and
-  `spectre-ui-astro` expose a flat CTA.
+Phase 30 catches up with `spectre-tokens` 4.20.0 and closes the three requests
+filed by downstream repos between 2026-12-11 and 2026-12-20. It is complete
+and unreleased. Once it publishes, `spectre-components` and `spectre-ui-astro`
+can expose the flat button, the brand icon box, and the section `background`
+option; the docs site can drop its post-render link class step; and
+`spectre-base` can drop its local blockquote step.
 
 A cross-repo item remains:
 

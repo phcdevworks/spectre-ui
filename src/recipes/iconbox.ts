@@ -3,6 +3,8 @@ import { resolveOption } from "../internal/resolve-option";
 
 const ICONBOX_VARIANTS = {
   primary: true,
+  /** `component.iconBox.bgBrand` / `iconBrand` (`spectre-tokens` 4.20.0). */
+  brand: true,
   secondary: true,
   success: true,
   warning: true,
@@ -94,6 +96,7 @@ export function getIconBoxClasses(opts: IconBoxRecipeOptions = {}): string {
 
   const variantMap: Record<IconBoxVariant, string> = {
     primary: "sp-iconbox--primary",
+    brand: "sp-iconbox--brand",
     secondary: "sp-iconbox--secondary",
     success: "sp-iconbox--success",
     warning: "sp-iconbox--warning",

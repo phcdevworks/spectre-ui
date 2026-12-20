@@ -207,7 +207,10 @@ const ENTRYPOINT_CONTRACTS = [
     // action outline/ghost buttons and action tones, and the dark-mode
     // ghost, link, icon box, and card rail overrides. A deliberate, scoped
     // increase, not a regression.
-    maxBytes: 450000
+    // Raised again 2026-12-20 (components.css grew to about 451400 bytes):
+    // the spectre-tokens ^4.20.0 token block, the brand icon box, and the
+    // flat button. A deliberate, scoped increase, not a regression.
+    maxBytes: 460000
   },
   {
     fileName: 'utilities.css',

@@ -1,6 +1,6 @@
 {
   "package": "lucide",
-  "version": "1.92.0",
+  "version": "1.94.0",
   "names": [
     "AArrowDown",
     "AArrowUp",
@@ -824,6 +824,7 @@
     "Edit2",
     "Edit3",
     "Egg",
+    "EggCrack",
     "EggFried",
     "EggOff",
     "EighthNote",
@@ -1286,6 +1287,7 @@
     "LayoutTemplate",
     "Leaf",
     "LeafyGreen",
+    "Leather",
     "Lectern",
     "Lens",
     "LensConcave",

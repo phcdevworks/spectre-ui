@@ -82,6 +82,7 @@ describe('getIconBoxClasses', () => {
   it('supports all icon box variants', () => {
     const variants = [
       { variant: 'primary' as const, className: 'sp-iconbox--primary' },
+      { variant: 'brand' as const, className: 'sp-iconbox--brand' },
       { variant: 'success' as const, className: 'sp-iconbox--success' },
       { variant: 'warning' as const, className: 'sp-iconbox--warning' },
       { variant: 'danger' as const, className: 'sp-iconbox--danger' },

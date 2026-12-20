@@ -362,7 +362,7 @@ describe('Phase 17 element coverage', () => {
         .matchAll(/([^{}]*\bblockquote\b[^{}]*)\{([^}]*)\}/g)
     ].map(([, selector, body]) => ({ selector: selector.trim(), body }))
     const flowIndex = blockquoteRules.findIndex(
-      ({ selector }) => selector === '.sp-prose > * + blockquote'
+      ({ selector }) => selector === '.sp-prose > * + :where(blockquote)'
     )
 
     expect(flowIndex).toBeGreaterThanOrEqual(0)

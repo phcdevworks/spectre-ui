@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spectre UI — Prose Links, Tables, and Flat Buttons</title>
+    <link rel="stylesheet" href="../dist/index.css" />
+    <!--
+      Append ?theme=dark or ?theme=high-contrast, and ?action=<family>
+      (red, amber, teal, …), or use the switchers at the top of the page.
+    -->
+    <script>
+      const params = new URLSearchParams(location.search)
+      const root = document.documentElement
+      if (params.get('theme')) root.setAttribute('data-spectre-theme', params.get('theme'))
+      if (params.get('action')) root.setAttribute('data-spectre-action', params.get('action'))
+    </script>
+    <style>
+      /* Page chrome only — not part of Spectre UI. */
+      body {
+        margin: 0;
+        padding: var(--sp-space-32);
+        background-color: var(--sp-surface-page);
+        color: var(--sp-text-on-page-default);
+        font-family: var(--sp-font-family-sans);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sp-space-240)), 1fr));
+        gap: var(--sp-space-24);
+      }
+      .cell {
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-space-12);
+        min-width: 0;
+        padding: var(--sp-space-16);
+        border: var(--sp-component-border-width) solid var(--sp-surface-divider);
+        border-radius: var(--sp-radius-lg);
+        background-color: var(--sp-surface-card);
+      }
+      .cell > h2 {
+        margin: 0;
+        font-size: var(--sp-font-xs-size);
+        text-transform: uppercase;
+        color: var(--sp-text-on-page-muted);
+      }
+      .note {
+        margin: 0;
+        font-size: var(--sp-font-sm-size);
+        color: var(--sp-text-on-page-muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sp-stack sp-stack--gap-lg">
+      <header class="sp-stack sp-stack--gap-sm">
+        <h1 class="sp-m-0">Prose links, tables, and flat buttons</h1>
+        <p class="note">
+          Phase 30. Switch the colour mode and the action family to check link
+          underlines, table roles, focus rings, the brand icon box, and the
+          wash in each.
+        </p>
+        <div class="sp-hstack sp-stack--gap-sm">
+          <button class="sp-btn sp-btn--secondary sp-btn--sm" data-theme="light">Light</button>
+          <button class="sp-btn sp-btn--secondary sp-btn--sm" data-theme="dark">Dark</button>
+          <button class="sp-btn sp-btn--secondary sp-btn--sm" data-theme="high-contrast">High contrast</button>
+          <button class="sp-btn sp-btn--ghost sp-btn--sm" data-action="brand">Brand</button>
+          <button class="sp-btn sp-btn--ghost sp-btn--sm" data-action="red">Red</button>
+          <button class="sp-btn sp-btn--ghost sp-btn--sm" data-action="amber">Amber</button>
+          <button class="sp-btn sp-btn--ghost sp-btn--sm" data-action="teal">Teal</button>
+          <button class="sp-btn sp-btn--ghost sp-btn--sm" data-action="violet">Violet</button>
+        </div>
+      </header>
+
+      <div class="grid">
+        <!-- getProseClasses({ linkTone: 'action' }) around rendered Markdown -->
+        <section class="cell">
+          <h2>Prose links</h2>
+          <div class="sp-prose">
+            <p>Default prose: <a href="#">a plain link</a> is underlined at rest.</p>
+          </div>
+          <div class="sp-prose sp-prose--links-action">
+            <p>Action tone: <a href="#">a plain link</a> beside
+              <a class="sp-link" href="#">an sp-link</a>.</p>
+          </div>
+        </section>
+
+        <!-- getButtonClasses({ variant: 'cta', flat: true }) -->
+        <section class="cell">
+          <h2>Flat buttons</h2>
+          <div class="sp-hstack sp-stack--gap-sm">
+            <button class="sp-btn sp-btn--cta sp-btn--md">CTA</button>
+            <button class="sp-btn sp-btn--cta sp-btn--md sp-btn--flat">Flat CTA</button>
+            <button class="sp-btn sp-btn--cta sp-btn--md sp-btn--focus is-focus sp-btn--flat">Flat, focused</button>
+          </div>
+          <div class="sp-hstack sp-stack--gap-sm">
+            <button class="sp-btn sp-btn--primary sp-btn--md">Primary</button>
+            <button class="sp-btn sp-btn--primary sp-btn--md sp-btn--flat">Flat primary</button>
+            <button class="sp-btn sp-btn--primary sp-btn--md sp-btn--focus is-focus sp-btn--flat">Flat, focused</button>
+          </div>
+        </section>
+
+        <!-- getIconBoxClasses({ variant: 'brand' }) -->
+        <section class="cell">
+          <h2>Brand icon box</h2>
+          <div class="sp-hstack sp-stack--gap-sm">
+            <span class="sp-iconbox sp-iconbox--primary sp-iconbox--md">P</span>
+            <span class="sp-iconbox sp-iconbox--brand sp-iconbox--md">B</span>
+          </div>
+        </section>
+      </div>
+
+      <section class="cell">
+        <h2>Prose table and sp-table</h2>
+        <div class="sp-prose">
+          <p>A plain Markdown table, with its third column right-aligned:</p>
+          <table>
+            <thead>
+              <tr><th>Package</th><th>Purpose</th><th align="right">Layer</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>spectre-tokens</td><td>Design values and semantic contracts</td><td align="right">1</td></tr>
+              <tr><td>spectre-ui</td><td>CSS bundles and class recipes</td><td align="right">2</td></tr>
+            </tbody>
+          </table>
+          <p>The same content as <code>sp-table</code>:</p>
+        </div>
+        <div class="sp-table-wrapper">
+          <table class="sp-table sp-table--md">
+            <thead>
+              <tr><th>Package</th><th>Purpose</th><th>Layer</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>spectre-tokens</td><td>Design values and semantic contracts</td><td>1</td></tr>
+              <tr><td>spectre-ui</td><td>CSS bundles and class recipes</td><td>2</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sp-prose">
+          <p>A wide table scrolls inside itself below 768px:</p>
+          <table>
+            <thead>
+              <tr><th>Identifier</th><th>Configuration</th><th>Compatibility</th><th>Documentation</th><th>Responsibility</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>getButtonClasses</td><td>ButtonRecipeOptions</td><td>Framework-agnostic</td><td>Recipes</td><td>Implementation</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- getSurfaceClasses({ gradient: 'wash' }) -->
+      <section class="sp-bg-gradient-wash sp-p-64">
+        <div class="sp-stack sp-stack--gap-sm">
+          <span class="sp-text sp-text--4xl">Wash gradient</span>
+          <span class="sp-text sp-text--md sp-text--muted">On-page text roles stay readable across the glow.</span>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      for (const button of document.querySelectorAll('[data-theme]')) {
+        button.addEventListener('click', () =>
+          root.setAttribute('data-spectre-theme', button.dataset.theme)
+        )
+      }
+      for (const button of document.querySelectorAll('[data-action]')) {
+        button.addEventListener('click', () =>
+          root.setAttribute('data-spectre-action', button.dataset.action)
+        )
+      }
+    </script>
+  </body>
+</html>

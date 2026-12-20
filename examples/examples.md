@@ -116,6 +116,17 @@ Phase 29 (5.12.0). Use the switchers, or append `?theme=dark`,
 - `sp-*` custom elements before upgrade, showing the layout `base.css`
   reserves for them (no components script loads on the page)
 
+### 🔗 [Prose Links, Tables, and Flat Buttons](prose-flat-verification.html)
+
+Phase 30. Use the switchers, or append `?theme=dark`,
+`?theme=high-contrast`, and `?action=<family>`:
+
+- Plain prose links underlined at rest, beside an `sp-link`
+- Plain Markdown tables beside `sp-table`, with a right-aligned column and a
+  wide table that scrolls below 768px
+- `getButtonClasses({ flat: true })` at rest and focused
+- The brand icon box and `.sp-bg-gradient-wash`
+
 ## How to View
 
 Run `npm run build`, then open [`examples.html`](examples.html) in a browser for
